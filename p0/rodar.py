@@ -147,11 +147,13 @@ def consecutivas(historico: list[dict], lojas: list[str], n: int = 3) -> dict[st
     return {loja: all(r["lojas_ok"].get(loja) for r in ultimas) for loja in lojas}
 
 
-def relatorio_md(agora, lidos, casos, ok, consec, ml_api, promobit, res_ia, historico) -> str:
+def relatorio_md(agora, lidos, casos, ok, consec, ml_api, promobit, res_ia, historico, contar=True) -> str:
     principais = casos["lojas_principais"]
     linhas = []
     w = linhas.append
     w(f"# P0 · rodada da {rodada_nome(agora)} de {agora:%d/%m/%Y às %Hh%M} (Brasília)")
+    w("")
+    w("_Rodada de teste do código: não conta para as 3 rodadas seguidas._" if not contar else "_Rodada agendada: conta para as 3 rodadas seguidas._")
     w("")
     w(f"Robô identificado (`{leitor.UA}`), sem login. Preço certo = até {int(TOLERANCIA*100)}% da referência de 27–28/11.")
     w("")
@@ -163,7 +165,7 @@ def relatorio_md(agora, lidos, casos, ok, consec, ml_api, promobit, res_ia, hist
         n_c = sum(consec.values())
         w(f"- **Últimas 3 rodadas seguidas:** {n_c} de {len(principais)} lojas certas nas três ({'✅ cumpre' if n_c >= 7 else '❌ ainda não'}).")
     else:
-        w(f"- **Últimas 3 rodadas seguidas:** ainda faltam rodadas ({len(historico)} de 3).")
+        w(f"- **Últimas 3 rodadas seguidas:** ainda faltam rodadas agendadas ({len(historico)} de 3).")
     if res_ia and not res_ia.get("pulado") and res_ia.get("melhor_modelo"):
         melhor = next(l for l in res_ia["fotos"] if l["modelo"] == res_ia["melhor_modelo"])
         w(f"- **IA por foto:** melhor modelo `{melhor['modelo']}` acertou {melhor['acertos']} de {len(melhor['casos'])} (meta: 7 de 10).")
@@ -247,8 +249,10 @@ def relatorio_md(agora, lidos, casos, ok, consec, ml_api, promobit, res_ia, hist
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ia", default="false")
+    ap.add_argument("--contar", default="true", help="false nas rodadas de teste do código (não entram nas 3 seguidas)")
     args = ap.parse_args()
     com_ia = str(args.ia).lower() in ("1", "true", "sim", "yes")
+    contar = str(args.contar).lower() in ("1", "true", "sim", "yes")
 
     casos = json.loads((Path(__file__).parent / "casos.json").read_text(encoding="utf-8"))
     agora = datetime.now(BRT)
@@ -260,12 +264,13 @@ def main():
 
     PASTA.mkdir(parents=True, exist_ok=True)
     historico = json.loads(HISTORICO.read_text(encoding="utf-8")) if HISTORICO.exists() else []
-    historico.append({"em": agora.isoformat(timespec="minutes"), "rodada": rodada_nome(agora), "lojas_ok": ok})
+    if contar:
+        historico.append({"em": agora.isoformat(timespec="minutes"), "rodada": rodada_nome(agora), "lojas_ok": ok})
+        HISTORICO.write_text(json.dumps(historico, ensure_ascii=False, indent=1), encoding="utf-8")
     consec = consecutivas(historico, casos["lojas_principais"])
-    HISTORICO.write_text(json.dumps(historico, ensure_ascii=False, indent=1), encoding="utf-8")
 
     nome = f"{agora:%Y-%m-%d-%H%M}"
-    md = relatorio_md(agora, lidos, casos, ok, consec, ml_api, promobit, res_ia, historico)
+    md = relatorio_md(agora, lidos, casos, ok, consec, ml_api, promobit, res_ia, historico, contar)
     (PASTA / f"{nome}.md").write_text(md, encoding="utf-8")
     (PASTA / "ultimo.md").write_text(md, encoding="utf-8")
     bruto = {

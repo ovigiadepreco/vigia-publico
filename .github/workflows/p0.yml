@@ -42,7 +42,7 @@ jobs:
       - name: Rodada
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-        run: python p0/rodar.py --ia "${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[ia]')) || (github.event_name == 'workflow_dispatch' && inputs.ia) }}"
+        run: python p0/rodar.py --ia "${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[ia]')) || (github.event_name == 'workflow_dispatch' && inputs.ia) }}" --contar "${{ github.event_name != 'push' }}"
 
       - name: Gravar relatório
         run: |
