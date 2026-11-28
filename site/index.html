@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Achados da Coruja · Vigia de Preço</title>
+<meta name="description" content="As promoções que a coruja do Vigia de Preço conferiu, por categoria, com link direto para a loja.">
+<meta property="og:title" content="Achados da Coruja · Vigia de Preço">
+<meta property="og:description" content="Só preço que caiu de verdade. Vigiou, comprou!">
+<meta name="theme-color" content="#2D0A27">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='200 190 700 820'><path d='M262 600 Q200 760 300 900 Q330 760 300 600 Z M818 600 Q880 760 780 900 Q750 760 780 600 Z' fill='%234A1A42'/><path d='M300 430 L290 210 L430 320 Q540 290 650 320 L790 210 L780 430 Q850 560 830 740 Q800 960 540 990 Q280 960 250 740 Q230 560 300 430 Z' fill='%232D0A27'/><path d='M470 790 l35 28 l35 -28 M575 790 l35 28 l35 -28 M420 860 l35 28 l35 -28 M525 860 l35 28 l35 -28 M630 860 l35 28 l35 -28' fill='none' stroke='%23D4EE1A' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/><circle cx='430' cy='520' r='125' fill='%23F6F1E9'/><circle cx='650' cy='520' r='125' fill='%23F6F1E9'/><circle cx='440' cy='520' r='88' fill='%23E9B8FF'/><circle cx='660' cy='520' r='104' fill='%23E9B8FF'/><circle cx='452' cy='515' r='52' fill='%232D0A27'/><circle cx='672' cy='515' r='62' fill='%232D0A27'/><circle cx='470' cy='494' r='16' fill='%23FFFFFF'/><circle cx='692' cy='492' r='18' fill='%23FFFFFF'/><path d='M330 378 L498 418 M750 378 L582 418' stroke='%23D4EE1A' stroke-width='24' stroke-linecap='round'/><path d='M505 615 L575 615 L540 690 Z' fill='%23E9B8FF'/><circle cx='660' cy='520' r='142' fill='none' stroke='%23F6F1E9' stroke-width='26'/><path d='M762 622 L880 750' stroke='%23F6F1E9' stroke-width='42' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Inter+Tight:wght@800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ameixa:#2D0A27;--ameixa2:#4A1A42;--lima:#D4EE1A;--lilas:#E9B8FF;--creme:#F6F1E9;--tinta:#2D0A27;--suave:#6E5A69}
+html{background:var(--creme);scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--tinta);background:var(--creme);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px 48px}
+header{background:var(--ameixa);color:var(--creme);border-radius:0 0 32px 32px;padding:28px 22px 26px;position:relative;overflow:hidden;max-width:1080px;margin:0 auto}
+header:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:var(--lilas);opacity:.18;right:-70px;top:-90px}
+header:after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:var(--lima);opacity:.16;left:-40px;bottom:-60px}
+.top{display:flex;align-items:center;gap:16px;position:relative;z-index:1}
+.owl{width:76px;flex:none}
+.owl svg{width:100%;height:auto;display:block}
+.pill{display:inline-block;background:var(--lima);color:var(--ameixa);font-weight:800;font-size:12px;letter-spacing:2px;padding:6px 12px;border-radius:999px}
+h1{font-family:"Inter Tight",Inter,sans-serif;font-weight:800;font-size:32px;line-height:1.02;letter-spacing:-1px;margin-top:8px}
+.intro{position:relative;z-index:1;margin-top:16px;font-size:15px;line-height:1.45;color:rgba(246,241,233,.86);max-width:560px}
+.redes{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.redes a{text-decoration:none;font-size:13px;font-weight:700;padding:9px 13px;border-radius:999px;border:1.5px solid rgba(233,184,255,.5);color:var(--creme);min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.redes a.canal{background:var(--lima);border-color:var(--lima);color:var(--ameixa)}
+.redes svg{width:16px;height:16px;flex:none}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:18px 0 4px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats a{flex:none;text-decoration:none;font-size:14px;font-weight:700;padding:10px 14px;border-radius:999px;background:#fff;border:1.5px solid rgba(45,10,39,.12);min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.cats a span{color:var(--suave);font-weight:600}
+.cats a.sug{background:var(--lilas);border-color:var(--lilas)}
+section.cat{margin-top:26px;scroll-margin-top:12px}
+section.cat>h2{font-family:"Inter Tight",Inter,sans-serif;font-size:24px;letter-spacing:-.5px;display:flex;align-items:baseline;gap:10px}
+section.cat>h2 small{font-family:Inter,sans-serif;font-size:14px;font-weight:600;color:var(--suave);letter-spacing:0}
+.lista{margin-top:14px;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.card{background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 1px 0 rgba(45,10,39,.06),0 8px 24px -14px rgba(45,10,39,.35);display:flex;flex-direction:column}
+.img{display:block;background:#fff;aspect-ratio:1/1;position:relative;border-bottom:1px solid rgba(45,10,39,.08)}
+.img img{position:absolute;inset:28px;width:calc(100% - 56px);height:calc(100% - 56px);object-fit:contain;display:block}
+.img.sem{display:flex;align-items:center;justify-content:center;background:var(--lilas)}
+.img.sem svg{width:96px;height:auto}
+.selo{position:absolute;right:14px;top:14px;background:var(--lima);color:var(--ameixa);font-weight:900;font-size:15px;padding:8px 12px;border-radius:999px;font-family:"Inter Tight",Inter,sans-serif}
+.corpo{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.loja{font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--suave)}
+h3{font-family:"Inter Tight",Inter,sans-serif;font-size:21px;line-height:1.15;letter-spacing:-.4px;margin-top:4px}
+.sub{font-size:14px;color:var(--suave);margin-top:4px;line-height:1.35}
+.precos{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap}
+.preco{font-family:"Inter Tight",Inter,sans-serif;font-weight:900;font-size:32px;letter-spacing:-1px;line-height:1}
+.costuma{font-size:13px;color:var(--suave);text-align:right;line-height:1.35}
+.costuma b{color:var(--tinta)}
+.fala{margin-top:12px;font-size:14px;font-style:italic;color:var(--ameixa2)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:auto;min-height:52px;border-radius:16px;background:var(--ameixa);color:var(--creme);text-decoration:none;font-weight:800;font-size:16px;border:0;cursor:pointer;width:100%;font-family:inherit}
+.corpo .btn{margin-top:14px}
+.nota{font-size:12px;color:var(--suave);margin-top:8px;text-align:center}
+.vazio{margin-top:22px;background:#fff;border-radius:26px;padding:28px 22px;text-align:center}
+.vazio svg{width:90px;height:auto}
+.vazio h2{margin-top:10px;font-family:"Inter Tight",Inter,sans-serif}
+.vazio p{margin-top:8px;font-size:15px;line-height:1.45;color:var(--suave)}
+.bf{position:relative;z-index:1;margin-top:16px;background:var(--lima);color:var(--ameixa);border-radius:16px;padding:12px 14px;font-weight:900;font-size:14px;letter-spacing:1.5px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;max-width:560px}
+.bf span{font-weight:700;letter-spacing:0}
+.verdade{display:inline-block;margin-top:8px;background:var(--lilas);color:var(--ameixa);font-size:12px;font-weight:800;padding:6px 10px;border-radius:999px;align-self:flex-start}
+.sugira{margin-top:34px;background:var(--ameixa);color:var(--creme);border-radius:28px;padding:26px 22px;scroll-margin-top:12px;display:grid;gap:18px}
+@media(min-width:820px){.sugira{grid-template-columns:1fr 1.2fr;align-items:start;padding:32px}}
+.sugira h2{font-family:"Inter Tight",Inter,sans-serif;font-size:26px;letter-spacing:-.5px;line-height:1.1}
+.sugira p{margin-top:10px;font-size:15px;line-height:1.5;color:rgba(246,241,233,.86)}
+.sugira form{display:grid;gap:12px}
+.sugira label{font-size:14px;font-weight:700;display:grid;gap:6px}
+.sugira label small{font-weight:500;color:rgba(246,241,233,.7)}
+.sugira input,.sugira textarea{font:inherit;font-size:16px;color:var(--tinta);background:var(--creme);border:2px solid transparent;border-radius:14px;padding:12px 14px;min-height:48px;width:100%}
+.sugira textarea{min-height:96px;resize:vertical}
+.sugira input:focus,.sugira textarea:focus{outline:none;border-color:var(--lima)}
+.sugira .btn{background:var(--lima);color:var(--ameixa)}
+.sugira .aviso{font-size:12px;color:rgba(246,241,233,.7);line-height:1.45}
+.sugira .ok{background:var(--lima);color:var(--ameixa);border-radius:16px;padding:16px;font-weight:700;line-height:1.45}
+.sugira .erro{color:var(--lima);font-weight:700;font-size:14px}
+.oculto{display:none!important}
+footer{margin-top:28px;font-size:12px;line-height:1.55;color:var(--suave);max-width:720px}
+footer p+p{margin-top:8px}
+</style></head>
+<body>
+<header><div class="top"><div class="owl"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="200 190 700 820"><path d="M262 600 Q200 760 300 900 Q330 760 300 600 Z M818 600 Q880 760 780 900 Q750 760 780 600 Z" fill="#D49BF0"/><path d="M300 430 L290 210 L430 320 Q540 290 650 320 L790 210 L780 430 Q850 560 830 740 Q800 960 540 990 Q280 960 250 740 Q230 560 300 430 Z" fill="#E9B8FF"/><path d="M470 790 l35 28 l35 -28 M575 790 l35 28 l35 -28 M420 860 l35 28 l35 -28 M525 860 l35 28 l35 -28 M630 860 l35 28 l35 -28" fill="none" stroke="#2D0A27" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="430" cy="520" r="125" fill="#F6F1E9"/><circle cx="650" cy="520" r="125" fill="#F6F1E9"/><circle cx="440" cy="520" r="88" fill="#D4EE1A"/><circle cx="660" cy="520" r="88" fill="#D4EE1A"/><circle cx="452" cy="515" r="52" fill="#2D0A27"/><circle cx="672" cy="515" r="52" fill="#2D0A27"/><circle cx="470" cy="494" r="16" fill="#FFFFFF"/><circle cx="692" cy="492" r="18" fill="#FFFFFF"/><path d="M330 378 L498 418 M750 378 L582 418" stroke="#2D0A27" stroke-width="24" stroke-linecap="round"/><path d="M505 615 L575 615 L540 690 Z" fill="#2D0A27"/></svg></div><div><span class="pill">VIGIA DE PREÇO</span><h1>Achados da Coruja</h1></div></div>
+<p class="intro">As promoções que eu conferi antes de mostrar aqui. Toque na oferta e vá direto pra loja.</p>
+<div class="bf" data-bf>BLACK FRIDAY DA CORUJA <span data-cd>até segunda, 30/11</span></div><script>(function(){var f=new Date("2026-12-01T00:00:00-03:00").getTime(),b=document.querySelector("[data-bf]"),c=document.querySelector("[data-cd]");function t(){var r=f-Date.now();if(r<=0){b.remove();return}var d=Math.floor(r/864e5),h=Math.floor(r%864e5/36e5),m=Math.floor(r%36e5/6e4);c.textContent="termina em "+(d?d+"d ":"")+h+"h "+m+"min"}t();setInterval(t,30000)})()</script>
+<nav class="redes" aria-label="Redes da coruja"><a class="canal" href="https://whatsapp.com/channel/0029Vb9fAcBFcow0RDmmaM47" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg>Canal do WhatsApp</a><a class="" href="https://www.instagram.com/ovigiadepreco/" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Zm5 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm5.5-1.5h.01"/></svg>Instagram</a><a class="" href="https://www.tiktok.com/@vigiadepreco" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-1.8-2.5V9.7a5.8 5.8 0 1 0 5 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.3-1.6Z"/></svg>TikTok</a><a class="" href="https://x.com/ovigiadepreco_" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.9L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg>X (Twitter)</a></nav>
+</header>
+<div class="wrap">
+<nav class="cats" aria-label="Categorias"><a href="#cat-beleza">Beleza <span>21</span></a><a href="#cat-moda">Moda <span>1</span></a><a class="sug" href="#sugira">Sugerir produto</a></nav><main><section class="cat" id="cat-beleza"><h2>Beleza <small>21 ofertas</small></h2><div class="lista"><article class="card"><a class="img sem" href="https://www.amazon.com.br/dp/B0918FHY6P?tag=vigiadepre0e9-20" rel="noopener sponsored" target="_blank" aria-label="Absolut Repair Oil 10 em 1"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="200 190 700 820"><path d="M262 600 Q200 760 300 900 Q330 760 300 600 Z M818 600 Q880 760 780 900 Q750 760 780 600 Z" fill="#4A1A42"/><path d="M300 430 L290 210 L430 320 Q540 290 650 320 L790 210 L780 430 Q850 560 830 740 Q800 960 540 990 Q280 960 250 740 Q230 560 300 430 Z" fill="#2D0A27"/><path d="M470 790 l35 28 l35 -28 M575 790 l35 28 l35 -28 M420 860 l35 28 l35 -28 M525 860 l35 28 l35 -28 M630 860 l35 28 l35 -28" fill="none" stroke="#D4EE1A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="430" cy="520" r="125" fill="#F6F1E9"/><circle cx="650" cy="520" r="125" fill="#F6F1E9"/><circle cx="440" cy="520" r="88" fill="#E9B8FF"/><circle cx="660" cy="520" r="104" fill="#E9B8FF"/><circle cx="452" cy="515" r="52" fill="#2D0A27"/><circle cx="672" cy="515" r="62" fill="#2D0A27"/><circle cx="470" cy="494" r="16" fill="#FFFFFF"/><circle cx="692" cy="492" r="18" fill="#FFFFFF"/><path d="M330 378 L498 418 M750 378 L582 418" stroke="#D4EE1A" stroke-width="24" stroke-linecap="round"/><path d="M505 615 L575 615 L540 690 Z" fill="#E9B8FF"/><circle cx="660" cy="520" r="142" fill="none" stroke="#F6F1E9" stroke-width="26"/><path d="M762 622 L880 750" stroke="#F6F1E9" stroke-width="42" stroke-linecap="round"/></svg><span class="selo">24% mais barato</span></a><div class="corpo">
+<div class="loja">Amazon</div>
+<h3>Absolut Repair Oil 10 em 1</h3><p class="sub">L&#x27;Oréal Professionnel · 90 ml</p>
+<span class="verdade">✓ Desconto de verdade: abaixo do que vigiamos antes da Black Friday</span>
+<div class="precos"><div class="preco">R$ 129,90</div><div class="costuma">já custou<br><b>R$ 169,90</b></div></div>
+<p class="fala">“A coruja passou o óleo e agora só voa de chapinha.”</p>
+<a class="btn" href="https://www.amazon.com.br/dp/B0918FHY6P?tag=vigiadepre0e9-20" rel="noopener sponsored" target="_blank">Ver na Amazon ↗</a>
+<p class="nota">Preço à vista, sem frete, conferido em 28/11. Pode mudar a qualquer momento. Link de afiliado.</p>
+</div></article><article class="card"><a class="img" href="https://www.belezanaweb.com.br/produto/mantecorp-episol-color-po-compacto-fps-50-pele-clara-protetor-solar-com-cor-10g/" rel="noopener" target="_blank"><img src="fotos/021bf262020dda700a53847362a57444.jpg" alt="Foto do produto: Episol Color pó FPS 50" loading="lazy"><span class="selo">22% mais barato</span></a><div class="corpo">
+<div class="loja">Beleza na Web</div>
+<h3>Episol Color pó FPS 50</h3><p class="sub">Pele Clara · 10 g</p>
+
+<div class="precos"><div class="preco">R$ 85,41</div><div class="costuma">costuma custar<br><b>R$ 109,90</b></div></div>
+<p class="fala">“Retoca o protetor no carro, no elevador e na fila.”</p>
+<a class="btn" href="https://www.belezanaweb.com.br/produto/mantecorp-episol-color-po-compacto-fps-50-pele-clara-protetor-solar-com-cor-10g/" rel="noopener" target="_blank">Ver na Beleza na Web ↗</a>
+<p class="nota">Preço à vista, sem frete, conferido em 27/11. Pode mudar a qualquer momento.</p>
+</div></article><article class="card"><a class="img" href="https://www.belezanaweb.com.br/produto/mantecorp-reviline-ptx-serum-rejuvenescedor-30ml/" rel="noopener" target="_blank"><img src="fotos/b426a20a281a8a092003616b8e99856d.jpg" alt="Foto do produto: Reviline PTX" loading="lazy"><span class="selo">29% mais barato</span></a><div class="corpo">
+<div class="loja">Beleza na Web</div>
+<h3>Reviline PTX</h3><p class="sub">Mantecorp · Sérum · 30 ml</p>
+
+<div class="precos"><div class="preco">R$ 142,41</div><div class="costuma">costuma custar<br><b>R$ 200,12</b></div></div>
+<p class="fala">“Conta-gotas na mão, cara de quem dormiu oito horas.”</p>
+<a class="btn" href="https://www.belezanaweb.com.br/produto/mantecorp-reviline-ptx-serum-rejuvenescedor-30ml/" rel="noopener" target="_blank">Ver na Beleza na Web ↗</a>
+<p class="nota">Preço à vista, sem frete, conferido em 27/11. Pode mudar a qualquer momento.</p>
+</div></article><article class="card"><a class="img" href="https://www.belezanaweb.com.br/1-million-paco-rabanne-eau-de-toilette-perfume-masculino-200ml/" rel="noopener" target="_blank"><img src="fotos/e941b44ebc7e3da1194aaedc1cc0d3ba.jpg" alt="Foto do produto: Rabanne 1 Million" loading="lazy"><span class="selo">15% mais barato</span></a><div class="corpo">
+<div class="loja">Beleza na Web</div>
+<h3>Rabanne 1 Million</h3><p class="sub">Eau de Toilette · 200 ml</p>
+
+<div class="precos"><div class="preco">R$ 543,96</div><div class="costuma">costuma custar<br><b>R$ 642,20</b></div></div>
+<p class="fala">“Frasco de barra de ouro. A coruja quis guardar no cofre.”</p>
+<a class="btn" href="https://www.belezanaweb.com.br/1-million-paco-rabanne-eau-de-toilette-perfume-masculino-200ml/" rel="noopener" target="_blank">Ver na Beleza na Web ↗</a>
+<p class="nota">Preço à vista, sem frete, conferido em 27/11. Pode mudar a qualquer momento.</p>
+</div></article><article class="card"><a class="img" href="https://www.amazon.com.br/dp/B0FFQBPSRP?tag=vigiadepre0e9-20" rel="noopener sponsored" target="_blank"><img src="fotos/641be53f9af607938995e37acf4bd026.jpg" alt="Foto do produto: Hydro Boost gel 300 ml" loading="lazy"><span class="selo">46% mais barato</span></a><div class="corpo">
+<div class="loja">Amazon</div>
+<h3>Hydro Boost gel 300 ml</h3><p class="sub">Neutrogena · Gel de Limpeza · 300 ml</p>
+
+<div class="precos"><div class="preco">R$ 44,55</div><div class="costuma">costuma custar<br><b>R$ 82,99</b></div></div>
+<p class="fala">“300 ml com válvula: um aperto e a cara tá lavada.”</p>
+<a class="btn" href="https://www.amazon.com.br/dp/B0FFQBPSRP?tag=vigiadepre0e9-20" rel="noopener sponsored" target="_blank">Ver na Amazon ↗</a>
+<p class="nota">Preço à vista, sem frete, conferido em 27/11. Pode mudar a qualquer momento. Link de afiliado.</p>
+</div></article><article class="card"><a class="img" href="https://www.amazon.com.br/dp/B0FH7DNJP7?tag=vigiadepre0e9-20" rel="noopener sponsored" target="_blank"><img src="fotos/03ea7f18b331aa27bcb0e83002aea992.jpg" alt="Foto do produto: Hydro Boost gel 150 ml" loading="lazy"><span class="selo">39% mais barato</span></a><div class="corpo">
+<div class="loja">Amazon</div>
+<h3>Hydro Boost gel 150 ml</h3><p class="sub">Neutrogena · Gel de Limpeza · bisnaga</p>
+
+<div class="precos"><div class="preco">R$ 36,49</div><div class="costuma">costuma custar<br><b>R$ 59,99</b></div></div>
+<p class="fala">“Bisnaga de viagem: cabe até na mochila da coruja.”</p>
+<a class="btn" href="https://www.amazon.com.br/dp/B0FH7DNJP7?tag=vigiadepre0e9-20" rel="noopener sponsored" target="_blank">Ver na Amazon ↗</a>
+<p class="nota">Preço à vista, sem frete, conferido em 27/11. Pode mudar a qualquer momento. Link de afiliado.</p>
+</div></article><article class="card"><a class="img" href="https://www.amazon.com.br/dp/B004Y9GVZG?tag=vigiadepre0e9-20" rel="noopener sponsored" target="_blank"><img src="fotos/37eccde6c1bb6d8b555d12f9d1ee1b35.jpg" alt="Foto do produto: Maybelline Eraser" loading="lazy"><span class="selo">25% mais barato</span></a><div class="corpo">
+<div class="loja">Amazon</div>
+<h3>Maybelline Eraser</h3><p class="sub">Instant Age Rewind · 150 Neutralizer</p>
+
+<div class="precos"><div class="preco">R$ 73,00</div><div class="costuma">costuma custar<br><b>R$ 97,90</b></div></div>
+<p class="fala">“A esponjinha na ponta: a coruja aprovou o design.”</p>
+<a class="btn" href="https://www.amazon.com.br/dp/B004Y9GVZG?tag=vigiadepre0e9-20" rel="noopener sponsored" target="_blank">Ver na Amazon ↗</a>
+<p class="nota">Preço à vista, sem frete, conferido em 27/11. Pode mudar a qualquer momento. Link de afiliado.</p>
+</div></article><article class="card"><a class="img" href="https://www.amazon.com.br/dp/B0DG9VSY5X?tag=vigiadepre0e9-20" rel="noopener sponsored" target="_blank"><img src="fotos/b3c6496b2977e7831aa8481981b88445.jpg" alt="Foto do produto: Sallve Bastão Olhos" loading="lazy"><span class="selo">60% mais barato</span></a><div class="corpo">
+<div class="loja">Amazon</div>
+<h3>Sallve Bastão Olhos</h3><p class="sub">Bastão Antioxidante para Olhos · 10 g</p>
+
+<div class="precos"><div class="preco">R$ 30,36</div><div class="costuma">costuma custar<br><b>R$ 74,99</b></div></div>
+<p class="fala">“A coruja vive de olho aberto. Agora, de olho geladinho.”</p>
+<a class="btn" href="https://www.amazon.com.br/dp/B0DG9VSY5X?tag=vigiadepre0e9-20" rel="noopener sponsored" target="_blank">Ver na Amazon ↗</a>
+<p class="nota">Preço à vista, sem frete, conferido em 27/11. Pode mudar a qualquer momento. Link de afiliado.</p>
+</div></article><article class="card"><a class="img" href="https://www.amazon.com.br/dp/B0DSJYW1HW?tag=vigiadepre0e9-20" rel="noopener sponsored" target="_blank"><img src="fotos/1887455611955f62fcbf4e504ccb7aef.jpg" alt="Foto do produto: Eucerin Dermopure 400 ml" loading="lazy"><span class="selo">41% mais barato</span></a><div class="corpo">
+<div class="loja">Amazon</div>
+<h3>Eucerin Dermopure 400 ml</h3><p class="sub">Clinical · Gel de Limpeza Gentil</p>
+
+<div class="precos"><div class="preco">R$ 51,39</div><div class="costuma">costuma custar<br><b>R$ 86,94</b></div></div>
+<p class="fala">“400 ml: a coruja lava o rosto até o Natal.”</p>
+<a class="btn" href="https://www.amazon.com.br/dp/B0DSJYW1HW?tag=vigiadepre0e9-20" rel="noopener sponsored" target="_blank">Ver na Amazon ↗</a>
+<p class="nota">Preço à vista, sem frete, conferido em 27/11. Pode mudar a qualquer momento. Link de afiliado.</p>
+</div></article><article class="card"><a class="img" href="https://www.amazon.com.br/dp/B0BZBPXLBG?tag=vigiadepre0e9-20" rel="noopener sponsored" target="_blank"><img src="fotos/a758a556b5ff340cbd204f069e0dffc2.jpg" alt="Foto do produto: Mustela Stelatopia+" loading="lazy"><span class="selo">45% mais barato</span></a><div class="corpo">
+<div class="loja">Amazon</div>
+<h3>Mustela Stelatopia+</h3><p class="sub">Creme Relipidante · 300 ml</p>
+
+<div class="precos"><div class="preco">R$ 132,89</div><div class="costuma">costuma custar<br><b>R$ 239,99</b></div></div>
+<p class="fala">“Uso familiar: a coruja, o filhote e o ninho inteiro.”</p>
+<a class="btn" href="https://www.amazon.com.br/dp/B0BZBPXLBG?tag=vigiadepre0e9-20" rel="noopener sponsored" target="_blank">Ver na Amazon ↗</a>
+<p class="nota">Preço à vista, sem frete, conferido em 27/11. Pode mudar a qualquer momento. Link de afiliado.</p>
+</div></article><article class="card"><a class="img" href="https://www.amazon.com.br/dp/B09GSQMJ5T?tag=vigiadepre0e9-20" rel="noopener sponsored" target="_blank"><img src="fotos/582e032ebb887d39240d7edde0281562.jpg" alt="Foto do produto: L&#x27;Oréal Pro Longer 250 g" loading="lazy"><span class="selo">26% mais barato</span></a><div class="corpo">
+<div class="loja">Amazon</div>
+<h3>L&#x27;Oréal Pro Longer 250 g</h3><p class="sub">Serie Expert · Máscara · 250 g</p>
+
+<div class="precos"><div class="preco">R$ 139,00</div><div class="costuma">costuma custar<br><b>R$ 188,49</b></div></div>
+<p class="fala">“Pra quem deixa o cabelo crescer e conta cada centímetro.”</p>
+<a class="btn" href="https://www.amazon.com.br/dp/B09GSQMJ5T?tag=vigiadepre0e9-20" rel="noopener sponsored" target="_blank">Ver na Amazon ↗</a>
+<p class="nota">Preço à vista, sem frete, conferido em 27/11. Pode mudar a qualquer momento. Link de afiliado.</p>
+</div></article><article class="card"><a class="img" href="https://www.amazon.com.br/dp/B0CXBJMSQF?tag=vigiadepre0e9-20" rel="noopener sponsored" target="_blank"><img src="fotos/fbe68279de90b369409fcd3c1883b7d2.jpg" alt="Foto do produto: Dove Bond Repair" loading="lazy"><span class="selo">37% mais barato</span></a><div class="corpo">
+<div class="loja">Amazon</div>
+<h3>Dove Bond Repair</h3><p class="sub">Óleo + Sérum Bifásico · 110 ml</p>
+
+<div class="precos"><div class="preco">R$ 19,00</div><div class="costuma">costuma custar<br><b>R$ 29,95</b></div></div>
+<p class="fala">“Agita, aplica e finge que saiu do salão.”</p>
+<a class="btn" href="https://www.amazon.com.br/dp/B0CXBJMSQF?tag=vigiadepre0e9-20" rel="noopener sponsored" target="_blank">Ver na Amazon ↗</a>
+<p class="nota">Preço à vista, sem frete, conferido em 27/11. Pode mudar a qualquer momento. Link de afiliado.</p>
+</div></article><article class="card"><a class="img" href="https://www.amazon.com.br/dp/B07GMCX5S4?tag=vigiadepre0e9-20" rel="noopener sponsored" target="_blank"><img src="fotos/30a0f14fd82e326181c327f9afdbb3dc.jpg" alt="Foto do produto: Gillette Mach3 Sensitive" loading="lazy"><span class="selo">48% mais barato</span></a><div class="corpo">
+<div class="loja">Amazon</div>
+<h3>Gillette Mach3 Sensitive</h3><p class="sub">16 cargas</p>
+
+<div class="precos"><div class="preco">R$ 79,52</div><div class="costuma">costuma custar<br><b>R$ 154,26</b></div></div>
+<p class="fala">“16 cargas: dá pra trocar sem fazer as contas.”</p>
+<a class="btn" href="https://www.amazon.com.br/dp/B07GMCX5S4?tag=vigiadepre0e9-20" rel="noopener sponsored" target="_blank">Ver na Amazon ↗</a>
+<p class="nota">Preço à vista, sem frete, conferido em 27/11. Pode mudar a qualquer momento. Link de afiliado.</p>
+</div></article><article class="card"><a class="img" href="https://www.amazon.com.br/dp/B072MK7BN2?tag=vigiadepre0e9-20" rel="noopener sponsored" target="_blank"><img src="fotos/a949c44a1be2da5ec7ab39305e2962c5.jpg" alt="Foto do produto: Cicaplast Baume B5+" loading="lazy"><span class="selo">33% mais barato</span></a><div class="corpo">
+<div class="loja">Amazon</div>
+<h3>Cicaplast Baume B5+</h3><p class="sub">La Roche-Posay · 40 ml</p>
+
+<div class="precos"><div class="preco">R$ 61,15</div><div class="costuma">costuma custar<br><b>R$ 90,75</b></div></div>
+<p class="fala">“O pote que a família inteira divide sem perguntar.”</p>
+<a class="btn" href="https://www.amazon.com.br/dp/B072MK7BN2?tag=vigiadepre0e9-20" rel="noopener sponsored" target="_blank">Ver na Amazon ↗</a>
+<p class="nota">Preço à vista, sem frete, conferido em 27/11. Pode mudar a qualquer momento. Link de afiliado.</p>
+</div></article><article class="card"><a class="img" href="https://www.amazon.com.br/dp/B09KCYYZNG?tag=vigiadepre0e9-20" rel="noopener sponsored" target="_blank"><img src="fotos/a7770a99202e1889ea18e37d95a2bb89.jpg" alt="Foto do produto: Lola Densidade" loading="lazy"><span class="selo">48% mais barato</span></a><div class="corpo">
+<div class="loja">Amazon</div>
+<h3>Lola Densidade</h3><p class="sub">Acidificante capilar · 250 g</p>
+
+<div class="precos"><div class="preco">R$ 20,78</div><div class="costuma">costuma custar<br><b>R$ 39,90</b></div></div>
+<p class="fala">“Cabelo fino? A coruja também já perdeu umas penas.”</p>
+<a class="btn" href="https://www.amazon.com.br/dp/B09KCYYZNG?tag=vigiadepre0e9-20" rel="noopener sponsored" target="_blank">Ver na Amazon ↗</a>
+<p class="nota">Preço à vista, sem frete, conferido em 27/11. Pode mudar a qualquer momento. Link de afiliado.</p>
+</div></article><article class="card"><a class="img" href="https://www.belezanaweb.com.br/produto/biooil-oleo-de-tratamento-60ml/" rel="noopener" target="_blank"><img src="fotos/28d62ae59e13b598eb602c0c317feb11.jpg" alt="Foto do produto: Bio-Oil 60 ml" loading="lazy"><span class="selo">33% mais barato</span></a><div class="corpo">
+<div class="loja">Beleza na Web</div>
+<h3>Bio-Oil 60 ml</h3><p class="sub">Óleo de tratamento · 60 ml</p>
+
+<div class="precos"><div class="preco">R$ 35,25</div><div class="costuma">costuma custar<br><b>R$ 52,79</b></div></div>
+<p class="fala">“O frasquinho rosa que mora em todo banheiro.”</p>
+<a class="btn" href="https://www.belezanaweb.com.br/produto/biooil-oleo-de-tratamento-60ml/" rel="noopener" target="_blank">Ver na Beleza na Web ↗</a>
+<p class="nota">Preço à vista, sem frete, conferido em 27/11. Pode mudar a qualquer momento.</p>
+</div></article><article class="card"><a class="img" href="https://www.belezanaweb.com.br/produto/cheap-e-chic-i-love-love-moschino-eau-de-toilette-perfume-feminino-100ml/" rel="noopener" target="_blank"><img src="fotos/6bce1f90af300e3578a9fe609e77b88c.jpg" alt="Foto do produto: Moschino I Love Love" loading="lazy"><span class="selo">28% mais barato</span></a><div class="corpo">
+<div class="loja">Beleza na Web</div>
+<h3>Moschino I Love Love</h3><p class="sub">Cheap and Chic · EDT 100 ml</p>
+
+<div class="precos"><div class="preco">R$ 289,90</div><div class="costuma">costuma custar<br><b>R$ 403,34</b></div></div>
+<p class="fala">“Frasco de bonequinha, preço de gente grande? Hoje não.”</p>
+<a class="btn" href="https://www.belezanaweb.com.br/produto/cheap-e-chic-i-love-love-moschino-eau-de-toilette-perfume-feminino-100ml/" rel="noopener" target="_blank">Ver na Beleza na Web ↗</a>
+<p class="nota">Preço à vista, sem frete, conferido em 27/11. Pode mudar a qualquer momento.</p>
+</div></article><article class="card"><a class="img" href="https://www.belezanaweb.com.br/produto/skinceuticals-p-tiox-serum-de-peptideos-antirrugas-30ml/" rel="noopener" target="_blank"><img src="fotos/82b2237148a05e2af8b4ddff5e4fa78c.jpg" alt="Foto do produto: SkinCeuticals P-TIOX" loading="lazy"><span class="selo">40% mais barato</span></a><div class="corpo">
+<div class="loja">Beleza na Web</div>
+<h3>SkinCeuticals P-TIOX</h3><p class="sub">Sérum de peptídeos · 30 ml</p>
+
+<div class="precos"><div class="preco">R$ 237,41</div><div class="costuma">costuma custar<br><b>R$ 394,99</b></div></div>
+<p class="fala">“Até a coruja arregalou os olhos com esse preço.”</p>
+<a class="btn" href="https://www.belezanaweb.com.br/produto/skinceuticals-p-tiox-serum-de-peptideos-antirrugas-30ml/" rel="noopener" target="_blank">Ver na Beleza na Web ↗</a>
+<p class="nota">Preço à vista, sem frete, conferido em 27/11. Pode mudar a qualquer momento.</p>
+</div></article><article class="card"><a class="img" href="https://www.belezanaweb.com.br/produto/nivea-sun-protect-e-hidrata-fps-50-protetor-solar-400ml/" rel="noopener" target="_blank"><img src="fotos/0b6417be487772ab8a971c97dff6873e.jpg" alt="Foto do produto: Nivea Sun FPS 50 400 ml" loading="lazy"><span class="selo">29% mais barato</span></a><div class="corpo">
+<div class="loja">Beleza na Web</div>
+<h3>Nivea Sun FPS 50 400 ml</h3><p class="sub">Protect &amp; Hidrata · 400 ml</p>
+
+<div class="precos"><div class="preco">R$ 55,90</div><div class="costuma">costuma custar<br><b>R$ 78,99</b></div></div>
+<p class="fala">“400 ml: dá pra praia, piscina e a laje do vizinho.”</p>
+<a class="btn" href="https://www.belezanaweb.com.br/produto/nivea-sun-protect-e-hidrata-fps-50-protetor-solar-400ml/" rel="noopener" target="_blank">Ver na Beleza na Web ↗</a>
+<p class="nota">Preço à vista, sem frete, conferido em 27/11. Pode mudar a qualquer momento.</p>
+</div></article><article class="card"><a class="img" href="https://www.amazon.com.br/dp/B06XQ27YLL?tag=vigiadepre0e9-20" rel="noopener sponsored" target="_blank"><img src="fotos/721dbcd10a3cb6a71116d79729c0eaaf.jpg" alt="Foto do produto: Neutrogena Hydro Boost" loading="lazy"><span class="selo">27% mais barato</span></a><div class="corpo">
+<div class="loja">Amazon</div>
+<h3>Neutrogena Hydro Boost</h3><p class="sub">Water Gel · 50 g</p>
+<span class="verdade">✓ Desconto de verdade: abaixo do que vigiamos antes da Black Friday</span>
+<div class="precos"><div class="preco">R$ 43,16</div><div class="costuma">já custou<br><b>R$ 58,79</b></div></div>
+<p class="fala">“Gel com cara de água. Preço com cara de Black Friday.”</p>
+<a class="btn" href="https://www.amazon.com.br/dp/B06XQ27YLL?tag=vigiadepre0e9-20" rel="noopener sponsored" target="_blank">Ver na Amazon ↗</a>
+<p class="nota">Preço à vista, sem frete, conferido em 27/11. Pode mudar a qualquer momento. Link de afiliado.</p>
+</div></article><article class="card"><a class="img" href="https://www.amazon.com.br/dp/B079VVY5FG?tag=vigiadepre0e9-20" rel="noopener sponsored" target="_blank"><img src="fotos/aa66f20a063d3a89e73f2b64500425dd.jpg" alt="Foto do produto: Neutrogena Sun Fresh 70" loading="lazy"><span class="selo">16% mais barato</span></a><div class="corpo">
+<div class="loja">Amazon</div>
+<h3>Neutrogena Sun Fresh 70</h3><p class="sub">Protetor corporal FPS 70 · 200 ml</p>
+<span class="verdade">✓ Desconto de verdade: abaixo do que vigiamos antes da Black Friday</span>
+<div class="precos"><div class="preco">R$ 53,71</div><div class="costuma">já custou<br><b>R$ 63,85</b></div></div>
+<p class="fala">“Coruja é bicho da noite, mas o verão chega pra todo mundo.”</p>
+<a class="btn" href="https://www.amazon.com.br/dp/B079VVY5FG?tag=vigiadepre0e9-20" rel="noopener sponsored" target="_blank">Ver na Amazon ↗</a>
+<p class="nota">Preço à vista, sem frete, conferido em 27/11. Pode mudar a qualquer momento. Link de afiliado.</p>
+</div></article></div></section><section class="cat" id="cat-moda"><h2>Moda <small>1 oferta</small></h2><div class="lista"><article class="card"><a class="img" href="https://adoatelier.com/collections/black-week-ado/products/bolsa-brick-e-pequena-cor-preto" rel="noopener" target="_blank"><img src="fotos/df84f2f7a9fece2576ca20e16847655f.jpg" alt="Foto do produto: Bolsa Adô Brick" loading="lazy"><span class="selo">15% mais barato</span></a><div class="corpo">
+<div class="loja">Adô (site oficial)</div>
+<h3>Bolsa Adô Brick</h3><p class="sub">Essencial · couro · Preto</p>
+<span class="verdade">✓ Desconto de verdade: abaixo do que vigiamos antes da Black Friday</span>
+<div class="precos"><div class="preco">R$ 678,64</div><div class="costuma">já custou<br><b>R$ 798,40</b></div></div>
+<p class="fala">“Cabe celular, chave e todos os recibos da Black Friday.”</p>
+<a class="btn" href="https://adoatelier.com/collections/black-week-ado/products/bolsa-brick-e-pequena-cor-preto" rel="noopener" target="_blank">Ver na Adô (site oficial) ↗</a>
+<p class="nota">Preço à vista, sem frete, conferido em 27/11. Pode mudar a qualquer momento.</p>
+</div></article></div></section></main>
+<section class="sugira" id="sugira"><div><h2>Sugira um produto pra coruja vigiar</h2>
+<p>Tem algo que você quer comprar e acha que vai baixar de preço? Me conta. Eu escolho os produtos que vou acompanhar, confiro os preços com calma e, quando cair de verdade, aparece aqui e nas redes.</p></div>
+<div><form data-sugestao action="https://docs.google.com/forms/d/e/1FAIpQLSdIEp34fkLq9kNqXznu8Bs15KFSCn8p7M-fcg_awIpdmp9RcQ/formResponse" method="POST" target="envio-sugestao">
+<label>Qual produto? <small>Marca, modelo e tamanho, se souber</small><textarea name="entry.1314471526" required maxlength="500" placeholder="Ex.: Air fryer Mondial 4 litros, 127 V"></textarea></label>
+<label>Link do produto <small>(opcional)</small><input name="entry.470056206" type="url" inputmode="url" maxlength="500" placeholder="https://"></label><label>Seu @ no Instagram <small>(opcional, se quiser que eu te marque quando achar)</small><input name="entry.748228476" autocomplete="off" maxlength="60" placeholder="@seuperfil"></label>
+<button class="btn" type="submit">Mandar sugestão</button>
+<p class="erro oculto" data-erro role="alert">Não consegui enviar agora. Tente de novo em instantes.</p>
+<p class="aviso">Não precisa de cadastro. Não peço nome, e-mail nem telefone. Leio todas as sugestões, mas não consigo vigiar todas.</p>
+</form>
+<p class="ok oculto" data-ok role="status">Recebi! 🦉 Se eu começar a vigiar e o preço cair de verdade, aparece aqui e nas redes.</p>
+<iframe name="envio-sugestao" title="envio" class="oculto"></iframe></div>
+<script>(function(){var f=document.querySelector("[data-sugestao]"),ok=document.querySelector("[data-ok]"),er=document.querySelector("[data-erro]");
+f.addEventListener("submit",function(ev){ev.preventDefault();er.classList.add("oculto");var b=f.querySelector("button");b.disabled=true;
+fetch(f.action,{method:"POST",mode:"no-cors",body:new FormData(f)}).then(function(){f.classList.add("oculto");ok.classList.remove("oculto")})
+.catch(function(){er.classList.remove("oculto");b.disabled=false})})})()</script>
+</section>
+<footer>
+<p>Alguns links são de afiliado: se você comprar por eles, posso ganhar uma comissão, sem custo extra pra você. Como associado da Amazon, ganho com compras qualificadas.</p>
+<p>“Costuma custar” é a mediana do preço à vista do mesmo produto em outras lojas que conferi. “Já custou” é o maior preço à vista que registrei para o produto desde que comecei a vigiá-lo. Preços sem frete, conferidos na data indicada em cada oferta; podem mudar a qualquer momento. Confira na loja antes de comprar.</p>
+<p>As sugestões enviadas pelo formulário ficam guardadas numa planilha do Google, usadas só para escolher produtos para vigiar. Não peço dados pessoais.</p>
+<p>Atualizada em 28/11, 19h50.</p>
+</footer>
+</div>
+</body></html>
