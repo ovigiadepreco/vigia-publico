@@ -1,0 +1,35 @@
+import sys, tempfile
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent))
+import gerar_site as g
+
+AGORA = g.iso("2026-11-28T15:00:00-03:00")
+
+def achado(id_, cat="beleza", preco=50.0, valido="2026-12-05T00:00:00-03:00", titulo="Produto", link="https://loja.com.br/p"):
+    return {"id": id_, "data": {"categoria": cat, "status": "novo", "validoAte": valido, "loja": "amazon",
+            "nome": titulo, "criadoEm": "2026-11-28T10:00:00-03:00",
+            "referencia": {"tipo": "mediana", "mediana": 100.0},
+            "kit": {"titulo": titulo, "detalhe": "x", "preco": preco, "link": link, "afiliado": True,
+                    "criadoEm": "2026-11-28T10:00:00-03:00"}}}
+
+def test_filtra_vencidos_testes_e_links_ruins():
+    docs = [achado("a"), achado("b", valido="2026-11-01T00:00:00-03:00"),
+            achado("c", titulo="[teste] algo"), achado("d", link="http://inseguro")]
+    ids = [o["id"] for o in g.selecionar(docs, AGORA)]
+    assert ids == ["a"]
+
+def test_gera_pagina_com_categorias_e_redes():
+    with tempfile.TemporaryDirectory() as t:
+        r = g.gerar([achado("a"), achado("b", cat="cmb")], t, Path(t) / "site", AGORA)
+        html = (Path(t) / "site" / "index.html").read_text(encoding="utf-8")
+        assert "Cama, mesa e banho" in html and "Beleza" in html
+        assert "instagram.com/ovigiadepreco" in html and "whatsapp.com/channel" in html
+        assert "Como associado da Amazon, ganho com compras qualificadas" in html
+        assert r["hash"]
+
+def test_hash_muda_so_quando_conteudo_muda():
+    with tempfile.TemporaryDirectory() as t:
+        h1 = g.gerar([achado("a")], t, Path(t) / "s1", AGORA)["hash"]
+        h2 = g.gerar([achado("a")], t, Path(t) / "s2", AGORA)["hash"]
+        h3 = g.gerar([achado("a", preco=40.0)], t, Path(t) / "s3", AGORA)["hash"]
+        assert h1 == h2 and h1 != h3
