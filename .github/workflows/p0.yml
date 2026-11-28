@@ -1,0 +1,53 @@
+name: P0 · prova de leitura
+
+on:
+  push:
+    branches: [main]
+    paths: ["p0/**", ".github/workflows/p0.yml"]
+  schedule:
+    # 7h45 e 20h45 em Brasília (UTC-3)
+    - cron: "45 10 * * *"
+    - cron: "45 23 * * *"
+  workflow_dispatch:
+    inputs:
+      ia:
+        description: "Testar também a IA gratuita (gasta até 40 dos 50 pedidos do dia)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: p0
+  cancel-in-progress: false
+
+jobs:
+  rodada:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar
+        run: pip install -r p0/requirements.txt
+
+      - name: Testes
+        run: python -m pytest -q p0
+
+      - name: Rodada
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python p0/rodar.py --ia "${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.ia) }}"
+
+      - name: Gravar relatório
+        run: |
+          git config user.name "vigia-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add relatorios
+          git commit -m "P0: relatório da rodada" || exit 0
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
