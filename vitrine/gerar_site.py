@@ -154,76 +154,120 @@ def ancora(nome):
 
 
 CSS = """
+/* Layout revisado em 28/11/2026 com os princípios da tasteskill 2.5 (Leonxlnx/taste-skill, MIT), mantendo a marca:
+   escala de espaço 4-8-12-16-24-32-48, texto de leitura 16px a 7:1, rótulos 13px sem caixa alta espaçada, um raio por tipo,
+   uma família de botões, hover só com ponteiro fino (card sobe 2px, foto 1.03, botão sobe 1px e afunda ao pressionar),
+   anel de foco visível, entrada única do topo e nada animado na rolagem. */
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--ameixa:#2D0A27;--ameixa2:#4A1A42;--lima:#D4EE1A;--lilas:#E9B8FF;--creme:#F6F1E9;--tinta:#2D0A27;--suave:#6E5A69}
-html{background:var(--creme);scroll-behavior:smooth}
-body{font-family:Inter,system-ui,sans-serif;color:var(--tinta);background:var(--creme);-webkit-font-smoothing:antialiased}
+:root{--ameixa:#2D0A27;--ameixa2:#4A1A42;--lima:#D4EE1A;--lilas:#E9B8FF;--creme:#F6F1E9;--tinta:#2D0A27;--texto:#4A3A47;--suave:#6E5A69;
+--claro:#D9CCD5;--linha:rgba(45,10,39,.12);--r-lg:20px;--r-md:12px;--r-sm:8px;--ease:cubic-bezier(.2,.8,.2,1);--ease-in:cubic-bezier(.22,1,.36,1);--gut:16px}
+@media(min-width:640px){:root{--gut:24px}}
+html{background:var(--creme);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.5;color:var(--tinta);background:var(--creme);-webkit-font-smoothing:antialiased}
 a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 18px 48px}
-header{background:var(--ameixa);color:var(--creme);border-radius:0 0 32px 32px;padding:28px 22px 26px;position:relative;overflow:hidden;max-width:1080px;margin:0 auto}
-header:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:var(--lilas);opacity:.18;right:-70px;top:-90px}
-header:after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:var(--lima);opacity:.16;left:-40px;bottom:-60px}
+:focus-visible{outline:2px solid var(--ameixa);outline-offset:2px}
+header :focus-visible,.sugira :focus-visible{outline-color:var(--lima)}
+.pular{position:absolute;left:var(--gut);top:-80px;z-index:5;background:var(--lima);color:var(--ameixa);font-weight:700;padding:12px 16px;border-radius:var(--r-sm);text-decoration:none}
+.pular:focus{top:12px}
+.wrap{max-width:1128px;margin:0 auto;padding:0 var(--gut) 48px}
+header{background:var(--ameixa);color:var(--creme);border-radius:0 0 32px 32px;padding:32px var(--gut);position:relative;overflow:hidden;max-width:1128px;margin:0 auto}
+@media(min-width:640px){header{padding:48px 48px 40px}}
+header:before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:var(--lilas);opacity:.18;right:-72px;top:-96px}
+header:after{content:"";position:absolute;width:128px;height:128px;border-radius:50%;background:var(--lima);opacity:.16;left:-40px;bottom:-64px}
 .top{display:flex;align-items:center;gap:16px;position:relative;z-index:1}
-.owl{width:76px;flex:none}
+.owl{width:72px;flex:none}
+@media(min-width:640px){.owl{width:88px}}
 .owl svg{width:100%;height:auto;display:block}
-.pill{display:inline-block;background:var(--lima);color:var(--ameixa);font-weight:800;font-size:12px;letter-spacing:2px;padding:6px 12px;border-radius:999px}
-h1{font-family:"Inter Tight",Inter,sans-serif;font-weight:800;font-size:32px;line-height:1.02;letter-spacing:-1px;margin-top:8px}
-.intro{position:relative;z-index:1;margin-top:16px;font-size:15px;line-height:1.45;color:rgba(246,241,233,.86);max-width:560px}
-.redes{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.redes a{text-decoration:none;font-size:13px;font-weight:700;padding:9px 13px;border-radius:999px;border:1.5px solid rgba(233,184,255,.5);color:var(--creme);min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.pill{display:inline-block;background:var(--lima);color:var(--ameixa);font-weight:700;font-size:13px;padding:4px 12px;border-radius:999px}
+h1{font-family:"Inter Tight",Inter,sans-serif;font-weight:800;font-size:clamp(32px,4.2vw + 16px,52px);line-height:1.02;letter-spacing:-.03em;margin-top:8px}
+.intro{position:relative;z-index:1;margin-top:16px;font-size:17px;line-height:1.55;color:var(--claro);max-width:52ch}
+.redes{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.redes a{text-decoration:none;font-size:15px;font-weight:600;padding:0 16px;border-radius:999px;border:1.5px solid rgba(233,184,255,.45);color:var(--creme);min-height:44px;display:inline-flex;align-items:center;gap:8px;
+transition:background-color 150ms var(--ease),border-color 150ms var(--ease),transform 150ms var(--ease)}
 .redes a.canal{background:var(--lima);border-color:var(--lima);color:var(--ameixa)}
-.redes svg{width:16px;height:16px;flex:none}
-.cats{display:flex;gap:8px;overflow-x:auto;padding:18px 0 4px;scrollbar-width:none}
+.redes svg{width:18px;height:18px;flex:none}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:24px 0 8px;scrollbar-width:none}
 .cats::-webkit-scrollbar{display:none}
-.cats a{flex:none;text-decoration:none;font-size:14px;font-weight:700;padding:10px 14px;border-radius:999px;background:#fff;border:1.5px solid rgba(45,10,39,.12);min-height:44px;display:inline-flex;align-items:center;gap:6px}
-.cats a span{color:var(--suave);font-weight:600}
+.cats a{flex:none;text-decoration:none;font-size:15px;font-weight:600;padding:0 16px;border-radius:999px;background:#fff;border:1px solid var(--linha);min-height:44px;display:inline-flex;align-items:center;gap:8px;
+transition:border-color 150ms var(--ease),background-color 150ms var(--ease)}
+.cats a span{color:var(--suave);font-weight:500;font-variant-numeric:tabular-nums}
 .cats a.sug{background:var(--lilas);border-color:var(--lilas)}
-section.cat{margin-top:26px;scroll-margin-top:12px}
-section.cat>h2{font-family:"Inter Tight",Inter,sans-serif;font-size:24px;letter-spacing:-.5px;display:flex;align-items:baseline;gap:10px}
-section.cat>h2 small{font-family:Inter,sans-serif;font-size:14px;font-weight:600;color:var(--suave);letter-spacing:0}
-.lista{margin-top:14px;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
-.card{background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 1px 0 rgba(45,10,39,.06),0 8px 24px -14px rgba(45,10,39,.35);display:flex;flex-direction:column}
-.img{display:block;background:#fff;aspect-ratio:1/1;position:relative;border-bottom:1px solid rgba(45,10,39,.08)}
-.img img{position:absolute;inset:28px;width:calc(100% - 56px);height:calc(100% - 56px);object-fit:contain;display:block}
+section.cat{margin-top:48px;scroll-margin-top:16px}
+section.cat>h2{font-family:"Inter Tight",Inter,sans-serif;font-weight:800;font-size:clamp(26px,1.2vw + 20px,34px);letter-spacing:-.02em;line-height:1.1;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+section.cat>h2 small{font-family:Inter,sans-serif;font-size:15px;font-weight:500;color:var(--suave);letter-spacing:0}
+.lista{margin-top:24px;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(272px,1fr))}
+@media(min-width:640px){.lista{gap:24px}}
+.card{background:#fff;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--linha);display:flex;flex-direction:column;
+transition:transform 180ms var(--ease),border-color 180ms var(--ease),box-shadow 180ms var(--ease)}
+.img{display:block;background:#fff;aspect-ratio:1/1;position:relative;border-bottom:1px solid var(--linha);overflow:hidden}
+.img img{position:absolute;inset:32px;width:calc(100% - 64px);height:calc(100% - 64px);object-fit:contain;display:block;transition:transform 600ms var(--ease)}
 .img.sem{display:flex;align-items:center;justify-content:center;background:var(--lilas)}
 .img.sem svg{width:96px;height:auto}
-.selo{position:absolute;right:14px;top:14px;background:var(--lima);color:var(--ameixa);font-weight:900;font-size:15px;padding:8px 12px;border-radius:999px;font-family:"Inter Tight",Inter,sans-serif}
-.corpo{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
-.loja{font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--suave)}
-h3{font-family:"Inter Tight",Inter,sans-serif;font-size:21px;line-height:1.15;letter-spacing:-.4px;margin-top:4px}
-.sub{font-size:14px;color:var(--suave);margin-top:4px;line-height:1.35}
-.precos{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap}
-.preco{font-family:"Inter Tight",Inter,sans-serif;font-weight:900;font-size:32px;letter-spacing:-1px;line-height:1}
-.costuma{font-size:13px;color:var(--suave);text-align:right;line-height:1.35}
-.costuma b{color:var(--tinta)}
-.fala{margin-top:12px;font-size:14px;font-style:italic;color:var(--ameixa2)}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:auto;min-height:52px;border-radius:16px;background:var(--ameixa);color:var(--creme);text-decoration:none;font-weight:800;font-size:16px;border:0;cursor:pointer;width:100%;font-family:inherit}
-.corpo .btn{margin-top:14px}
-.nota{font-size:12px;color:var(--suave);margin-top:8px;text-align:center}
-.vazio{margin-top:22px;background:#fff;border-radius:26px;padding:28px 22px;text-align:center}
-.vazio svg{width:90px;height:auto}
-.vazio h2{margin-top:10px;font-family:"Inter Tight",Inter,sans-serif}
-.vazio p{margin-top:8px;font-size:15px;line-height:1.45;color:var(--suave)}
-.bf{position:relative;z-index:1;margin-top:16px;background:var(--lima);color:var(--ameixa);border-radius:16px;padding:12px 14px;font-weight:900;font-size:14px;letter-spacing:1.5px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;max-width:560px}
-.bf span{font-weight:700;letter-spacing:0}
-.verdade{display:inline-block;margin-top:8px;background:var(--lilas);color:var(--ameixa);font-size:12px;font-weight:800;padding:6px 10px;border-radius:999px;align-self:flex-start}
-.sugira{margin-top:34px;background:var(--ameixa);color:var(--creme);border-radius:28px;padding:26px 22px;scroll-margin-top:12px;display:grid;gap:18px}
-@media(min-width:820px){.sugira{grid-template-columns:1fr 1.2fr;align-items:start;padding:32px}}
-.sugira h2{font-family:"Inter Tight",Inter,sans-serif;font-size:26px;letter-spacing:-.5px;line-height:1.1}
-.sugira p{margin-top:10px;font-size:15px;line-height:1.5;color:rgba(246,241,233,.86)}
-.sugira form{display:grid;gap:12px}
-.sugira label{font-size:14px;font-weight:700;display:grid;gap:6px}
-.sugira label small{font-weight:500;color:rgba(246,241,233,.7)}
-.sugira input,.sugira textarea{font:inherit;font-size:16px;color:var(--tinta);background:var(--creme);border:2px solid transparent;border-radius:14px;padding:12px 14px;min-height:48px;width:100%}
-.sugira textarea{min-height:96px;resize:vertical}
-.sugira input:focus,.sugira textarea:focus{outline:none;border-color:var(--lima)}
+.selo{position:absolute;right:16px;top:16px;background:var(--lima);color:var(--ameixa);font-weight:800;font-size:15px;padding:8px 12px;border-radius:999px;font-family:"Inter Tight",Inter,sans-serif;font-variant-numeric:tabular-nums}
+.corpo{padding:16px 24px 24px;display:flex;flex-direction:column;flex:1}
+@media(max-width:639px){.corpo{padding:16px 16px 16px}}
+.loja{font-size:13px;font-weight:600;color:var(--suave)}
+h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:800;font-size:22px;line-height:1.15;letter-spacing:-.015em;margin-top:4px}
+.sub{font-size:16px;color:var(--texto);margin-top:4px;line-height:1.45}
+.precos{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:16px;flex-wrap:wrap}
+.preco{font-family:"Inter Tight",Inter,sans-serif;font-weight:900;font-size:34px;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.costuma{font-size:14px;color:var(--suave);text-align:right;line-height:1.35}
+.costuma b{display:block;font-size:16px;color:var(--texto);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fala{margin-top:12px;font-size:16px;font-style:italic;line-height:1.45;color:var(--ameixa2)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:auto;min-height:48px;padding:0 24px;border-radius:var(--r-md);background:var(--ameixa);color:var(--creme);text-decoration:none;font-weight:700;font-size:16px;border:0;cursor:pointer;width:100%;font-family:inherit;
+transition:background-color 150ms var(--ease),transform 150ms var(--ease)}
+.corpo .btn{margin-top:16px}
+.nota{font-size:13px;color:var(--suave);margin-top:8px;text-align:center;line-height:1.4}
+.vazio{margin-top:24px;background:#fff;border-radius:var(--r-lg);border:1px solid var(--linha);padding:32px 24px;text-align:center}
+.vazio svg{width:96px;height:auto}
+.vazio h2{margin-top:12px;font-family:"Inter Tight",Inter,sans-serif;font-weight:800}
+.vazio p{margin:8px auto 0;font-size:16px;line-height:1.5;color:var(--texto);max-width:52ch}
+.vazio .btn{margin:24px auto 0;max-width:320px}
+.bf{position:relative;z-index:1;margin-top:24px;background:var(--lima);color:var(--ameixa);border-radius:var(--r-md);padding:12px 16px;font-weight:800;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;max-width:560px}
+.bf span{font-weight:600;font-variant-numeric:tabular-nums}
+.verdade{display:inline-block;margin-top:8px;background:var(--lilas);color:var(--ameixa);font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;align-self:flex-start}
+.sugira{margin-top:64px;background:var(--ameixa);color:var(--creme);border-radius:var(--r-lg);padding:32px var(--gut);scroll-margin-top:16px;display:grid;gap:24px}
+@media(min-width:820px){.sugira{grid-template-columns:1fr 1.15fr;align-items:start;gap:48px;padding:48px}}
+.sugira h2{font-family:"Inter Tight",Inter,sans-serif;font-weight:800;font-size:clamp(28px,1.4vw + 20px,38px);letter-spacing:-.02em;line-height:1.08}
+.sugira p{margin-top:12px;font-size:17px;line-height:1.55;color:var(--claro);max-width:46ch}
+.sugira form{display:grid;gap:16px}
+.sugira .campo{display:grid;gap:8px}
+.sugira label{font-size:15px;font-weight:600}
+.sugira .dica{font-size:14px;color:var(--claro);margin-top:-4px}
+.sugira input,.sugira textarea{font:inherit;font-size:16px;color:var(--tinta);background:var(--creme);border:2px solid transparent;border-radius:var(--r-md);padding:12px 16px;min-height:48px;width:100%;
+transition:border-color 140ms var(--ease),box-shadow 140ms var(--ease)}
+.sugira textarea{min-height:104px;resize:vertical}
+.sugira input:focus,.sugira textarea:focus{outline:none;border-color:var(--lima);box-shadow:0 0 0 3px rgba(212,238,26,.35)}
+.sugira [aria-invalid=true]{border-color:#FFB4A8}
+.sugira .erro-campo{font-size:14px;font-weight:600;color:#FFD1C9}
 .sugira .btn{background:var(--lima);color:var(--ameixa)}
-.sugira .aviso{font-size:12px;color:rgba(246,241,233,.7);line-height:1.45}
-.sugira .ok{background:var(--lima);color:var(--ameixa);border-radius:16px;padding:16px;font-weight:700;line-height:1.45}
-.sugira .erro{color:var(--lima);font-weight:700;font-size:14px}
+.sugira .aviso{font-size:14px;color:var(--claro);line-height:1.5}
+.sugira .status{font-size:15px;font-weight:600;color:var(--lima);min-height:1.5em}
+.sugira .ok{background:var(--lima);color:var(--ameixa);border-radius:var(--r-md);padding:16px;font-weight:600;line-height:1.5}
 .oculto{display:none!important}
-footer{margin-top:28px;font-size:12px;line-height:1.55;color:var(--suave);max-width:720px}
+footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--linha);font-size:14px;line-height:1.6;color:var(--suave);max-width:72ch}
 footer p+p{margin-top:8px}
+/* hover só com ponteiro fino; o toque e o teclado veem o foco */
+@media(hover:hover) and (pointer:fine){
+.card:has(a:hover){transform:translateY(-2px);border-color:rgba(45,10,39,.22);box-shadow:0 12px 24px -12px rgba(45,10,39,.10)}
+.img:hover img{transform:scale(1.03)}
+.btn:hover{background:#4A2443;transform:translateY(-1px)}
+.sugira .btn:hover{background:#C3DC10}
+.redes a:hover{border-color:var(--lilas);transform:translateY(-1px)}
+.redes a.canal:hover{background:#C3DC10}
+.cats a:hover{border-color:rgba(45,10,39,.35)}
+.cats a.sug:hover{background:#DFA6F8}}
+.btn:active{transform:translateY(1px) scale(.985);transition-duration:90ms}
+/* entrada única do topo ao carregar */
+@keyframes sobe{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes assenta{from{transform:scale(.96)}to{transform:none}}
+.entra .owl{animation:assenta 900ms var(--ease-in) both}
+.entra h1,.entra .pill{animation:sobe 700ms var(--ease-in) both}
+.entra .intro{animation:sobe 520ms var(--ease-in) 160ms both}
+.entra .bf{animation:sobe 520ms var(--ease-in) 220ms both}
+.entra .redes{animation:sobe 520ms var(--ease-in) 280ms both}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition-property:color,background-color,border-color,opacity!important;scroll-behavior:auto!important}
+.card:has(a:hover),.btn:hover,.btn:active,.redes a:hover{transform:none!important}.img:hover img{transform:none!important}}
 """
 
 ICONES = {
@@ -268,22 +312,32 @@ def sugestao_html(form):
         return f"""<section class="sugira" id="sugira">{topo}
 <div><a class="btn" href="{INSTAGRAM}" rel="noopener" target="_blank">Mandar no Instagram ↗</a></div></section>"""
     c = form["campos"]
-    insta = f'<label>Seu @ no Instagram <small>(opcional, se quiser que eu te marque quando achar)</small><input name="{e(c["instagram"])}" autocomplete="off" maxlength="60" placeholder="@seuperfil"></label>' if c.get("instagram") else ""
-    link = f'<label>Link do produto <small>(opcional)</small><input name="{e(c["link"])}" type="url" inputmode="url" maxlength="500" placeholder="https://"></label>' if c.get("link") else ""
+    insta = (f'<div class="campo"><label for="sg-insta">Seu @ no Instagram (opcional)</label><p class="dica" id="sg-insta-dica">Se quiser que eu te marque quando achar.</p>'
+             f'<input id="sg-insta" name="{e(c["instagram"])}" autocomplete="off" maxlength="60" placeholder="@seuperfil" aria-describedby="sg-insta-dica"></div>') if c.get("instagram") else ""
+    link = (f'<div class="campo"><label for="sg-link">Link do produto (opcional)</label>'
+            f'<input id="sg-link" name="{e(c["link"])}" type="url" inputmode="url" maxlength="500" placeholder="https://" aria-describedby="sg-link-erro">'
+            f'<p class="erro-campo oculto" id="sg-link-erro">Cole o link completo, começando com https://, ou deixe em branco.</p></div>') if c.get("link") else ""
     return f"""<section class="sugira" id="sugira">{topo}
-<div><form data-sugestao action="{e(form["acao"])}" method="POST" target="envio-sugestao">
-<label>Qual produto? <small>Marca, modelo e tamanho, se souber</small><textarea name="{e(c["produto"])}" required maxlength="500" placeholder="Ex.: Air fryer Mondial 4 litros, 127 V"></textarea></label>
+<div><form data-sugestao action="{e(form["acao"])}" method="POST" target="envio-sugestao" novalidate>
+<div class="campo"><label for="sg-produto">Qual produto?</label><p class="dica" id="sg-produto-dica">Marca, modelo e tamanho, se souber.</p>
+<textarea id="sg-produto" name="{e(c["produto"])}" maxlength="500" placeholder="Ex.: Air fryer Mondial 4 litros, 127 V" aria-describedby="sg-produto-dica sg-produto-erro"></textarea>
+<p class="erro-campo oculto" id="sg-produto-erro">Escreva qual produto você quer que eu vigie.</p></div>
 {link}{insta}
 <button class="btn" type="submit">Mandar sugestão</button>
-<p class="erro oculto" data-erro role="alert">Não consegui enviar agora. Tente de novo em instantes.</p>
+<p class="status" data-status role="status" aria-live="polite"></p>
 <p class="aviso">Não precisa de cadastro. Não peço nome, e-mail nem telefone. Leio todas as sugestões, mas não consigo vigiar todas.</p>
 </form>
-<p class="ok oculto" data-ok role="status">Recebi! 🦉 Se eu começar a vigiar e o preço cair de verdade, aparece aqui e nas redes.</p>
+<p class="ok oculto" data-ok tabindex="-1">Sugestão enviada. Se eu começar a vigiar e o preço cair de verdade, aparece aqui e nas redes.</p>
 <iframe name="envio-sugestao" title="envio" class="oculto"></iframe></div>
-<script>(function(){{var f=document.querySelector("[data-sugestao]"),ok=document.querySelector("[data-ok]"),er=document.querySelector("[data-erro]");
-f.addEventListener("submit",function(ev){{ev.preventDefault();er.classList.add("oculto");var b=f.querySelector("button");b.disabled=true;
-fetch(f.action,{{method:"POST",mode:"no-cors",body:new FormData(f)}}).then(function(){{f.classList.add("oculto");ok.classList.remove("oculto")}})
-.catch(function(){{er.classList.remove("oculto");b.disabled=false}})}})}})()</script>
+<script>(function(){{var f=document.querySelector("[data-sugestao]"),ok=document.querySelector("[data-ok]"),st=document.querySelector("[data-status]");
+function marca(el,ruim){{if(!el)return;var er=document.getElementById(el.id+"-erro");el.setAttribute("aria-invalid",ruim?"true":"false");if(er)er.classList.toggle("oculto",!ruim)}}
+f.addEventListener("submit",function(ev){{ev.preventDefault();var p=f.querySelector("#sg-produto"),l=f.querySelector("#sg-link"),erros=[];
+var pr=!p.value.trim();marca(p,pr);if(pr)erros.push(p);
+if(l){{var v=l.value.trim(),lr=v&&!/^https?:\/\/\S+\.\S+/.test(v);marca(l,lr);if(lr)erros.push(l)}}
+if(erros.length){{st.textContent=erros.length==1?"Falta corrigir 1 campo.":"Faltam corrigir "+erros.length+" campos.";erros[0].focus();return}}
+var b=f.querySelector("button"),t=setTimeout(function(){{st.textContent="Enviando…"}},300);b.disabled=true;
+fetch(f.action,{{method:"POST",mode:"no-cors",body:new FormData(f)}}).then(function(){{clearTimeout(t);st.textContent="";f.classList.add("oculto");ok.classList.remove("oculto");ok.focus()}})
+.catch(function(){{clearTimeout(t);st.textContent="Não consegui enviar agora. O que você escreveu continua aqui; tente de novo em instantes.";b.disabled=false}})}})}})()</script>
 </section>"""
 
 
@@ -291,7 +345,7 @@ def pagina(ofertas, agora, fotos_ok, form):
     atual = agora.astimezone(BRT).strftime("%d/%m, %Hh%M")
     bf = ""
     if agora < iso(BF_FIM):
-        bf = (f'<div class="bf" data-bf>BLACK FRIDAY DA CORUJA <span data-cd>até segunda, 30/11</span></div>'
+        bf = (f'<div class="bf" data-bf>Black Friday da Coruja <span data-cd>até segunda, 30/11</span></div>'
               f'<script>(function(){{var f=new Date("{BF_FIM}").getTime(),b=document.querySelector("[data-bf]"),c=document.querySelector("[data-cd]");'
               f'function t(){{var r=f-Date.now();if(r<=0){{b.remove();return}}var d=Math.floor(r/864e5),h=Math.floor(r%864e5/36e5),m=Math.floor(r%36e5/6e4);'
               f'c.textContent="termina em "+(d?d+"d ":"")+h+"h "+m+"min"}}t();setInterval(t,30000)}})()</script>')
@@ -316,18 +370,21 @@ def pagina(ofertas, agora, fotos_ok, form):
 <meta name="description" content="As promoções que a coruja do Vigia de Preço conferiu, por categoria, com link direto para a loja.">
 <meta property="og:title" content="Achados da Coruja · Vigia de Preço">
 <meta property="og:description" content="Só preço que caiu de verdade. Vigiou, comprou!">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#2D0A27">
 <link rel="icon" href="{favicon}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Inter+Tight:wght@800;900&display=swap" rel="stylesheet">
 <style>{CSS}</style></head>
 <body>
-<header><div class="top"><div class="owl">{OWL_CLARA}</div><div><span class="pill">VIGIA DE PREÇO</span><h1>Achados da Coruja</h1></div></div>
+<a class="pular" href="#ofertas">Pular para as ofertas</a>
+<header class="entra"><div class="top"><div class="owl">{OWL_CLARA}</div><div><span class="pill">Vigia de Preço</span><h1>Achados da Coruja</h1></div></div>
 <p class="intro">As promoções que eu conferi antes de mostrar aqui. Toque na oferta e vá direto pra loja.</p>
 {bf}
 <nav class="redes" aria-label="Redes da coruja">{redes_html()}</nav>
 </header>
-<div class="wrap">
+<div class="wrap" id="ofertas">
 {corpo}
 {sugestao_html(form)}
 <footer>
@@ -382,7 +439,7 @@ def gerar(docs, pasta_fotos, saida, agora, form=None):
     html_ = pagina(ofertas, agora, fotos_ok, form)
     (Path(saida) / "index.html").write_text(html_, encoding="utf-8")
     base = json.dumps([{k: o[k] for k in ("id", "preco", "foto", "link", "titulo", "validoAte", "rotulo", "categoria")} for o in ofertas]
-                      + [{"form": form}, {"fotos": sorted(fotos_ok.values())}], sort_keys=True)
+                      + [{"form": form}, {"fotos": sorted(fotos_ok.values())}, {"layout": hashlib.sha1(Path(__file__).read_bytes()).hexdigest()}], sort_keys=True)
     return {
         "ofertas": [f'{o["categoria"]} · {o["titulo"]} · {brl(o["preco"])} na {o["loja"]}' for o in ofertas],
         "ids": [o["id"] for o in ofertas],
