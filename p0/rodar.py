@@ -85,12 +85,18 @@ def baixar_fotos(lidos: list[dict], casos: dict, maximo: int = 10) -> list[dict]
         url = x["resultado"]["imagem"]
         if url.startswith("//"):
             url = "https:" + url
+        if url.startswith("http://"):
+            url = "https://" + url[len("http://"):]
         resp = leitor.baixar(url)
         data_url = ia.imagem_data_url(resp["conteudo"], resp["tipo"]) if resp["status"] == 200 else None
-        if not data_url:
-            continue
+        # Se o robô não conseguir baixar a foto, manda o endereço: o provedor da IA baixa.
+        envio = data_url or url
         vistos.add(x["produto"])
-        fotos.append({"produto": x["produto"], "loja": x["loja"], "data_url": data_url, "esperado": casos["produtos"][x["produto"]]})
+        fotos.append({
+            "produto": x["produto"], "loja": x["loja"], "data_url": envio,
+            "como": "foto baixada" if data_url else f"endereço da foto (download: {resp['status'] or resp['erro']}, {resp['tipo'][:20]})",
+            "esperado": casos["produtos"][x["produto"]],
+        })
     return fotos
 
 
@@ -119,6 +125,7 @@ def teste_ia(lidos: list[dict], casos: dict) -> dict:
     return {
         "modelos_disponiveis": [m["id"] for m in modelos],
         "fotos_testadas": len(fotos),
+        "fotos_origem": [{"produto": f["produto"], "loja": f["loja"], "como": f["como"]} for f in fotos],
         "fotos": fotos_res,
         "melhor_modelo": melhor["modelo"] if melhor else None,
         "paginas": paginas_res,
@@ -192,7 +199,8 @@ def relatorio_md(agora, lidos, casos, ok, consec, ml_api, promobit, res_ia, hist
     w("")
     for p in promobit:
         if p["falha"]:
-            w(f"- **{p['termo']}:** {p['falha']} (HTTP {p['status']})")
+            diag = f" · diagnóstico: {json.dumps(p['diagnostico'], ensure_ascii=False)[:400]}" if p.get("diagnostico") else ""
+            w(f"- **{p['termo']}:** {p['falha']} (HTTP {p['status']}){diag}")
         else:
             ofertas = "; ".join(f"{o['titulo']} · {brl(o['preco'])} na {o['loja']}" for o in p["ofertas"][:3])
             w(f"- **{p['termo']}:** {len(p['ofertas'])} ofertas lidas. {ofertas}")
@@ -207,6 +215,9 @@ def relatorio_md(agora, lidos, casos, ok, consec, ml_api, promobit, res_ia, hist
             w("")
             w("As fotos são as fotos das próprias lojas (mais limpas que foto de celular). O teste com fotos de pessoas fica para a P3.")
             w("")
+            if res_ia.get("fotos_origem"):
+                w("Fotos usadas: " + "; ".join(f"{casos['produtos'][f['produto']]['nome']} ({f['loja']}, {f['como']})" for f in res_ia["fotos_origem"]) + ".")
+                w("")
             for linha in res_ia["fotos"]:
                 w(f"**`{linha['modelo']}`: {linha.get('acertos', 0)} de {len(linha['casos'])} fotos certas**{' · ' + linha['abandonado'] if linha.get('abandonado') else ''}")
                 w("")

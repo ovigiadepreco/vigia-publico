@@ -68,29 +68,31 @@ def num(valor) -> float | None:
     return f if f > 0 else None
 
 
-def baixar(url: str, timeout: int = 25, json_ok: bool = False) -> dict:
+def baixar(url: str, timeout: int = 40, json_ok: bool = False, _tentativa: int = 1) -> dict:
     t = time.time()
     try:
         r = requests.get(url, headers=HEADERS, timeout=timeout, allow_redirects=True)
+    except requests.Timeout:
+        if _tentativa == 1:
+            return baixar(url, timeout, json_ok, _tentativa=2)
         return {
-            "status": r.status_code,
-            "url_final": r.url,
-            "texto": r.text if not json_ok else r.text,
-            "conteudo": r.content,
-            "tipo": r.headers.get("content-type", ""),
-            "ms": int((time.time() - t) * 1000),
-            "erro": None,
+            "status": None, "url_final": url, "texto": "", "conteudo": b"", "tipo": "",
+            "ms": int((time.time() - t) * 1000), "erro": "demorou mais de 40 s (2 tentativas)",
         }
     except requests.RequestException as e:
         return {
-            "status": None,
-            "url_final": url,
-            "texto": "",
-            "conteudo": b"",
-            "tipo": "",
-            "ms": int((time.time() - t) * 1000),
-            "erro": f"{type(e).__name__}: {str(e)[:160]}",
+            "status": None, "url_final": url, "texto": "", "conteudo": b"", "tipo": "",
+            "ms": int((time.time() - t) * 1000), "erro": f"{type(e).__name__}: {str(e)[:160]}",
         }
+    return {
+        "status": r.status_code,
+        "url_final": r.url,
+        "texto": r.text,
+        "conteudo": r.content,
+        "tipo": r.headers.get("content-type", ""),
+        "ms": int((time.time() - t) * 1000),
+        "erro": None,
+    }
 
 
 def bloqueado(resp: dict) -> str | None:
@@ -235,25 +237,36 @@ def ler_vtex(url: str) -> dict | None:
     itens = produto.get("items") or []
     if sku_pedido:
         itens = [i for i in itens if str(i.get("itemId")) == str(sku_pedido)] or itens
-    precos = []
+    # Cada item é uma variação (tamanho, volume). O menor preço entre
+    # variações diferentes enganaria; sem SKU no link, vale a primeira
+    # variação com estoque, como a loja mostra ao abrir a página.
+    por_item = []
     for item in itens:
+        precos = []
         for vendedor in item.get("sellers") or []:
             oferta = vendedor.get("commertialOffer") or {}
             p = num(oferta.get("Price"))
             if p and (oferta.get("AvailableQuantity", 0) > 0 or oferta.get("IsAvailable")):
                 precos.append(p)
-    imagem = None
-    if itens and itens[0].get("images"):
-        imagem = itens[0]["images"][0].get("imageUrl")
-    if not precos:
+        if precos:
+            por_item.append({"nome": item.get("name") or item.get("nameComplete"), "preco": min(precos), "item": item})
+    if not por_item:
         return {"falha": "API VTEX: produto sem estoque ou sem preço", "nome": produto.get("productName")}
+    escolhido = por_item[0]
+    imagem = None
+    if escolhido["item"].get("images"):
+        imagem = escolhido["item"]["images"][0].get("imageUrl")
+    metodo = "API pública VTEX"
+    if len(por_item) > 1:
+        metodo += f" ({len(por_item)} variações; usada: {escolhido['nome']})"
     return {
-        "preco": min(precos),
-        "metodo": "API pública VTEX",
+        "preco": escolhido["preco"],
+        "metodo": metodo,
         "nome": produto.get("productName"),
         "marca": produto.get("brand"),
         "imagem": imagem,
         "disponivel": True,
+        "variacoes": [{"nome": v["nome"], "preco": v["preco"]} for v in por_item],
     }
 
 
@@ -319,7 +332,19 @@ def ler_amazon(pagina: str) -> dict | None:
     m = re.search(r'data-old-hires="(https://[^"]+)"', pagina) or re.search(r'"hiRes":"(https://[^"]+)"', pagina)
     if m:
         imagem = m.group(1)
-    return {"preco": preco, "metodo": "página da Amazon", "nome": nome, "marca": None, "imagem": imagem, "disponivel": None}
+    # Diagnóstico: outros preços da página e se há vendedor principal (buy box).
+    candidatos = [num(v) for v in re.findall(r'class="a-offscreen">\s*R\$\s*(?:&nbsp;|\xa0)?\s*([\d\.,]+)', pagina)[:8]]
+    tem_buybox = "add-to-cart-button" in pagina or 'id="buybox"' in pagina
+    sem_vendedor = "Ver todas as opções de compra" in pagina or "See All Buying Options" in pagina
+    metodo = "página da Amazon"
+    detalhes = []
+    if not tem_buybox or sem_vendedor:
+        detalhes.append("sem vendedor principal na página")
+    if candidatos:
+        detalhes.append("preços na página: " + ", ".join(f"{c:.2f}" for c in candidatos if c))
+    if detalhes:
+        metodo += " (" + "; ".join(detalhes) + ")"
+    return {"preco": preco, "metodo": metodo, "nome": nome, "marca": None, "imagem": imagem, "disponivel": None}
 
 
 # ------------------------------------------------------------- leitura
@@ -437,4 +462,12 @@ def ler_promobit(termo: str) -> dict:
             break
     if not saida["ofertas"]:
         saida["falha"] = "nenhuma oferta reconhecida nos dados"
+        # Diagnóstico: quais campos aparecem perto de preços, para ajustar o leitor.
+        amostras = []
+        for d in _andar(dados):
+            if isinstance(d, dict) and any("price" in str(k).lower() for k in d):
+                amostras.append(sorted(str(k) for k in d)[:25])
+            if len(amostras) >= 3:
+                break
+        saida["diagnostico"] = {"chaves_topo": list((dados.get("props") or {}).get("pageProps", {}).keys())[:20], "objetos_com_preco": amostras}
     return saida

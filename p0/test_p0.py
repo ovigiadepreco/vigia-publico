@@ -134,3 +134,20 @@ def test_casos_validos():
         assert link["url"].startswith("https://")
     principais = {x["loja"] for x in casos["links"] if not x.get("extra") and not x.get("grupo")}
     assert principais == set(casos["lojas_principais"])
+
+
+def test_vtex_varias_variacoes_usa_a_primeira(monkeypatch):
+    dados = [{"productName": "Ultimate Luxe Oil", "brand": "Wella", "items": [
+        {"itemId": "10", "name": "100 ml", "sellers": [{"commertialOffer": {"Price": 151.9, "AvailableQuantity": 3}}]},
+        {"itemId": "11", "name": "30 ml", "sellers": [{"commertialOffer": {"Price": 76.9, "AvailableQuantity": 3}}]},
+    ]}]
+    monkeypatch.setattr(leitor, "baixar", lambda url, **_: {"status": 200, "texto": json.dumps(dados), "erro": None})
+    r = leitor.ler_vtex("https://loja.wella.com.br/oleo-x/p")
+    assert r["preco"] == 151.9
+    assert "2 variações" in r["metodo"]
+    r = leitor.ler_vtex("https://loja.wella.com.br/oleo-x/p?skuId=11")
+    assert r["preco"] == 76.9
+
+
+def test_json_no_fim_do_raciocinio():
+    assert ia.extrair_json('Penso que {"a": 1} não… final: {"preco": 41.99, "nome": "x"}') == {"preco": 41.99, "nome": "x"}

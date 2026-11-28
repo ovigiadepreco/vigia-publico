@@ -16,7 +16,7 @@ import unicodedata
 import requests
 
 API = "https://openrouter.ai/api/v1"
-LIMITE_PEDIDOS = 40
+LIMITE_PEDIDOS = int(os.environ.get("IA_LIMITE", "30"))
 PAUSA = 3.5  # segundos: fica abaixo de 20 por minuto
 PREFERENCIA = ("gemma", "qwen", "llama", "mistral", "nemotron", "gemini", "kimi")
 
@@ -66,7 +66,7 @@ def modelos_gratis_com_imagem(chave: str) -> list[dict]:
     return sorted(modelos, key=ordem)
 
 
-def perguntar(chave: str, modelo: str, conteudo, cota: Cota, max_tokens: int = 400) -> dict:
+def perguntar(chave: str, modelo: str, conteudo, cota: Cota, max_tokens: int = 1500) -> dict:
     if not cota.pode():
         return {"ok": False, "erro": "cota do teste atingida"}
     cota.usados += 1
@@ -96,20 +96,25 @@ def perguntar(chave: str, modelo: str, conteudo, cota: Cota, max_tokens: int = 4
     if r.status_code != 200:
         return {"ok": False, "erro": f"HTTP {r.status_code}: {r.text[:160]}", "ms": ms}
     try:
-        texto = r.json()["choices"][0]["message"]["content"] or ""
+        mensagem = r.json()["choices"][0]["message"]
     except (KeyError, IndexError, ValueError):
         return {"ok": False, "erro": "resposta sem texto", "ms": ms}
-    return {"ok": True, "texto": texto, "json": extrair_json(texto), "ms": ms}
+    texto = mensagem.get("content") or ""
+    # Modelos que "pensam" às vezes deixam a resposta só no raciocínio.
+    js = extrair_json(texto) or extrair_json(mensagem.get("reasoning") or mensagem.get("reasoning_content") or "")
+    if not texto and not js:
+        return {"ok": False, "erro": "resposta vazia", "ms": ms}
+    return {"ok": True, "texto": texto, "json": js, "ms": ms}
 
 
 def extrair_json(texto: str) -> dict | None:
-    m = re.search(r"\{.*\}", texto or "", re.S)
-    if not m:
-        return None
-    try:
-        return json.loads(m.group(0))
-    except json.JSONDecodeError:
-        return None
+    # Pega o último objeto JSON do texto (no raciocínio, a resposta vem no fim).
+    for m in reversed(list(re.finditer(r"\{[^{}]*\}", texto or "", re.S))):
+        try:
+            return json.loads(m.group(0))
+        except json.JSONDecodeError:
+            continue
+    return None
 
 
 def imagem_data_url(conteudo: bytes, tipo: str) -> str | None:
@@ -173,8 +178,8 @@ def testar_fotos(chave: str, modelos: list[dict], fotos: list[dict], cota: Cota,
             )
             # Modelo fora do ar ou recusando: não gasta a cota com ele.
             erros = [c for c in linha["casos"] if not c["ok"]]
-            if len(erros) >= 3 and len(erros) == len(linha["casos"]):
-                linha["abandonado"] = "3 erros seguidos"
+            if len(erros) >= 2 and len(erros) == len(linha["casos"]):
+                linha["abandonado"] = "2 erros seguidos (modelo fora do ar ou no limite)"
                 break
         resultados.append(linha)
     return resultados
