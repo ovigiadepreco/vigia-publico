@@ -1,11 +1,13 @@
-# P0 · rodada da noite de 28/11/2026 às 18h40 (Brasília)
+# P0 · rodada da noite de 28/11/2026 às 18h44 (Brasília)
+
+_Rodada de teste do código: não conta para as 3 rodadas seguidas._
 
 Robô identificado (`Mozilla/5.0 (compatible; VigiaDePrecoBot/0.1; +https://github.com/ovigiadepreco/vigia-publico)`), sem login. Preço certo = até 15% da referência de 27–28/11.
 
 ## Critério de pronto
 
-- **Esta rodada:** 2 de 10 lojas principais com todos os links certos (meta: 7).
-- **Últimas 3 rodadas seguidas:** 2 de 10 lojas certas nas três (❌ ainda não).
+- **Esta rodada:** 3 de 10 lojas principais com todos os links certos (meta: 7).
+- **Últimas 3 rodadas seguidas:** ainda faltam rodadas agendadas (0 de 3).
 
 ## Lojas principais
 
@@ -24,7 +26,7 @@ Robô identificado (`Mozilla/5.0 (compatible; VigiaDePrecoBot/0.1; +https://gith
 | Pague Menos | certo | La Roche-Posay Hyalu B5 Olhos 15 ml | R$ 220,99 | R$ 220,99 | +0,0% | API pública VTEX |
 | Panvel | sem preço | Neostrata Minesol Oil Control FPS 70 40 g | — | R$ 67,90 | — | recusado (HTTP 403) |
 | Panvel | sem preço | Bioré Óleo Demaquilante 150 ml | — | R$ 55,99 | — | recusado (HTTP 403) |
-| Época Cosméticos | sem preço | L'Oréal Absolut Repair Molecular Leave-in 100 ml | — | R$ 245,00 | — | recusado (HTTP 429) |
+| Época Cosméticos | certo | L'Oréal Absolut Repair Molecular Leave-in 100 ml | R$ 257,90 | R$ 245,00 | +5,3% | metatag de preço |
 | Época Cosméticos | certo | L'Oréal Absolut Repair Óleo 10 em 1 90 ml | R$ 191,90 | R$ 182,30 | +5,3% | metatag de preço |
 | KaBuM! | certo | Samsung Galaxy S25 FE 256 GB | R$ 3.779,10 | R$ 3.779,10 | +0,0% | dados estruturados (JSON-LD) |
 | Centauro | sem preço | Tênis Osklen Arpx Straps | — | R$ 554,30 | — | recusado (HTTP 403) |
