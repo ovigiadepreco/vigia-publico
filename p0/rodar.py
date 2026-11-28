@@ -87,10 +87,16 @@ def baixar_fotos(lidos: list[dict], casos: dict, maximo: int = 10) -> list[dict]
             url = "https:" + url
         if url.startswith("http://"):
             url = "https://" + url[len("http://"):]
+        time.sleep(3)  # os servidores de imagem limitam pedidos seguidos (429)
         resp = leitor.baixar(url)
+        if resp["status"] == 429:
+            time.sleep(10)
+            resp = leitor.baixar(url)
         data_url = ia.imagem_data_url(resp["conteudo"], resp["tipo"]) if resp["status"] == 200 else None
-        # Se o robô não conseguir baixar a foto, manda o endereço: o provedor da IA baixa.
-        envio = data_url or url
+        # Nem todo modelo grátis aceita o endereço da foto: sem download, a foto fica de fora.
+        if not data_url:
+            continue
+        envio = data_url
         vistos.add(x["produto"])
         fotos.append({
             "produto": x["produto"], "loja": x["loja"], "data_url": envio,

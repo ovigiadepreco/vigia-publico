@@ -310,14 +310,16 @@ def ler_shopify(url: str) -> dict | None:
 # ------------------------------------------------------------- Amazon
 
 def ler_amazon(pagina: str) -> dict | None:
+    # O preço a pagar vem marcado como "priceToPay"; sem ele, o primeiro preço
+    # da página é o do vendedor principal (conferido na rodada de 28/11).
     preco = None
-    for ancora in ("corePriceDisplay_desktop_feature_div", "corePrice_feature_div", "apex_desktop", "priceToPay"):
-        i = pagina.find(ancora)
-        if i >= 0:
-            m = re.search(r'class="a-offscreen">\s*R\$\s*(?:&nbsp;|\xa0)?\s*([\d\.,]+)', pagina[i : i + 8000])
-            if m:
-                preco = num(m.group(1))
-                break
+    m = re.search(r'priceToPay.{0,400}?class="a-offscreen">\s*R\$\s*(?:&nbsp;|\xa0)?\s*([\d\.,]+)', pagina, re.S)
+    if m:
+        preco = num(m.group(1))
+    if not preco:
+        m = re.search(r'class="a-offscreen">\s*R\$\s*(?:&nbsp;|\xa0)?\s*([\d\.,]+)', pagina)
+        if m:
+            preco = num(m.group(1))
     if not preco:
         m = re.search(r'"priceAmount"\s*:\s*([\d\.]+)', pagina)
         if m:

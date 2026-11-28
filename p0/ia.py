@@ -128,14 +128,14 @@ def imagem_data_url(conteudo: bytes, tipo: str) -> str | None:
 
 PROMPT_FOTO = (
     "Esta é a foto de um produto vendido no Brasil. Identifique o produto. "
-    'Responda só com JSON, sem texto em volta: {"marca": "...", "modelo": "...", '
-    '"nome": "...", "tamanho": "..."}. Use null no que não souber.'
+    'Responda só com JSON, sem texto em volta, no formato {"marca": "<marca>", "modelo": "<modelo>", '
+    '"nome": "<nome do produto>", "tamanho": "<tamanho ou volume>"}. Use null no que não souber.'
 )
 
 PROMPT_PAGINA = (
     "Abaixo está o texto de uma página de produto de uma loja brasileira. "
     "Qual é o preço à vista do produto principal, sem frete, em reais? "
-    'Responda só com JSON, sem texto em volta: {"preco": 123.45, "nome": "..."}. '
+    'Responda só com JSON, sem texto em volta, no formato {"preco": <número com ponto decimal>, "nome": "<nome do produto>"}. '
     "Use null se o preço não aparecer.\n\n---\n"
 )
 
@@ -190,7 +190,7 @@ def testar_paginas(chave: str, modelo: str, paginas: list[dict], cota: Cota) -> 
     for p in paginas:
         if not cota.pode():
             break
-        resp = perguntar(chave, modelo, PROMPT_PAGINA + p["texto"], cota, max_tokens=200)
+        resp = perguntar(chave, modelo, PROMPT_PAGINA + p["texto"], cota, max_tokens=3000)
         preco_ia = None
         if resp.get("json"):
             try:
