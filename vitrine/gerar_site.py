@@ -201,8 +201,11 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 .redes a{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(246,241,233,.22);color:var(--creme);
 transition:background-color 160ms var(--ease),border-color 160ms var(--ease),transform 160ms var(--ease)}
 .redes a svg{width:19px;height:19px}
-.redes a.canal{width:auto;padding:0 18px 0 14px;gap:8px;background:var(--lima);border-color:var(--lima);color:var(--ameixa);font-weight:700;font-size:15px;text-decoration:none}
-@media(max-width:560px){.redes a.canal span{display:none}.redes a.canal{width:44px;padding:0}}
+.redes a.canal{width:auto;height:44px;border-radius:999px;padding:0 16px 0 5px;gap:10px;background:var(--lima);border-color:transparent;color:var(--ameixa);font-weight:600;font-size:14px;letter-spacing:.01em;text-decoration:none;box-shadow:0 6px 20px -8px rgba(212,238,26,.55)}
+.redes a.canal .ic{width:34px;height:34px;border-radius:50%;background:var(--ameixa);color:var(--lima);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.redes a.canal .ic svg{width:17px;height:17px}
+.redes a.canal .seta{opacity:.55;font-size:13px;margin-left:-2px}
+@media(max-width:560px){.redes a.canal span:not(.ic){display:none}.redes a.canal{width:44px;padding:0;justify-content:center;background:transparent;border:1px solid rgba(212,238,26,.6);box-shadow:none}.redes a.canal .ic{width:32px;height:32px;background:var(--lima);color:var(--ameixa)}}
 .palco{display:grid;gap:40px;padding:32px 0 64px;align-items:center}
 @media(min-width:960px){.palco{grid-template-columns:1.1fr .9fr;gap:56px;padding:12px 0 56px}}
 .chamada .bf b{font-weight:inherit}
@@ -308,29 +311,31 @@ transition:background-color 150ms var(--ease),border-color 150ms var(--ease),opa
 max-width:calc(var(--max) + 0px);margin-inline:auto}
 .trilho::-webkit-scrollbar{display:none}
 @media(min-width:720px){.trilho{gap:20px}}
-.card{flex:none;width:min(82vw,320px);scroll-snap-align:start;display:flex;flex-direction:column;border-radius:28px;background:#fff;border:1px solid var(--linha);overflow:hidden;position:relative;
+.card{flex:none;width:min(78vw,296px);scroll-snap-align:start;display:flex;flex-direction:column;border-radius:28px;background:#fff;border:1px solid var(--linha);overflow:hidden;position:relative;
 transition:transform 220ms var(--ease),box-shadow 220ms var(--ease)}
-.card.largo{width:min(88vw,560px)}
+
 .card{scroll-margin-top:96px;scroll-margin-left:var(--gut)}
 .card:target{box-shadow:0 0 0 3px var(--lima),0 0 0 6px var(--ameixa);animation:pisca 1.2s var(--ease) 2}
 @keyframes pisca{50%{box-shadow:0 0 0 3px var(--lima),0 0 0 10px rgba(45,10,39,.25)}}
-@media(min-width:720px){.card.largo{flex-direction:row}.card.largo .img{width:48%;aspect-ratio:auto}.card.largo .corpo{width:52%}}
-.img{display:block;position:relative;aspect-ratio:1/1;overflow:hidden;background:var(--tom,#F3ECE2)}
+
+.img{display:block;position:relative;aspect-ratio:5/4;overflow:hidden;background:var(--tom,#F3ECE2)}
 .card:nth-child(4n+2){--tom:#F1E3F7}.card:nth-child(4n+3){--tom:#EEF4CE}.card:nth-child(4n+4){--tom:#EAE7F3}
-.img img{position:absolute;inset:14%;width:72%;height:72%;object-fit:contain;filter:drop-shadow(0 16px 18px rgba(45,10,39,.14));transition:transform 600ms var(--ease)}
+.img img{position:absolute;inset:10%;width:80%;height:80%;object-fit:contain;mix-blend-mode:multiply;transition:transform 600ms var(--ease)}
 .img.sem svg{position:absolute;inset:26%;width:48%;height:auto}
 .selo{position:absolute;left:14px;top:14px;background:var(--ameixa);color:var(--lima);font-family:var(--disp);font-weight:900;font-size:16px;padding:7px 12px;border-radius:999px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .lj{position:absolute;right:14px;top:14px;background:rgba(255,255,255,.85);backdrop-filter:blur(6px);font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px}
-.corpo{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
-h3{font-family:var(--disp);font-weight:800;font-size:21px;line-height:1.12;letter-spacing:-.015em}
-.sub{font-size:15px;color:var(--texto);margin-top:6px;line-height:1.45}
+.corpo{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+h3{font-family:var(--disp);font-weight:800;font-size:19px;line-height:1.15;letter-spacing:-.015em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.sub{font-size:14px;color:var(--texto);margin-top:4px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.img .verdade{position:absolute;left:14px;bottom:12px;margin:0;box-shadow:0 4px 12px -6px rgba(45,10,39,.4)}
 .verdade{display:inline-flex;gap:6px;margin-top:10px;background:var(--lilas);color:var(--ameixa);font-size:13px;font-weight:700;padding:5px 10px;border-radius:10px;align-self:flex-start;line-height:1.3}
-.precos{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:16px}
+.precos{display:flex;flex-direction:column;gap:2px;margin-top:auto;padding-top:14px;border-top:1px solid var(--linha);margin-top:auto}
+.corpo .fala+.precos,.corpo .sub+.precos,.corpo h3+.precos,.corpo .verdade+.precos{margin-top:14px}
 .preco{font-family:var(--disp);font-weight:900;font-size:34px;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
 .costuma{font-size:14px;color:var(--suave);line-height:1.3}
 .costuma b{font-weight:700;color:var(--texto);font-variant-numeric:tabular-nums;white-space:nowrap}
-.fala{margin-top:12px;font-family:var(--serif);font-style:italic;font-size:17px;line-height:1.4;color:var(--ameixa2)}
-.corpo .bt{margin-top:16px;width:100%;min-height:48px}
+.fala{margin-top:10px;font-family:var(--serif);font-style:italic;font-size:15px;line-height:1.35;color:var(--ameixa2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
+.corpo .bt{margin-top:14px;width:100%;min-height:46px;font-size:15px}
 .nota{font-size:12.5px;color:var(--suave);margin-top:10px;line-height:1.4}
 
 .vazio{margin:72px auto 0;max-width:640px;text-align:center;padding:0 var(--gut)}
@@ -435,7 +440,7 @@ def redes_html():
     out = []
     for c, u, i, t in itens:
         if c:
-            out.append(f'<a class="{c}" href="{u}" rel="noopener" target="_blank" aria-label="{t}">{ICONES[i]}<span>Canal no WhatsApp</span></a>')
+            out.append(f'<a class="{c}" href="{u}" rel="noopener" target="_blank" aria-label="{t}"><span class="ic">{ICONES[i]}</span><span>Canal no WhatsApp</span><span class="seta" aria-hidden="true">↗</span></a>')
         else:
             out.append(f'<a href="{u}" rel="noopener" target="_blank" aria-label="{t}" title="{t}">{ICONES[i]}</a>')
     return "".join(out)
@@ -502,9 +507,10 @@ def nota(o):
 
 def card(o, fotos_ok, largo=False):
     extra = f'<span class="selo">−{o["desconto"]}%</span><span class="lj">{e(o["loja"])}</span>'
+    if o.get("verdade"):
+        extra += f'<span class="verdade" title="{e(o["verdade"])}">✓ {e(o["verdade"].split(":")[0])}</span>'
     return f"""<article class="card{' largo' if largo else ''}" id="{ancora_oferta(o["id"])}">{foto(o, fotos_ok, "img", extra)}<div class="corpo">
 <h3>{e(o["titulo"])}</h3>{f'<p class="sub">{e(o["sub"])}</p>' if o["sub"] else ''}
-{f'<span class="verdade">✓ {e(o["verdade"])}</span>' if o.get("verdade") else ''}
 {f'<p class="fala">“{e(o["fala"])}”</p>' if o["fala"] else ''}
 <div class="precos"><div class="preco">{brl(o["preco"])}</div><div class="costuma">{e(o["rotulo"])} <b>{brl(o["mediana"])}</b></div></div>
 <a class="bt escuro" href="{e(o["link"])}" rel="{rel_de(o)}" target="_blank">Ver na {e(o["loja"])} ↗</a>
@@ -581,7 +587,7 @@ def pagina(ofertas, agora, fotos_ok, form):
             com_foto = [o for o in lst if o["foto"] in fotos_ok]
             if len(lst) > 1 and com_foto:
                 lst = [com_foto[0]] + [o for o in lst if o is not com_foto[0]]
-            cards = "".join(card(o, fotos_ok, largo=(i == 0 and len(lst) > 1 and o["foto"] in fotos_ok)) for i, o in enumerate(lst))
+            cards = "".join(card(o, fotos_ok) for o in lst)
             secoes.append(f'<section class="cat" id="{a}" aria-labelledby="h-{a}"><div class="in"><div class="cab"><h2 id="h-{a}">{e(n)}'
                           f'<span class="qtd">{len(lst)} {"oferta" if len(lst) == 1 else "ofertas"}</span></h2>{ctrl}</div></div>'
                           f'<div class="trilho" id="tr-{a}" tabindex="0" aria-label="Ofertas de {e(n)}">{cards}</div></section>')
