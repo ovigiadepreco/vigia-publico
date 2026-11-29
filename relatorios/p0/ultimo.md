@@ -1,13 +1,13 @@
-# P0 · rodada da noite de 28/11/2026 às 18h44 (Brasília)
+# P0 · rodada da noite de 28/11/2026 às 21h23 (Brasília)
 
-_Rodada de teste do código: não conta para as 3 rodadas seguidas._
+_Rodada agendada: conta para as 3 rodadas seguidas._
 
 Robô identificado (`Mozilla/5.0 (compatible; VigiaDePrecoBot/0.1; +https://github.com/ovigiadepreco/vigia-publico)`), sem login. Preço certo = até 15% da referência de 27–28/11.
 
 ## Critério de pronto
 
 - **Esta rodada:** 3 de 10 lojas principais com todos os links certos (meta: 7).
-- **Últimas 3 rodadas seguidas:** ainda faltam rodadas agendadas (0 de 3).
+- **Últimas 3 rodadas seguidas:** ainda faltam rodadas agendadas (1 de 3).
 
 ## Lojas principais
 
@@ -39,7 +39,7 @@ Robô identificado (`Mozilla/5.0 (compatible; VigiaDePrecoBot/0.1; +https://gith
 | --- | --- | --- | --- | --- |
 | Fast Shop | certo | R$ 99,90 | R$ 93,91 | API pública VTEX |
 | Amo Beleza | conferir | R$ 189,90 | R$ 302,00 | API pública VTEX |
-| Wella (site oficial) | certo | R$ 151,90 | R$ 151,90 | API pública VTEX (2 variações; usada: Óleo Wella Professionals Ultimate Luxe Oil 100ml) |
+| Wella (site oficial) | conferir | R$ 76,90 | R$ 151,90 | API pública VTEX |
 | Britânia (site oficial) | certo | R$ 99,90 | R$ 99,90 | API pública VTEX |
 | The North Face (site oficial) | certo | R$ 449,00 | R$ 449,00 | API pública VTEX (4 variações; usada: M) |
 | Osklen (site oficial) | certo | R$ 647,00 | R$ 647,00 | API pública VTEX (4 variações; usada: Canvas ag sneaker masc - areia - 42) |
