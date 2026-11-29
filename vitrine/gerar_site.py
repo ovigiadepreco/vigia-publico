@@ -195,6 +195,7 @@ transition:background-color 160ms var(--ease),border-color 160ms var(--ease),tra
 @media(max-width:560px){.redes a.canal span{display:none}.redes a.canal{width:44px;padding:0}}
 .palco{display:grid;gap:40px;padding:32px 0 64px;align-items:center}
 @media(min-width:960px){.palco{grid-template-columns:1.05fr .95fr;gap:56px;padding:48px 0 88px}}
+.chamada .bf b{font-weight:inherit}
 .chamada .bf em{font-family:inherit;font-style:normal;font-weight:inherit;letter-spacing:0}
 .chamada .bf{display:inline-flex;align-items:center;gap:10px;background:rgba(212,238,26,.12);border:1px solid rgba(212,238,26,.4);color:var(--lima);
 font-weight:700;font-size:14px;padding:8px 14px 8px 10px;border-radius:999px}
@@ -527,7 +528,7 @@ def pagina(ofertas, agora, fotos_ok, form):
     atual = agora.astimezone(BRT).strftime("%d/%m, %Hh%M")
     bf = ""
     if agora < iso(BF_FIM):
-        bf = (f'<div class="bf" data-bf><i></i>Black Friday<em class="bfc"> da Coruja</em> <span data-cd>até segunda, 30/11</span></div>'
+        bf = (f'<div class="bf" data-bf><i></i><b class="bft">Black Friday<em class="bfc"> da Coruja</em></b><span data-cd>até segunda, 30/11</span></div>'
               f'<script>(function(){{var f=new Date("{BF_FIM}").getTime(),b=document.querySelector("[data-bf]"),c=document.querySelector("[data-cd]");'
               f'function t(){{var r=f-Date.now();if(r<=0){{b.remove();return}}var d=Math.floor(r/864e5),h=Math.floor(r%864e5/36e5),m=Math.floor(r%36e5/6e4);'
               f'c.textContent="· acaba em "+(d?d+"d ":"")+h+"h "+m+"min"}}t();setInterval(t,30000)}})()</script>')
