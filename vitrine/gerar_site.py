@@ -363,7 +363,11 @@ transition:border-color 140ms var(--ease),box-shadow 140ms var(--ease),backgroun
 .sugira .bt{width:100%}
 .sugira .aviso{font-size:14px;color:var(--claro);line-height:1.5}
 .sugira .status{font-size:15px;font-weight:600;color:var(--lima);min-height:1.5em}
-.sugira .ok{background:var(--lima);color:var(--ameixa);border-radius:16px;padding:18px;font-weight:600;line-height:1.5}
+.sugira .ok{background:var(--lima);color:var(--ameixa);border-radius:20px;padding:24px;font-weight:600;line-height:1.5;display:grid;gap:10px}
+.sugira .ok p{color:var(--ameixa);margin-top:0;max-width:none;font-size:16px}
+.sugira .ok .ok-t{font-family:var(--disp);font-weight:900;font-size:26px !important;letter-spacing:-.02em;line-height:1.1}
+.sugira .ok .ok-canal{font-weight:700;margin-top:4px}
+.sugira .ok .bt{margin-top:8px;width:100%}.sugira .ok .bt svg{width:20px;height:20px}
 .oculto{display:none!important}
 
 /* rodapé */
@@ -461,7 +465,10 @@ def sugestao_html(form):
 <p class="status" data-status role="status" aria-live="polite"></p>
 <p class="aviso">Não precisa de cadastro. Não peço nome, e-mail nem telefone. Leio todas as sugestões, mas não consigo vigiar todas.</p>
 </form>
-<p class="ok oculto" data-ok tabindex="-1">Sugestão enviada. Se eu começar a vigiar e o preço cair de verdade, aparece aqui e nas redes.</p>
+<div class="ok oculto" data-ok tabindex="-1"><p class="ok-t">Sugestão enviada. Obrigada!</p>
+<p>Se eu começar a vigiar e o preço cair de verdade, aparece aqui e nas redes.</p>
+<p class="ok-canal">No canal do WhatsApp fica fácil acompanhar os itens que eu vigio: cada achado chega direto no seu celular, sem precisar procurar.</p>
+<a class="bt escuro" href="{CANAL}" rel="noopener" target="_blank">{ICONES["whatsapp"]}Entrar no canal do WhatsApp</a></div>
 <iframe name="envio-sugestao" title="envio" class="oculto"></iframe></div>
 <script>(function(){{var f=document.querySelector("[data-sugestao]"),ok=document.querySelector("[data-ok]"),st=document.querySelector("[data-status]");
 function marca(el,ruim){{if(!el)return;var er=document.getElementById(el.id+"-erro");el.setAttribute("aria-invalid",ruim?"true":"false");if(er)er.classList.toggle("oculto",!ruim)}}
