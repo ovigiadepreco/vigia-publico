@@ -10,7 +10,9 @@ Uso:
   reescreve index.html e a subpasta fotos/ (só as fotos das ofertas que estão no ar).
 
 Regras de entrada (iguais às da vitrine de 24/11/2026): o achado tem `kit`; `status` não é
-"descartado" nem "substituido"; `validoAte` não passou; o nome não começa com "[teste]"; o preço
+"descartado" nem "substituido"; foi achado há no máximo 5 dias (`criadoEm`; regra de 29/11/2026:
+as ofertas ficam 5 dias no site e só saem antes se a conferência diária tirar do ar, por falta de
+estoque ou porque deixou de ser promoção); o nome não começa com "[teste]"; o preço
 do kit fica abaixo da base de comparação. As ofertas são agrupadas pela `categoria` do achado.
 
 Imprime um resumo em JSON com "hash": se for igual ao da última publicação, não precisa gravar.
@@ -20,6 +22,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 BRT = timezone(timedelta(hours=-3))
+PRAZO_SITE = timedelta(days=5)   # 29/11/2026, pedido da usuária: cada oferta fica 5 dias no site
 AQUI = Path(__file__).resolve().parent
 
 INSTAGRAM = "https://www.instagram.com/ovigiadepreco/"
@@ -123,7 +126,10 @@ def selecionar(docs, agora):
             continue
         if (a.get("nome") or "").startswith("[teste]"):
             continue
-        if not a.get("validoAte") or iso(a["validoAte"]) < agora:
+        if not a.get("criadoEm"):
+            continue
+        ate = iso(a["criadoEm"]) + PRAZO_SITE
+        if ate < agora:
             continue
         preco = k.get("preco") or a.get("preco")
         med, rotulo = base_comparacao(a)
@@ -140,7 +146,7 @@ def selecionar(docs, agora):
             "foto": k.get("vitrineFoto") or "", "fala": k.get("fala") or "",
             "conferido": iso(k.get("criadoEm") or a.get("criadoEm")).astimezone(BRT).strftime("%d/%m"),
             "verdade": VERDADE.get(k.get("verdade")) if k.get("bf") else "",
-            "kitEm": k.get("criadoEm") or a.get("criadoEm") or "", "validoAte": a["validoAte"],
+            "kitEm": k.get("criadoEm") or a.get("criadoEm") or "", "noArAte": ate.isoformat(),
         })
     out.sort(key=lambda o: o["kitEm"], reverse=True)
     return out
@@ -691,7 +697,7 @@ def gerar(docs, pasta_fotos, saida, agora, form=None):
     html_ = pagina(ofertas, agora, fotos_ok, form)
     (Path(saida) / "index.html").write_text(html_, encoding="utf-8")
     (Path(saida) / "avisos.html").write_text(avisos_html(agora), encoding="utf-8")
-    base = json.dumps([{k: o[k] for k in ("id", "preco", "foto", "link", "titulo", "validoAte", "rotulo", "categoria")} for o in ofertas]
+    base = json.dumps([{k: o[k] for k in ("id", "preco", "foto", "link", "titulo", "noArAte", "rotulo", "categoria")} for o in ofertas]
                       + [{"form": form}, {"fotos": sorted(fotos_ok.values())}, {"layout": hashlib.sha1(Path(__file__).read_bytes()).hexdigest()}], sort_keys=True)
     return {
         "ofertas": [f'{o["categoria"]} · {o["titulo"]} · {brl(o["preco"])} na {o["loja"]}' for o in ofertas],

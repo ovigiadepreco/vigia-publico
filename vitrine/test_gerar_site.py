@@ -5,15 +5,16 @@ import gerar_site as g
 
 AGORA = g.iso("2026-11-28T15:00:00-03:00")
 
-def achado(id_, cat="beleza", preco=50.0, valido="2026-12-05T00:00:00-03:00", titulo="Produto", link="https://loja.com.br/p"):
-    return {"id": id_, "data": {"categoria": cat, "status": "novo", "validoAte": valido, "loja": "amazon",
-            "nome": titulo, "criadoEm": "2026-11-28T10:00:00-03:00",
+def achado(id_, cat="beleza", preco=50.0, valido="2026-12-05T00:00:00-03:00", titulo="Produto", link="https://loja.com.br/p",
+           criado="2026-11-28T10:00:00-03:00", status="novo"):
+    return {"id": id_, "data": {"categoria": cat, "status": status, "validoAte": valido, "loja": "amazon",
+            "nome": titulo, "criadoEm": criado,
             "referencia": {"tipo": "mediana", "mediana": 100.0},
             "kit": {"titulo": titulo, "detalhe": "x", "preco": preco, "link": link, "afiliado": True,
                     "criadoEm": "2026-11-28T10:00:00-03:00"}}}
 
 def test_filtra_vencidos_testes_e_links_ruins():
-    docs = [achado("a"), achado("b", valido="2026-11-01T00:00:00-03:00"),
+    docs = [achado("a"), achado("b", criado="2026-11-20T10:00:00-03:00"),
             achado("c", titulo="[teste] algo"), achado("d", link="http://inseguro")]
     ids = [o["id"] for o in g.selecionar(docs, AGORA)]
     assert ids == ["a"]
@@ -33,3 +34,10 @@ def test_hash_muda_so_quando_conteudo_muda():
         h2 = g.gerar([achado("a")], t, Path(t) / "s2", AGORA)["hash"]
         h3 = g.gerar([achado("a", preco=40.0)], t, Path(t) / "s3", AGORA)["hash"]
         assert h1 == h2 and h1 != h3
+
+def test_fica_5_dias_no_site_mesmo_depois_das_48_horas():
+    agora = g.iso("2026-12-03T09:00:00-03:00")          # 4 dias e 23 h depois de 28/11 10h
+    docs = [achado("a", valido="2026-11-30T10:00:00-03:00"),  # validade de 48 h já passou: continua no site
+            achado("b", criado="2026-11-28T08:00:00-03:00"),  # 5 dias e 1 h: saiu
+            achado("c", status="descartado")]                 # tirado do ar pela conferência: saiu
+    assert [o["id"] for o in g.selecionar(docs, agora)] == ["a"]
