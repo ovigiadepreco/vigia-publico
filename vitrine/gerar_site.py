@@ -45,6 +45,13 @@ CATEGORIAS = {
 
 OWL = '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="200 190 700 820"><path d="M262 600 Q200 760 300 900 Q330 760 300 600 Z M818 600 Q880 760 780 900 Q750 760 780 600 Z" fill="#4A1A42"/><path d="M300 430 L290 210 L430 320 Q540 290 650 320 L790 210 L780 430 Q850 560 830 740 Q800 960 540 990 Q280 960 250 740 Q230 560 300 430 Z" fill="#2D0A27"/><path d="M470 790 l35 28 l35 -28 M575 790 l35 28 l35 -28 M420 860 l35 28 l35 -28 M525 860 l35 28 l35 -28 M630 860 l35 28 l35 -28" fill="none" stroke="#D4EE1A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="430" cy="520" r="125" fill="#F6F1E9"/><circle cx="650" cy="520" r="125" fill="#F6F1E9"/><circle cx="440" cy="520" r="88" fill="#E9B8FF"/><circle cx="660" cy="520" r="104" fill="#E9B8FF"/><circle cx="452" cy="515" r="52" fill="#2D0A27"/><circle cx="672" cy="515" r="62" fill="#2D0A27"/><circle cx="470" cy="494" r="16" fill="#FFFFFF"/><circle cx="692" cy="492" r="18" fill="#FFFFFF"/><path d="M330 378 L498 418 M750 378 L582 418" stroke="#D4EE1A" stroke-width="24" stroke-linecap="round"/><path d="M505 615 L575 615 L540 690 Z" fill="#E9B8FF"/><circle cx="660" cy="520" r="142" fill="none" stroke="#F6F1E9" stroke-width="26"/><path d="M762 622 L880 750" stroke="#F6F1E9" stroke-width="42" stroke-linecap="round"/></svg>'
 OWL_CLARA = '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="200 190 700 820"><path d="M262 600 Q200 760 300 900 Q330 760 300 600 Z M818 600 Q880 760 780 900 Q750 760 780 600 Z" fill="#D49BF0"/><path d="M300 430 L290 210 L430 320 Q540 290 650 320 L790 210 L780 430 Q850 560 830 740 Q800 960 540 990 Q280 960 250 740 Q230 560 300 430 Z" fill="#E9B8FF"/><path d="M470 790 l35 28 l35 -28 M575 790 l35 28 l35 -28 M420 860 l35 28 l35 -28 M525 860 l35 28 l35 -28 M630 860 l35 28 l35 -28" fill="none" stroke="#2D0A27" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="430" cy="520" r="125" fill="#F6F1E9"/><circle cx="650" cy="520" r="125" fill="#F6F1E9"/><circle cx="440" cy="520" r="88" fill="#D4EE1A"/><circle cx="660" cy="520" r="88" fill="#D4EE1A"/><circle cx="452" cy="515" r="52" fill="#2D0A27"/><circle cx="672" cy="515" r="52" fill="#2D0A27"/><circle cx="470" cy="494" r="16" fill="#FFFFFF"/><circle cx="692" cy="492" r="18" fill="#FFFFFF"/><path d="M330 378 L498 418 M750 378 L582 418" stroke="#2D0A27" stroke-width="24" stroke-linecap="round"/><path d="M505 615 L575 615 L540 690 Z" fill="#2D0A27"/></svg>'
+LUPA_LIMA = '<circle cx="660" cy="520" r="142" fill="none" stroke="#D4EE1A" stroke-width="26"/><path d="M762 622 L880 750" stroke="#D4EE1A" stroke-width="42" stroke-linecap="round"/>'
+OWL_LUPA = OWL_CLARA.replace("</svg>", LUPA_LIMA + "</svg>")
+OWL_ETIQUETA = OWL_CLARA.replace("</svg>", '<g transform="rotate(-16 770 850)"><rect x="690" y="790" width="170" height="110" rx="20" fill="#D4EE1A"/><circle cx="716" cy="845" r="11" fill="#2D0A27"/><text x="800" y="878" font-family="Inter,Arial,sans-serif" font-weight="900" font-size="78" text-anchor="middle" fill="#2D0A27">%</text></g></svg>')
+
+
+def ancora_oferta(oid):
+    return "of-" + "".join(c if c.isalnum() else "-" for c in str(oid)).strip("-")
 
 
 def brl(v):
@@ -184,8 +191,11 @@ background:radial-gradient(closest-side,rgba(212,238,26,.16),rgba(212,238,26,0))
 .grao{position:absolute;inset:0;z-index:-1;opacity:.22;mix-blend-mode:soft-light;pointer-events:none;
 background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .barra{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0}
-.marca{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;font-size:15px}
-.marca .owl{width:40px}
+.marca{display:flex;align-items:center;gap:14px;text-decoration:none}
+.marca .owl{width:64px;filter:drop-shadow(0 8px 18px rgba(233,184,255,.25))}
+.marca .nome{font-family:var(--disp);font-weight:900;font-size:24px;letter-spacing:-.03em;line-height:1}
+.marca .nome em{color:var(--lilas);font-weight:400;font-size:1.05em}
+@media(min-width:960px){.marca .owl{width:76px}.marca .nome{font-size:28px}}
 .owl svg{width:100%;height:auto;display:block}
 .redes{display:flex;align-items:center;gap:8px}
 .redes a{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(246,241,233,.22);color:var(--creme);
@@ -194,7 +204,7 @@ transition:background-color 160ms var(--ease),border-color 160ms var(--ease),tra
 .redes a.canal{width:auto;padding:0 18px 0 14px;gap:8px;background:var(--lima);border-color:var(--lima);color:var(--ameixa);font-weight:700;font-size:15px;text-decoration:none}
 @media(max-width:560px){.redes a.canal span{display:none}.redes a.canal{width:44px;padding:0}}
 .palco{display:grid;gap:40px;padding:32px 0 64px;align-items:center}
-@media(min-width:960px){.palco{grid-template-columns:1.05fr .95fr;gap:56px;padding:48px 0 88px}}
+@media(min-width:960px){.palco{grid-template-columns:1.1fr .9fr;gap:56px;padding:12px 0 56px}}
 .chamada .bf b{font-weight:inherit}
 .chamada .bf em{font-family:inherit;font-style:normal;font-weight:inherit;letter-spacing:0}
 .chamada .bf{display:inline-flex;align-items:center;gap:10px;background:rgba(212,238,26,.12);border:1px solid rgba(212,238,26,.4);color:var(--lima);
@@ -221,32 +231,37 @@ transition:background-color 160ms var(--ease),transform 160ms var(--ease),border
 /* achado do momento */
 .destaque{position:relative;border-radius:32px;background:linear-gradient(160deg,#F9F4EC 0%,#EBDDF0 100%);color:var(--tinta);padding:24px;
 box-shadow:0 40px 80px -30px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06);transform:rotate(-1.2deg)}
-@media(min-width:960px){.destaque{padding:32px}}
+@media(min-width:960px){.destaque{padding:22px 26px;max-width:460px;justify-self:end;width:100%}}
 .destaque .rot{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;font-weight:700;letter-spacing:.02em}
 .destaque .rot span:first-child{background:var(--ameixa);color:var(--lima);padding:6px 12px;border-radius:999px}
 .destaque .rot span:last-child{color:var(--suave);font-weight:600}
-.destaque .foto{display:block;position:relative;aspect-ratio:4/3;margin:16px 0 8px}
-.destaque .foto:before{content:"";position:absolute;inset:6% 14%;border-radius:50%;background:#fff;box-shadow:inset 0 -20px 40px rgba(45,10,39,.05)}
-.destaque .foto img{position:absolute;inset:8% 18%;width:64%;height:84%;object-fit:contain;filter:drop-shadow(0 24px 24px rgba(45,10,39,.18));transition:transform 700ms var(--ease)}
+.destaque .foto{display:block;position:relative;aspect-ratio:4/3;margin:12px 0 6px}
+@media(min-width:960px){.destaque .foto{aspect-ratio:auto;height:clamp(150px,26vh,250px)}}
+.destaque .foto:before{content:"";position:absolute;top:4%;bottom:4%;left:50%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:#fff;box-shadow:inset 0 -20px 40px rgba(45,10,39,.05)}
+.destaque .foto img{position:absolute;top:10%;left:0;right:0;margin:auto;width:70%;height:80%;object-fit:contain;filter:drop-shadow(0 24px 24px rgba(45,10,39,.18));transition:transform 700ms var(--ease)}
 .destaque .foto.sem svg{position:absolute;inset:14% 30%;width:40%;height:auto}
-.carimbo{position:absolute;right:-10px;top:84px;width:112px;height:112px;border-radius:50%;background:var(--lima);color:var(--ameixa);display:flex;flex-direction:column;align-items:center;justify-content:center;
+.carimbo{position:absolute;right:-10px;top:70px;width:100px;height:100px;border-radius:50%;background:var(--lima);color:var(--ameixa);display:flex;flex-direction:column;align-items:center;justify-content:center;
 transform:rotate(12deg);font-family:var(--disp);box-shadow:0 12px 24px -8px rgba(45,10,39,.35);z-index:1}
-.carimbo b{font-weight:900;font-size:36px;line-height:.9;letter-spacing:-.04em}
+.carimbo b{font-weight:900;font-size:32px;line-height:.9;letter-spacing:-.04em}
 .carimbo span{font-size:12px;font-weight:700;margin-top:4px}
-.destaque h2{font-family:var(--disp);font-weight:800;font-size:clamp(24px,2.2vw,30px);line-height:1.08;letter-spacing:-.02em}
+.destaque h2{font-family:var(--disp);font-weight:800;font-size:clamp(22px,1.9vw,26px);line-height:1.08;letter-spacing:-.02em}
 .destaque .sub{margin-top:6px;color:var(--texto);font-size:16px}
-.destaque .linha-preco{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:18px}
-.destaque .preco{font-family:var(--disp);font-weight:900;font-size:clamp(40px,4.6vw,56px);line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.destaque .bt{width:100%;margin-top:20px}
+.destaque .linha-preco{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:12px}
+.destaque .preco{font-family:var(--disp);font-weight:900;font-size:clamp(36px,3.6vw,46px);line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.destaque .bt{width:100%;margin-top:14px;min-height:48px}
+.destaque .nota{margin-top:8px}
+@media(min-width:960px){h1{font-size:clamp(52px,7.4vw,104px);margin-top:18px}.chamada p.intro{margin-top:18px}.numeros{margin-top:22px}.acoes{margin-top:24px}}
 
 /* faixa corrida */
 .fita{background:var(--lima);color:var(--ameixa);overflow:hidden;border-block:1px solid rgba(45,10,39,.15)}
 .fita .trilho-fita{display:flex;width:max-content;animation:corre 60s linear infinite}
 .fita:hover .trilho-fita{animation-play-state:paused}
 .fita ul{display:flex;list-style:none}
-.fita li{display:flex;align-items:center;gap:10px;padding:14px 22px;font-weight:700;font-size:15px;white-space:nowrap}
+.fita li{display:flex;align-items:center;white-space:nowrap}
+.fita li a{display:flex;align-items:center;gap:10px;padding:14px 22px;font-weight:700;font-size:15px;text-decoration:none;border-radius:999px}
+.fita li a:hover{text-decoration:underline;text-underline-offset:4px}
 .fita li b{font-family:var(--disp);font-weight:900;font-size:18px;font-variant-numeric:tabular-nums}
-.fita li:after{content:"✦";margin-left:22px;opacity:.5}
+.fita li:after{content:"✦";opacity:.5}
 @keyframes corre{to{transform:translateX(-50%)}}
 
 /* menu de categorias */
@@ -296,6 +311,9 @@ max-width:calc(var(--max) + 0px);margin-inline:auto}
 .card{flex:none;width:min(82vw,320px);scroll-snap-align:start;display:flex;flex-direction:column;border-radius:28px;background:#fff;border:1px solid var(--linha);overflow:hidden;position:relative;
 transition:transform 220ms var(--ease),box-shadow 220ms var(--ease)}
 .card.largo{width:min(88vw,560px)}
+.card{scroll-margin-top:96px;scroll-margin-left:var(--gut)}
+.card:target{box-shadow:0 0 0 3px var(--lima),0 0 0 6px var(--ameixa);animation:pisca 1.2s var(--ease) 2}
+@keyframes pisca{50%{box-shadow:0 0 0 3px var(--lima),0 0 0 10px rgba(45,10,39,.25)}}
 @media(min-width:720px){.card.largo{flex-direction:row}.card.largo .img{width:48%;aspect-ratio:auto}.card.largo .corpo{width:52%}}
 .img{display:block;position:relative;aspect-ratio:1/1;overflow:hidden;background:var(--tom,#F3ECE2)}
 .card:nth-child(4n+2){--tom:#F1E3F7}.card:nth-child(4n+3){--tom:#EEF4CE}.card:nth-child(4n+4){--tom:#EAE7F3}
@@ -330,7 +348,7 @@ h3{font-family:var(--disp);font-weight:800;font-size:21px;line-height:1.12;lette
 .sugira h2{font-family:var(--disp);font-weight:900;font-size:clamp(36px,4.4vw,58px);letter-spacing:-.04em;line-height:.95}
 .sugira h2 em{color:var(--lilas);font-weight:400}
 .sugira p{margin-top:16px;font-size:17px;line-height:1.55;color:var(--claro);max-width:44ch}
-.sugira .owlz{width:84px;margin-top:28px}
+.sugira .owlz{width:120px;margin-top:28px}
 .sugira form{display:grid;gap:18px}
 .sugira .campo{display:grid;gap:8px}
 .sugira label{font-size:15px;font-weight:600}
@@ -350,16 +368,17 @@ transition:border-color 140ms var(--ease),box-shadow 140ms var(--ease),backgroun
 
 /* rodapé */
 .rodape{margin-top:96px;background:var(--noite);color:var(--claro)}
-.rodape .in{padding-top:56px;padding-bottom:48px;display:grid;gap:32px}
-@media(min-width:900px){.rodape .in{grid-template-columns:1fr 1.6fr;gap:64px}}
+.rodape .in:first-child{padding-top:48px;padding-bottom:32px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.assina-bloco{display:flex;align-items:center;gap:16px}
+.rodape .owlr{width:72px}.rodape .owlr svg{width:100%;height:auto;display:block}
 .rodape .assina{font-family:var(--disp);font-weight:900;font-size:clamp(34px,4vw,52px);line-height:.95;letter-spacing:-.04em;color:var(--creme)}
 .rodape .assina em{color:var(--lima);font-weight:400}
-.rodape .redes{margin-top:20px}
-.rodape .txt{font-size:14px;line-height:1.65}
-.rodape .txt p+p{margin-top:10px}
+.miudo{font-size:12px;line-height:1.6;color:rgba(217,204,213,.65);padding-top:16px;padding-bottom:28px;border-top:1px solid rgba(246,241,233,.08)}
+.miudo a{color:inherit;text-underline-offset:3px}
 
 @media(max-width:600px){
-.marca{font-size:14px;white-space:nowrap}.marca .owl{width:34px}
+.marca{white-space:nowrap;gap:8px}.marca .owl{width:46px}.marca .nome{font-size:18px}
+.barra{gap:8px}.barra .redes{gap:4px}.barra .redes a{width:36px!important;height:36px!important}.barra .redes a svg{width:16px;height:16px}
 .redes{gap:6px}.barra .redes a{width:40px;height:40px}
 .chamada .bf{font-size:13px;white-space:nowrap}.bfc{display:none}
 h1{margin-top:18px}
@@ -422,7 +441,7 @@ def sugestao_html(form):
     """Formulário de sugestão. `form` = {"acao": URL formResponse do Google Forms, "campos": {"produto": "entry.X", ...}}.
     Sem configuração, a seção mostra só o convite para mandar pelo Instagram."""
     topo = f"""<div><h2>Sugira um produto <em>pra coruja vigiar</em></h2>
-<p>Tem algo que você quer comprar e acha que vai baixar de preço? Me conta. Eu escolho os produtos que vou acompanhar, confiro os preços com calma e, quando cair de verdade, aparece aqui e nas redes.</p><div class="owlz">{OWL_CLARA}</div></div>"""
+<p>Tem algo que você quer comprar e quer saber se o preço está bom ou vigiar se vai rolar uma boa promoção? Me conta. Eu escolho os produtos que vou acompanhar, confiro os preços com calma e, quando cair de verdade, aparece aqui e nas redes.</p><div class="owlz">{OWL_ETIQUETA}</div></div>"""
     if not (form and form.get("acao") and form.get("campos", {}).get("produto")):
         return f"""<section class="sugira" id="sugira">{topo}
 <div><a class="bt lima" href="{INSTAGRAM}" rel="noopener" target="_blank">Mandar no Instagram ↗</a></div></section>"""
@@ -476,7 +495,7 @@ def nota(o):
 
 def card(o, fotos_ok, largo=False):
     extra = f'<span class="selo">−{o["desconto"]}%</span><span class="lj">{e(o["loja"])}</span>'
-    return f"""<article class="card{' largo' if largo else ''}">{foto(o, fotos_ok, "img", extra)}<div class="corpo">
+    return f"""<article class="card{' largo' if largo else ''}" id="{ancora_oferta(o["id"])}">{foto(o, fotos_ok, "img", extra)}<div class="corpo">
 <h3>{e(o["titulo"])}</h3>{f'<p class="sub">{e(o["sub"])}</p>' if o["sub"] else ''}
 {f'<span class="verdade">✓ {e(o["verdade"])}</span>' if o.get("verdade") else ''}
 {f'<p class="fala">“{e(o["fala"])}”</p>' if o["fala"] else ''}
@@ -513,8 +532,11 @@ def podio_html(lista, fotos_ok):
 
 
 def fita_html(ofertas):
-    itens = "".join(f'<li>{e(o["titulo"])} <b>−{o["desconto"]}%</b></li>' for o in ofertas[:14])
-    return f'<div class="fita" role="presentation"><div class="trilho-fita"><ul>{itens}</ul><ul aria-hidden="true">{itens}</ul></div></div>'
+    def itens(foco):
+        t = "" if foco else ' tabindex="-1"'
+        return "".join(f'<li><a href="#{ancora_oferta(o["id"])}"{t}>{e(o["titulo"])} <b>−{o["desconto"]}%</b></a></li>' for o in ofertas[:14])
+    return (f'<nav class="fita" aria-label="Maiores descontos"><div class="trilho-fita"><ul>{itens(True)}</ul>'
+            f'<ul aria-hidden="true">{itens(False)}</ul></div></nav>')
 
 
 TRILHO_JS = """<script>(function(){document.querySelectorAll("[data-trilho]").forEach(function(t){
@@ -582,7 +604,7 @@ def pagina(ofertas, agora, fotos_ok, form):
 <body>
 <a class="pular" href="#ofertas">Pular para as ofertas</a>
 <header class="hero"><span class="grao" aria-hidden="true"></span><div class="in">
-<div class="barra"><a class="marca" href="./"><span class="owl">{OWL_CLARA}</span>Vigia de Preço</a>
+<div class="barra"><a class="marca" href="./"><span class="owl">{OWL_LUPA}</span><span class="nome">Vigia <em>de</em> Preço</span></a>
 <nav class="redes" aria-label="Redes da coruja">{redes_html()}</nav></div>
 <div class="palco entra"><div class="chamada">{bf}
 <h1>Achados <em>da Coruja</em></h1>
@@ -591,14 +613,27 @@ def pagina(ofertas, agora, fotos_ok, form):
 {lado}</div></div></header>
 {corpo}
 {sugestao_html(form)}
-<footer class="rodape"><div class="in"><div><p class="assina">Vigiou, <em>comprou.</em></p><nav class="redes" aria-label="Redes da coruja no rodapé">{redes_html()}</nav></div>
-<div class="txt">
+<footer class="rodape"><div class="in"><div class="assina-bloco"><span class="owlr">{OWL_LUPA}</span><p class="assina">Vigiou, <em>comprou.</em></p></div><nav class="redes" aria-label="Redes da coruja no rodapé">{redes_html()}</nav></div>
+<p class="miudo in">Links de afiliado: posso ganhar comissão, sem custo extra pra você. Como associado da Amazon, ganho com compras qualificadas. · <a href="avisos.html">Avisos e como comparo os preços</a> · Atualizada em {atual}.</p></footer>
+</body></html>
+"""
+
+
+def avisos_html(agora):
+    atual = agora.astimezone(BRT).strftime("%d/%m, %Hh%M")
+    return f"""<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Avisos · Achados da Coruja</title><meta name="robots" content="noindex"><meta name="theme-color" content="#F6F1E9">
+<style>body{{font-family:Inter,system-ui,sans-serif;background:#F6F1E9;color:#4A3A47;margin:0;line-height:1.6;font-size:15px}}
+main{{max-width:640px;margin:0 auto;padding:40px 20px 64px}}h1{{font-size:20px;color:#2D0A27;margin:0 0 16px}}p{{margin:0 0 12px}}
+a{{color:#2D0A27}}</style></head><body><main>
+<p><a href="./">← Voltar para os achados</a></p>
+<h1>Avisos e como comparo os preços</h1>
 <p>Alguns links são de afiliado: se você comprar por eles, posso ganhar uma comissão, sem custo extra pra você. Como associado da Amazon, ganho com compras qualificadas.</p>
 <p>“Costuma custar” é a mediana do preço à vista do mesmo produto em outras lojas que conferi. “Já custou” é o maior preço à vista que registrei para o produto desde que comecei a vigiá-lo. Preços sem frete, conferidos na data indicada em cada oferta; podem mudar a qualquer momento. Confira na loja antes de comprar.</p>
 <p>As sugestões enviadas pelo formulário ficam guardadas numa planilha do Google, usadas só para escolher produtos para vigiar. Não peço dados pessoais.</p>
 <p>Atualizada em {atual}.</p>
-</div></div></footer>
-</body></html>
+</main></body></html>
 """
 
 
@@ -642,6 +677,7 @@ def gerar(docs, pasta_fotos, saida, agora, form=None):
     fotos_ok = preparar_fotos(ofertas, pasta_fotos, saida)
     html_ = pagina(ofertas, agora, fotos_ok, form)
     (Path(saida) / "index.html").write_text(html_, encoding="utf-8")
+    (Path(saida) / "avisos.html").write_text(avisos_html(agora), encoding="utf-8")
     base = json.dumps([{k: o[k] for k in ("id", "preco", "foto", "link", "titulo", "validoAte", "rotulo", "categoria")} for o in ofertas]
                       + [{"form": form}, {"fotos": sorted(fotos_ok.values())}, {"layout": hashlib.sha1(Path(__file__).read_bytes()).hexdigest()}], sort_keys=True)
     return {
