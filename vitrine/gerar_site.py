@@ -154,120 +154,247 @@ def ancora(nome):
 
 
 CSS = """
-/* Layout revisado em 28/11/2026 com os princípios da tasteskill 2.5 (Leonxlnx/taste-skill, MIT), mantendo a marca:
-   escala de espaço 4-8-12-16-24-32-48, texto de leitura 16px a 7:1, rótulos 13px sem caixa alta espaçada, um raio por tipo,
-   uma família de botões, hover só com ponteiro fino (card sobe 2px, foto 1.03, botão sobe 1px e afunda ao pressionar),
-   anel de foco visível, entrada única do topo e nada animado na rolagem. */
+/* Layout de 28/11/2026 (2ª versão, pedido da usuária: "mais moderno, elegante e chamativo, não uma grade simples de cards").
+   Marca mantida (ameixa, lima, lilás, creme, coruja). Topo escuro com o achado do momento em destaque, faixa corrida com os
+   descontos, pódio dos maiores descontos e trilhos horizontais por categoria. Texto de leitura 16px; hover só com ponteiro fino;
+   movimento desligado para quem pede menos movimento. */
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--ameixa:#2D0A27;--ameixa2:#4A1A42;--lima:#D4EE1A;--lilas:#E9B8FF;--creme:#F6F1E9;--tinta:#2D0A27;--texto:#4A3A47;--suave:#6E5A69;
---claro:#D9CCD5;--linha:rgba(45,10,39,.12);--r-lg:20px;--r-md:12px;--r-sm:8px;--ease:cubic-bezier(.2,.8,.2,1);--ease-in:cubic-bezier(.22,1,.36,1);--gut:16px}
-@media(min-width:640px){:root{--gut:24px}}
-html{background:var(--creme);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.5;color:var(--tinta);background:var(--creme);-webkit-font-smoothing:antialiased}
+:root{--ameixa:#2D0A27;--ameixa2:#4A1A42;--noite:#1E0619;--lima:#D4EE1A;--lilas:#E9B8FF;--creme:#F6F1E9;--creme2:#EDE4D6;
+--tinta:#2D0A27;--texto:#4A3A47;--suave:#6E5A69;--claro:#D9CCD5;--linha:rgba(45,10,39,.12);
+--ease:cubic-bezier(.2,.8,.2,1);--ease-in:cubic-bezier(.22,1,.36,1);--gut:20px;--max:1240px;
+--serif:"Fraunces",Georgia,serif;--disp:"Inter Tight",Inter,system-ui,sans-serif}
+@media(min-width:720px){:root{--gut:40px}}
+html{background:var(--noite);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.5;color:var(--tinta);background:var(--creme);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
-:focus-visible{outline:2px solid var(--ameixa);outline-offset:2px}
-header :focus-visible,.sugira :focus-visible{outline-color:var(--lima)}
-.pular{position:absolute;left:var(--gut);top:-80px;z-index:5;background:var(--lima);color:var(--ameixa);font-weight:700;padding:12px 16px;border-radius:var(--r-sm);text-decoration:none}
+img{max-width:100%}
+:focus-visible{outline:2px solid var(--ameixa);outline-offset:3px;border-radius:6px}
+.hero :focus-visible,.sugira :focus-visible,.rodape :focus-visible,.fita :focus-visible{outline-color:var(--lima)}
+.pular{position:absolute;left:var(--gut);top:-80px;z-index:50;background:var(--lima);color:var(--ameixa);font-weight:700;padding:12px 16px;border-radius:10px;text-decoration:none}
 .pular:focus{top:12px}
-.wrap{max-width:1128px;margin:0 auto;padding:0 var(--gut) 48px}
-header{background:var(--ameixa);color:var(--creme);border-radius:0 0 32px 32px;padding:32px var(--gut);position:relative;overflow:hidden;max-width:1128px;margin:0 auto}
-@media(min-width:640px){header{padding:48px 48px 40px}}
-header:before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:var(--lilas);opacity:.18;right:-72px;top:-96px}
-header:after{content:"";position:absolute;width:128px;height:128px;border-radius:50%;background:var(--lima);opacity:.16;left:-40px;bottom:-64px}
-.top{display:flex;align-items:center;gap:16px;position:relative;z-index:1}
-.owl{width:72px;flex:none}
-@media(min-width:640px){.owl{width:88px}}
+.in{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+em{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:-.01em}
+
+/* ---------- topo ---------- */
+.hero{position:relative;color:var(--creme);background:var(--noite);overflow:hidden;isolation:isolate}
+.hero:before{content:"";position:absolute;inset:-20% -10% auto auto;width:780px;height:780px;border-radius:50%;
+background:radial-gradient(closest-side,rgba(233,184,255,.30),rgba(233,184,255,0));z-index:-1}
+.hero:after{content:"";position:absolute;left:-220px;bottom:-260px;width:620px;height:620px;border-radius:50%;
+background:radial-gradient(closest-side,rgba(212,238,26,.16),rgba(212,238,26,0));z-index:-1}
+.grao{position:absolute;inset:0;z-index:-1;opacity:.22;mix-blend-mode:soft-light;pointer-events:none;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.barra{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;font-size:15px}
+.marca .owl{width:40px}
 .owl svg{width:100%;height:auto;display:block}
-.pill{display:inline-block;background:var(--lima);color:var(--ameixa);font-weight:700;font-size:13px;padding:4px 12px;border-radius:999px}
-h1{font-family:"Inter Tight",Inter,sans-serif;font-weight:800;font-size:clamp(32px,4.2vw + 16px,52px);line-height:1.02;letter-spacing:-.03em;margin-top:8px}
-.intro{position:relative;z-index:1;margin-top:16px;font-size:17px;line-height:1.55;color:var(--claro);max-width:52ch}
-.redes{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
-.redes a{text-decoration:none;font-size:15px;font-weight:600;padding:0 16px;border-radius:999px;border:1.5px solid rgba(233,184,255,.45);color:var(--creme);min-height:44px;display:inline-flex;align-items:center;gap:8px;
-transition:background-color 150ms var(--ease),border-color 150ms var(--ease),transform 150ms var(--ease)}
-.redes a.canal{background:var(--lima);border-color:var(--lima);color:var(--ameixa)}
-.redes svg{width:18px;height:18px;flex:none}
-.cats{display:flex;gap:8px;overflow-x:auto;padding:24px 0 8px;scrollbar-width:none}
-.cats::-webkit-scrollbar{display:none}
-.cats a{flex:none;text-decoration:none;font-size:15px;font-weight:600;padding:0 16px;border-radius:999px;background:#fff;border:1px solid var(--linha);min-height:44px;display:inline-flex;align-items:center;gap:8px;
-transition:border-color 150ms var(--ease),background-color 150ms var(--ease)}
-.cats a span{color:var(--suave);font-weight:500;font-variant-numeric:tabular-nums}
-.cats a.sug{background:var(--lilas);border-color:var(--lilas)}
-section.cat{margin-top:48px;scroll-margin-top:16px}
-section.cat>h2{font-family:"Inter Tight",Inter,sans-serif;font-weight:800;font-size:clamp(26px,1.2vw + 20px,34px);letter-spacing:-.02em;line-height:1.1;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-section.cat>h2 small{font-family:Inter,sans-serif;font-size:15px;font-weight:500;color:var(--suave);letter-spacing:0}
-.lista{margin-top:24px;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(272px,1fr))}
-@media(min-width:640px){.lista{gap:24px}}
-.card{background:#fff;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--linha);display:flex;flex-direction:column;
-transition:transform 180ms var(--ease),border-color 180ms var(--ease),box-shadow 180ms var(--ease)}
-.img{display:block;background:#fff;aspect-ratio:1/1;position:relative;border-bottom:1px solid var(--linha);overflow:hidden}
-.img img{position:absolute;inset:32px;width:calc(100% - 64px);height:calc(100% - 64px);object-fit:contain;display:block;transition:transform 600ms var(--ease)}
-.img.sem{display:flex;align-items:center;justify-content:center;background:var(--lilas)}
-.img.sem svg{width:96px;height:auto}
-.selo{position:absolute;right:16px;top:16px;background:var(--lima);color:var(--ameixa);font-weight:800;font-size:15px;padding:8px 12px;border-radius:999px;font-family:"Inter Tight",Inter,sans-serif;font-variant-numeric:tabular-nums}
-.corpo{padding:16px 24px 24px;display:flex;flex-direction:column;flex:1}
-@media(max-width:639px){.corpo{padding:16px 16px 16px}}
-.loja{font-size:13px;font-weight:600;color:var(--suave)}
-h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:800;font-size:22px;line-height:1.15;letter-spacing:-.015em;margin-top:4px}
-.sub{font-size:16px;color:var(--texto);margin-top:4px;line-height:1.45}
-.precos{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:16px;flex-wrap:wrap}
-.preco{font-family:"Inter Tight",Inter,sans-serif;font-weight:900;font-size:34px;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
-.costuma{font-size:14px;color:var(--suave);text-align:right;line-height:1.35}
-.costuma b{display:block;font-size:16px;color:var(--texto);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.fala{margin-top:12px;font-size:16px;font-style:italic;line-height:1.45;color:var(--ameixa2)}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:auto;min-height:48px;padding:0 24px;border-radius:var(--r-md);background:var(--ameixa);color:var(--creme);text-decoration:none;font-weight:700;font-size:16px;border:0;cursor:pointer;width:100%;font-family:inherit;
-transition:background-color 150ms var(--ease),transform 150ms var(--ease)}
-.corpo .btn{margin-top:16px}
-.nota{font-size:13px;color:var(--suave);margin-top:8px;text-align:center;line-height:1.4}
-.vazio{margin-top:24px;background:#fff;border-radius:var(--r-lg);border:1px solid var(--linha);padding:32px 24px;text-align:center}
-.vazio svg{width:96px;height:auto}
-.vazio h2{margin-top:12px;font-family:"Inter Tight",Inter,sans-serif;font-weight:800}
-.vazio p{margin:8px auto 0;font-size:16px;line-height:1.5;color:var(--texto);max-width:52ch}
-.vazio .btn{margin:24px auto 0;max-width:320px}
-.bf{position:relative;z-index:1;margin-top:24px;background:var(--lima);color:var(--ameixa);border-radius:var(--r-md);padding:12px 16px;font-weight:800;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;max-width:560px}
-.bf span{font-weight:600;font-variant-numeric:tabular-nums}
-.verdade{display:inline-block;margin-top:8px;background:var(--lilas);color:var(--ameixa);font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;align-self:flex-start}
-.sugira{margin-top:64px;background:var(--ameixa);color:var(--creme);border-radius:var(--r-lg);padding:32px var(--gut);scroll-margin-top:16px;display:grid;gap:24px}
-@media(min-width:820px){.sugira{grid-template-columns:1fr 1.15fr;align-items:start;gap:48px;padding:48px}}
-.sugira h2{font-family:"Inter Tight",Inter,sans-serif;font-weight:800;font-size:clamp(28px,1.4vw + 20px,38px);letter-spacing:-.02em;line-height:1.08}
-.sugira p{margin-top:12px;font-size:17px;line-height:1.55;color:var(--claro);max-width:46ch}
-.sugira form{display:grid;gap:16px}
+.redes{display:flex;align-items:center;gap:8px}
+.redes a{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(246,241,233,.22);color:var(--creme);
+transition:background-color 160ms var(--ease),border-color 160ms var(--ease),transform 160ms var(--ease)}
+.redes a svg{width:19px;height:19px}
+.redes a.canal{width:auto;padding:0 18px 0 14px;gap:8px;background:var(--lima);border-color:var(--lima);color:var(--ameixa);font-weight:700;font-size:15px;text-decoration:none}
+@media(max-width:560px){.redes a.canal span{display:none}.redes a.canal{width:44px;padding:0}}
+.palco{display:grid;gap:40px;padding:32px 0 64px;align-items:center}
+@media(min-width:960px){.palco{grid-template-columns:1.05fr .95fr;gap:56px;padding:48px 0 88px}}
+.chamada .bf em{font-family:inherit;font-style:normal;font-weight:inherit;letter-spacing:0}
+.chamada .bf{display:inline-flex;align-items:center;gap:10px;background:rgba(212,238,26,.12);border:1px solid rgba(212,238,26,.4);color:var(--lima);
+font-weight:700;font-size:14px;padding:8px 14px 8px 10px;border-radius:999px}
+.chamada .bf i{width:8px;height:8px;border-radius:50%;background:var(--lima);box-shadow:0 0 0 0 rgba(212,238,26,.6);animation:pulsa 1.8s infinite}
+.chamada .bf span{color:var(--creme);font-weight:600;font-variant-numeric:tabular-nums}
+@keyframes pulsa{70%{box-shadow:0 0 0 10px rgba(212,238,26,0)}100%{box-shadow:0 0 0 0 rgba(212,238,26,0)}}
+h1{font-family:var(--disp);font-weight:900;font-size:clamp(52px,8.6vw,118px);line-height:.88;letter-spacing:-.045em;margin-top:22px}
+h1 em{display:block;font-weight:400;color:var(--lilas);font-size:.92em;letter-spacing:-.03em;margin-top:.06em}
+.chamada p.intro{margin-top:24px;font-size:18px;line-height:1.55;color:var(--claro);max-width:44ch}
+.numeros{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:28px}
+.numeros div{display:flex;flex-direction:column}
+.numeros b{font-family:var(--disp);font-weight:900;font-size:34px;line-height:1;letter-spacing:-.03em;color:var(--creme);font-variant-numeric:tabular-nums}
+.numeros b.lima{color:var(--lima)}
+.numeros span{font-size:14px;color:var(--claro);margin-top:6px}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;
+transition:background-color 160ms var(--ease),transform 160ms var(--ease),border-color 160ms var(--ease),color 160ms var(--ease)}
+.bt.lima{background:var(--lima);color:var(--ameixa)}
+.bt.contorno{border:1.5px solid rgba(246,241,233,.35);color:var(--creme)}
+.bt.escuro{background:var(--ameixa);color:var(--creme)}
+.bt:active{transform:translateY(1px) scale(.985);transition-duration:90ms}
+
+/* achado do momento */
+.destaque{position:relative;border-radius:32px;background:linear-gradient(160deg,#F9F4EC 0%,#EBDDF0 100%);color:var(--tinta);padding:24px;
+box-shadow:0 40px 80px -30px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06);transform:rotate(-1.2deg)}
+@media(min-width:960px){.destaque{padding:32px}}
+.destaque .rot{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;font-weight:700;letter-spacing:.02em}
+.destaque .rot span:first-child{background:var(--ameixa);color:var(--lima);padding:6px 12px;border-radius:999px}
+.destaque .rot span:last-child{color:var(--suave);font-weight:600}
+.destaque .foto{display:block;position:relative;aspect-ratio:4/3;margin:16px 0 8px}
+.destaque .foto:before{content:"";position:absolute;inset:6% 14%;border-radius:50%;background:#fff;box-shadow:inset 0 -20px 40px rgba(45,10,39,.05)}
+.destaque .foto img{position:absolute;inset:8% 18%;width:64%;height:84%;object-fit:contain;filter:drop-shadow(0 24px 24px rgba(45,10,39,.18));transition:transform 700ms var(--ease)}
+.destaque .foto.sem svg{position:absolute;inset:14% 30%;width:40%;height:auto}
+.carimbo{position:absolute;right:-10px;top:84px;width:112px;height:112px;border-radius:50%;background:var(--lima);color:var(--ameixa);display:flex;flex-direction:column;align-items:center;justify-content:center;
+transform:rotate(12deg);font-family:var(--disp);box-shadow:0 12px 24px -8px rgba(45,10,39,.35);z-index:1}
+.carimbo b{font-weight:900;font-size:36px;line-height:.9;letter-spacing:-.04em}
+.carimbo span{font-size:12px;font-weight:700;margin-top:4px}
+.destaque h2{font-family:var(--disp);font-weight:800;font-size:clamp(24px,2.2vw,30px);line-height:1.08;letter-spacing:-.02em}
+.destaque .sub{margin-top:6px;color:var(--texto);font-size:16px}
+.destaque .linha-preco{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:18px}
+.destaque .preco{font-family:var(--disp);font-weight:900;font-size:clamp(40px,4.6vw,56px);line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.destaque .bt{width:100%;margin-top:20px}
+
+/* faixa corrida */
+.fita{background:var(--lima);color:var(--ameixa);overflow:hidden;border-block:1px solid rgba(45,10,39,.15)}
+.fita .trilho-fita{display:flex;width:max-content;animation:corre 60s linear infinite}
+.fita:hover .trilho-fita{animation-play-state:paused}
+.fita ul{display:flex;list-style:none}
+.fita li{display:flex;align-items:center;gap:10px;padding:14px 22px;font-weight:700;font-size:15px;white-space:nowrap}
+.fita li b{font-family:var(--disp);font-weight:900;font-size:18px;font-variant-numeric:tabular-nums}
+.fita li:after{content:"✦";margin-left:22px;opacity:.5}
+@keyframes corre{to{transform:translateX(-50%)}}
+
+/* menu de categorias */
+.cats{position:sticky;top:0;z-index:20;background:rgba(246,241,233,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--linha)}
+.cats .in{display:flex;gap:8px;overflow-x:auto;padding-top:12px;padding-bottom:12px;scrollbar-width:none}
+.cats .in::-webkit-scrollbar{display:none}
+.cats a{flex:none;text-decoration:none;font-size:15px;font-weight:600;padding:0 16px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;gap:8px;color:var(--tinta);
+transition:background-color 150ms var(--ease),color 150ms var(--ease)}
+.cats a span{font-size:13px;font-weight:700;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:var(--creme2);display:inline-flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.cats a.sug{background:var(--ameixa);color:var(--creme)}
+
+/* pódio */
+.podio{padding:72px 0 8px}
+.cab{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.cab h2{font-family:var(--disp);font-weight:900;font-size:clamp(34px,4.4vw,60px);line-height:.95;letter-spacing:-.04em}
+.cab h2 em{color:var(--ameixa2)}
+.cab p{color:var(--suave);font-size:15px;max-width:36ch}
+.podio ol{list-style:none;display:grid;gap:16px;margin-top:32px}
+@media(min-width:860px){.podio ol{grid-template-columns:repeat(3,1fr);gap:20px}}
+.lugar{position:relative;display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;background:#fff;border-radius:24px;padding:16px 20px 16px 16px;text-decoration:none;border:1px solid var(--linha);overflow:hidden;
+transition:transform 200ms var(--ease),box-shadow 200ms var(--ease)}
+@media(min-width:860px){.lugar{grid-template-columns:1fr;padding:24px;align-items:start}}
+.lugar .n{position:absolute;right:16px;top:4px;font-family:var(--disp);font-weight:900;font-size:72px;line-height:1;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px rgba(45,10,39,.18)}
+@media(min-width:860px){.lugar .n{font-size:120px;right:20px;top:0}}
+.lugar .ft{aspect-ratio:1;border-radius:18px;background:var(--creme);position:relative;overflow:hidden}
+@media(min-width:860px){.lugar .ft{width:58%;border-radius:50%}}
+.lugar .ft img{position:absolute;inset:12%;width:76%;height:76%;object-fit:contain}
+.lugar .ft.sem svg{position:absolute;inset:20%;width:60%;height:auto}
+.lugar .pct{display:inline-block;background:var(--lima);font-family:var(--disp);font-weight:900;font-size:15px;padding:4px 10px;border-radius:999px;font-variant-numeric:tabular-nums}
+@media(min-width:860px){.lugar .pct{margin-top:16px;font-size:17px}}
+.lugar h3{font-family:var(--disp);font-weight:800;font-size:19px;line-height:1.15;letter-spacing:-.015em;margin-top:8px}
+.lugar .pr{font-family:var(--disp);font-weight:900;font-size:26px;letter-spacing:-.03em;margin-top:6px;font-variant-numeric:tabular-nums}
+.lugar .pr small{font-family:Inter,sans-serif;font-weight:500;font-size:14px;color:var(--suave);letter-spacing:0;margin-left:6px}
+
+/* categorias em trilhos */
+section.cat{padding-top:72px;scroll-margin-top:72px}
+.cab .ctrl{display:flex;gap:8px}
+.cab .ctrl button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--linha);background:#fff;color:var(--tinta);font-size:20px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;
+transition:background-color 150ms var(--ease),border-color 150ms var(--ease),opacity 150ms var(--ease)}
+.cab .ctrl button:disabled{opacity:.35;cursor:default}
+@media(hover:none){.cab .ctrl{display:none}}
+.cab .qtd{font-family:Inter,sans-serif;font-size:15px;font-weight:600;color:var(--suave);letter-spacing:0;margin-left:10px;vertical-align:.35em}
+.trilho{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);padding:28px var(--gut) 12px;margin-top:4px;scrollbar-width:none;
+max-width:calc(var(--max) + 0px);margin-inline:auto}
+.trilho::-webkit-scrollbar{display:none}
+@media(min-width:720px){.trilho{gap:20px}}
+.card{flex:none;width:min(82vw,320px);scroll-snap-align:start;display:flex;flex-direction:column;border-radius:28px;background:#fff;border:1px solid var(--linha);overflow:hidden;position:relative;
+transition:transform 220ms var(--ease),box-shadow 220ms var(--ease)}
+.card.largo{width:min(88vw,560px)}
+@media(min-width:720px){.card.largo{flex-direction:row}.card.largo .img{width:48%;aspect-ratio:auto}.card.largo .corpo{width:52%}}
+.img{display:block;position:relative;aspect-ratio:1/1;overflow:hidden;background:var(--tom,#F3ECE2)}
+.card:nth-child(4n+2){--tom:#F1E3F7}.card:nth-child(4n+3){--tom:#EEF4CE}.card:nth-child(4n+4){--tom:#EAE7F3}
+.img img{position:absolute;inset:14%;width:72%;height:72%;object-fit:contain;filter:drop-shadow(0 16px 18px rgba(45,10,39,.14));transition:transform 600ms var(--ease)}
+.img.sem svg{position:absolute;inset:26%;width:48%;height:auto}
+.selo{position:absolute;left:14px;top:14px;background:var(--ameixa);color:var(--lima);font-family:var(--disp);font-weight:900;font-size:16px;padding:7px 12px;border-radius:999px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.lj{position:absolute;right:14px;top:14px;background:rgba(255,255,255,.85);backdrop-filter:blur(6px);font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px}
+.corpo{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+h3{font-family:var(--disp);font-weight:800;font-size:21px;line-height:1.12;letter-spacing:-.015em}
+.sub{font-size:15px;color:var(--texto);margin-top:6px;line-height:1.45}
+.verdade{display:inline-flex;gap:6px;margin-top:10px;background:var(--lilas);color:var(--ameixa);font-size:13px;font-weight:700;padding:5px 10px;border-radius:10px;align-self:flex-start;line-height:1.3}
+.precos{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:16px}
+.preco{font-family:var(--disp);font-weight:900;font-size:34px;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.costuma{font-size:14px;color:var(--suave);line-height:1.3}
+.costuma b{font-weight:700;color:var(--texto);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fala{margin-top:12px;font-family:var(--serif);font-style:italic;font-size:17px;line-height:1.4;color:var(--ameixa2)}
+.corpo .bt{margin-top:16px;width:100%;min-height:48px}
+.nota{font-size:12.5px;color:var(--suave);margin-top:10px;line-height:1.4}
+
+.vazio{margin:72px auto 0;max-width:640px;text-align:center;padding:0 var(--gut)}
+.vazio svg{width:110px;height:auto}
+.vazio h2{margin-top:16px;font-family:var(--disp);font-weight:900;font-size:36px;letter-spacing:-.03em}
+.vazio p{margin:10px auto 0;font-size:17px;color:var(--texto);max-width:48ch}
+.vazio .bt{margin-top:24px}
+
+/* sugestão */
+.sugira{margin:96px auto 0;max-width:var(--max);background:var(--ameixa);color:var(--creme);border-radius:36px;padding:40px var(--gut);scroll-margin-top:72px;display:grid;gap:32px;position:relative;overflow:hidden;isolation:isolate}
+@media(min-width:720px){.sugira{margin-inline:var(--gut);padding:56px}}
+@media(min-width:1320px){.sugira{margin-inline:auto}}
+@media(min-width:900px){.sugira{grid-template-columns:1fr 1.1fr;gap:64px;align-items:start}}
+.sugira:before{content:"";position:absolute;right:-160px;top:-160px;width:420px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(212,238,26,.22),rgba(212,238,26,0));z-index:-1}
+.sugira h2{font-family:var(--disp);font-weight:900;font-size:clamp(36px,4.4vw,58px);letter-spacing:-.04em;line-height:.95}
+.sugira h2 em{color:var(--lilas);font-weight:400}
+.sugira p{margin-top:16px;font-size:17px;line-height:1.55;color:var(--claro);max-width:44ch}
+.sugira .owlz{width:84px;margin-top:28px}
+.sugira form{display:grid;gap:18px}
 .sugira .campo{display:grid;gap:8px}
 .sugira label{font-size:15px;font-weight:600}
 .sugira .dica{font-size:14px;color:var(--claro);margin-top:-4px}
-.sugira input,.sugira textarea{font:inherit;font-size:16px;color:var(--tinta);background:var(--creme);border:2px solid transparent;border-radius:var(--r-md);padding:12px 16px;min-height:48px;width:100%;
-transition:border-color 140ms var(--ease),box-shadow 140ms var(--ease)}
-.sugira textarea{min-height:104px;resize:vertical}
-.sugira input:focus,.sugira textarea:focus{outline:none;border-color:var(--lima);box-shadow:0 0 0 3px rgba(212,238,26,.35)}
+.sugira input,.sugira textarea{font:inherit;font-size:16px;color:var(--creme);background:rgba(246,241,233,.07);border:1.5px solid rgba(246,241,233,.2);border-radius:16px;padding:14px 16px;min-height:52px;width:100%;
+transition:border-color 140ms var(--ease),box-shadow 140ms var(--ease),background-color 140ms var(--ease)}
+.sugira input::placeholder,.sugira textarea::placeholder{color:rgba(217,204,213,.6)}
+.sugira textarea{min-height:112px;resize:vertical}
+.sugira input:focus,.sugira textarea:focus{outline:none;border-color:var(--lima);background:rgba(246,241,233,.1);box-shadow:0 0 0 4px rgba(212,238,26,.18)}
 .sugira [aria-invalid=true]{border-color:#FFB4A8}
 .sugira .erro-campo{font-size:14px;font-weight:600;color:#FFD1C9}
-.sugira .btn{background:var(--lima);color:var(--ameixa)}
+.sugira .bt{width:100%}
 .sugira .aviso{font-size:14px;color:var(--claro);line-height:1.5}
 .sugira .status{font-size:15px;font-weight:600;color:var(--lima);min-height:1.5em}
-.sugira .ok{background:var(--lima);color:var(--ameixa);border-radius:var(--r-md);padding:16px;font-weight:600;line-height:1.5}
+.sugira .ok{background:var(--lima);color:var(--ameixa);border-radius:16px;padding:18px;font-weight:600;line-height:1.5}
 .oculto{display:none!important}
-footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--linha);font-size:14px;line-height:1.6;color:var(--suave);max-width:72ch}
-footer p+p{margin-top:8px}
-/* hover só com ponteiro fino; o toque e o teclado veem o foco */
+
+/* rodapé */
+.rodape{margin-top:96px;background:var(--noite);color:var(--claro)}
+.rodape .in{padding-top:56px;padding-bottom:48px;display:grid;gap:32px}
+@media(min-width:900px){.rodape .in{grid-template-columns:1fr 1.6fr;gap:64px}}
+.rodape .assina{font-family:var(--disp);font-weight:900;font-size:clamp(34px,4vw,52px);line-height:.95;letter-spacing:-.04em;color:var(--creme)}
+.rodape .assina em{color:var(--lima);font-weight:400}
+.rodape .redes{margin-top:20px}
+.rodape .txt{font-size:14px;line-height:1.65}
+.rodape .txt p+p{margin-top:10px}
+
+@media(max-width:600px){
+.marca{font-size:14px;white-space:nowrap}.marca .owl{width:34px}
+.redes{gap:6px}.barra .redes a{width:40px;height:40px}
+.chamada .bf{font-size:13px;white-space:nowrap}.bfc{display:none}
+h1{margin-top:18px}
+.chamada p.intro{font-size:17px;margin-top:18px}
+.numeros{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:8px 24px;margin-top:22px}.numeros b{font-size:28px}.numeros span{font-size:13px}
+.acoes{flex-wrap:nowrap;gap:8px;margin-top:24px}.acoes .bt{flex:1;padding:0 14px;font-size:15px;min-height:50px}
+.palco{gap:32px;padding:16px 0 48px}
+.destaque{transform:none;border-radius:26px;padding:20px}.entra .destaque{animation-name:sobe}
+.carimbo{width:92px;height:92px;top:64px;right:-6px}.carimbo b{font-size:28px}
+.podio,section.cat{padding-top:56px}}
+/* hover só com ponteiro fino */
 @media(hover:hover) and (pointer:fine){
-.card:has(a:hover){transform:translateY(-2px);border-color:rgba(45,10,39,.22);box-shadow:0 12px 24px -12px rgba(45,10,39,.10)}
-.img:hover img{transform:scale(1.03)}
-.btn:hover{background:#4A2443;transform:translateY(-1px)}
-.sugira .btn:hover{background:#C3DC10}
+.card:hover{transform:translateY(-4px);box-shadow:0 24px 40px -24px rgba(45,10,39,.35)}
+.card:hover .img img,.destaque .foto:hover img{transform:scale(1.05) rotate(-1deg)}
+.lugar:hover{transform:translateY(-3px);box-shadow:0 20px 36px -24px rgba(45,10,39,.35)}
+.bt.lima:hover{background:#E2F74A;transform:translateY(-1px)}
+.bt.escuro:hover{background:#4A2443;transform:translateY(-1px)}
+.bt.contorno:hover{border-color:var(--lima);color:var(--lima)}
 .redes a:hover{border-color:var(--lilas);transform:translateY(-1px)}
-.redes a.canal:hover{background:#C3DC10}
-.cats a:hover{border-color:rgba(45,10,39,.35)}
-.cats a.sug:hover{background:#DFA6F8}}
-.btn:active{transform:translateY(1px) scale(.985);transition-duration:90ms}
-/* entrada única do topo ao carregar */
-@keyframes sobe{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-@keyframes assenta{from{transform:scale(.96)}to{transform:none}}
-.entra .owl{animation:assenta 900ms var(--ease-in) both}
-.entra h1,.entra .pill{animation:sobe 700ms var(--ease-in) both}
-.entra .intro{animation:sobe 520ms var(--ease-in) 160ms both}
-.entra .bf{animation:sobe 520ms var(--ease-in) 220ms both}
-.entra .redes{animation:sobe 520ms var(--ease-in) 280ms both}
+.redes a.canal:hover{background:#E2F74A}
+.cats a:hover{background:var(--creme2)}
+.cats a.sug:hover{background:var(--ameixa2)}
+.cab .ctrl button:not(:disabled):hover{background:var(--ameixa);color:var(--creme);border-color:var(--ameixa)}}
+
+/* entrada do topo */
+@keyframes sobe{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes chega{from{opacity:0;transform:rotate(2deg) translateY(30px) scale(.97)}to{opacity:1;transform:rotate(-1.2deg)}}
+.entra h1{animation:sobe 800ms var(--ease-in) both}
+.entra .bf{animation:sobe 600ms var(--ease-in) both}
+.entra .intro{animation:sobe 600ms var(--ease-in) 120ms both}
+.entra .numeros{animation:sobe 600ms var(--ease-in) 200ms both}
+.entra .acoes{animation:sobe 600ms var(--ease-in) 260ms both}
+.entra .destaque{animation:chega 1000ms var(--ease-in) 180ms both}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition-property:color,background-color,border-color,opacity!important;scroll-behavior:auto!important}
-.card:has(a:hover),.btn:hover,.btn:active,.redes a:hover{transform:none!important}.img:hover img{transform:none!important}}
+.card:hover,.lugar:hover,.bt:hover,.bt:active,.redes a:hover{transform:none!important}.card:hover .img img,.destaque .foto:hover img{transform:none!important}
+.fita .trilho-fita{width:auto;flex-wrap:wrap}.fita ul[aria-hidden]{display:none}}
 """
 
 ICONES = {
@@ -281,36 +408,23 @@ ICONES = {
 def redes_html():
     itens = [("canal", CANAL, "whatsapp", "Canal do WhatsApp"), ("", INSTAGRAM, "instagram", "Instagram"),
              ("", TIKTOK, "tiktok", "TikTok"), ("", X, "x", "X (Twitter)")]
-    return "".join(f'<a class="{c}" href="{u}" rel="noopener" target="_blank">{ICONES[i]}{t}</a>' for c, u, i, t in itens)
-
-
-def card(o, fotos_ok):
-    selo = f'<span class="selo">{o["desconto"]}% mais barato</span>'
-    rel = "noopener sponsored" if o["afiliado"] else "noopener"
-    if o["foto"] and o["foto"] in fotos_ok:
-        img = (f'<a class="img" href="{e(o["link"])}" rel="{rel}" target="_blank"><img src="fotos/{e(fotos_ok[o["foto"]])}" '
-               f'alt="Foto do produto: {e(o["titulo"])}" loading="lazy">{selo}</a>')
-    else:
-        img = f'<a class="img sem" href="{e(o["link"])}" rel="{rel}" target="_blank" aria-label="{e(o["titulo"])}">{OWL}{selo}</a>'
-    return f"""<article class="card">{img}<div class="corpo">
-<div class="loja">{e(o["loja"])}</div>
-<h3>{e(o["titulo"])}</h3>{f'<p class="sub">{e(o["sub"])}</p>' if o["sub"] else ''}
-{f'<span class="verdade">✓ {e(o["verdade"])}</span>' if o.get("verdade") else ''}
-<div class="precos"><div class="preco">{brl(o["preco"])}</div><div class="costuma">{e(o["rotulo"])}<br><b>{brl(o["mediana"])}</b></div></div>
-{f'<p class="fala">“{e(o["fala"])}”</p>' if o["fala"] else ''}
-<a class="btn" href="{e(o["link"])}" rel="{rel}" target="_blank">Ver na {e(o["loja"])} ↗</a>
-<p class="nota">Preço à vista, sem frete, conferido em {o["conferido"]}. Pode mudar a qualquer momento.{' Link de afiliado.' if o["afiliado"] else ''}</p>
-</div></article>"""
+    out = []
+    for c, u, i, t in itens:
+        if c:
+            out.append(f'<a class="{c}" href="{u}" rel="noopener" target="_blank" aria-label="{t}">{ICONES[i]}<span>Canal no WhatsApp</span></a>')
+        else:
+            out.append(f'<a href="{u}" rel="noopener" target="_blank" aria-label="{t}" title="{t}">{ICONES[i]}</a>')
+    return "".join(out)
 
 
 def sugestao_html(form):
     """Formulário de sugestão. `form` = {"acao": URL formResponse do Google Forms, "campos": {"produto": "entry.X", ...}}.
     Sem configuração, a seção mostra só o convite para mandar pelo Instagram."""
-    topo = """<div><h2>Sugira um produto pra coruja vigiar</h2>
-<p>Tem algo que você quer comprar e acha que vai baixar de preço? Me conta. Eu escolho os produtos que vou acompanhar, confiro os preços com calma e, quando cair de verdade, aparece aqui e nas redes.</p></div>"""
+    topo = f"""<div><h2>Sugira um produto <em>pra coruja vigiar</em></h2>
+<p>Tem algo que você quer comprar e acha que vai baixar de preço? Me conta. Eu escolho os produtos que vou acompanhar, confiro os preços com calma e, quando cair de verdade, aparece aqui e nas redes.</p><div class="owlz">{OWL_CLARA}</div></div>"""
     if not (form and form.get("acao") and form.get("campos", {}).get("produto")):
         return f"""<section class="sugira" id="sugira">{topo}
-<div><a class="btn" href="{INSTAGRAM}" rel="noopener" target="_blank">Mandar no Instagram ↗</a></div></section>"""
+<div><a class="bt lima" href="{INSTAGRAM}" rel="noopener" target="_blank">Mandar no Instagram ↗</a></div></section>"""
     c = form["campos"]
     insta = (f'<div class="campo"><label for="sg-insta">Seu @ no Instagram (opcional)</label><p class="dica" id="sg-insta-dica">Se quiser que eu te marque quando achar.</p>'
              f'<input id="sg-insta" name="{e(c["instagram"])}" autocomplete="off" maxlength="60" placeholder="@seuperfil" aria-describedby="sg-insta-dica"></div>') if c.get("instagram") else ""
@@ -323,7 +437,7 @@ def sugestao_html(form):
 <textarea id="sg-produto" name="{e(c["produto"])}" maxlength="500" placeholder="Ex.: Air fryer Mondial 4 litros, 127 V" aria-describedby="sg-produto-dica sg-produto-erro"></textarea>
 <p class="erro-campo oculto" id="sg-produto-erro">Escreva qual produto você quer que eu vigie.</p></div>
 {link}{insta}
-<button class="btn" type="submit">Mandar sugestão</button>
+<button class="bt lima" type="submit">Mandar sugestão</button>
 <p class="status" data-status role="status" aria-live="polite"></p>
 <p class="aviso">Não precisa de cadastro. Não peço nome, e-mail nem telefone. Leio todas as sugestões, mas não consigo vigiar todas.</p>
 </form>
@@ -341,27 +455,114 @@ fetch(f.action,{{method:"POST",mode:"no-cors",body:new FormData(f)}}).then(funct
 </section>"""
 
 
+def rel_de(o):
+    return "noopener sponsored" if o["afiliado"] else "noopener"
+
+
+def foto(o, fotos_ok, classe, extra=""):
+    """Link com a foto do produto (ou a coruja, sem foto)."""
+    if o["foto"] and o["foto"] in fotos_ok:
+        return (f'<a class="{classe}" href="{e(o["link"])}" rel="{rel_de(o)}" target="_blank" tabindex="-1">'
+                f'<img src="fotos/{e(fotos_ok[o["foto"]])}" alt="Foto do produto: {e(o["titulo"])}" loading="lazy">{extra}</a>')
+    return (f'<a class="{classe} sem" href="{e(o["link"])}" rel="{rel_de(o)}" target="_blank" tabindex="-1" '
+            f'aria-label="{e(o["titulo"])}">{OWL}{extra}</a>')
+
+
+def nota(o):
+    return (f'<p class="nota">Preço à vista, sem frete, conferido em {o["conferido"]}. Pode mudar a qualquer momento.'
+            f'{" Link de afiliado." if o["afiliado"] else ""}</p>')
+
+
+def card(o, fotos_ok, largo=False):
+    extra = f'<span class="selo">−{o["desconto"]}%</span><span class="lj">{e(o["loja"])}</span>'
+    return f"""<article class="card{' largo' if largo else ''}">{foto(o, fotos_ok, "img", extra)}<div class="corpo">
+<h3>{e(o["titulo"])}</h3>{f'<p class="sub">{e(o["sub"])}</p>' if o["sub"] else ''}
+{f'<span class="verdade">✓ {e(o["verdade"])}</span>' if o.get("verdade") else ''}
+{f'<p class="fala">“{e(o["fala"])}”</p>' if o["fala"] else ''}
+<div class="precos"><div class="preco">{brl(o["preco"])}</div><div class="costuma">{e(o["rotulo"])} <b>{brl(o["mediana"])}</b></div></div>
+<a class="bt escuro" href="{e(o["link"])}" rel="{rel_de(o)}" target="_blank">Ver na {e(o["loja"])} ↗</a>
+{nota(o)}
+</div></article>"""
+
+
+def destaque_html(o, fotos_ok):
+    carimbo = f'<span class="carimbo" aria-hidden="true"><b>−{o["desconto"]}%</b><span>de desconto</span></span>'
+    return f"""<article class="destaque" aria-labelledby="dq-t">{carimbo}
+<div class="rot"><span>Achado do momento</span><span>{e(o["loja"])} · {e(o["categoria"])}</span></div>
+{foto(o, fotos_ok, "foto")}
+<h2 id="dq-t">{e(o["titulo"])}</h2>{f'<p class="sub">{e(o["sub"])}</p>' if o["sub"] else ''}
+<div class="linha-preco"><div class="preco">{brl(o["preco"])}</div><div class="costuma">{e(o["rotulo"])} <b>{brl(o["mediana"])}</b></div></div>
+<a class="bt escuro" href="{e(o["link"])}" rel="{rel_de(o)}" target="_blank">Ver na {e(o["loja"])} ↗</a>
+{nota(o)}
+</article>"""
+
+
+def podio_html(lista, fotos_ok):
+    itens = []
+    for i, o in enumerate(lista, 2):
+        if o["foto"] and o["foto"] in fotos_ok:
+            ft = f'<span class="ft"><img src="fotos/{e(fotos_ok[o["foto"]])}" alt="" loading="lazy"></span>'
+        else:
+            ft = f'<span class="ft sem">{OWL}</span>'
+        itens.append(f'<li><a class="lugar" href="{e(o["link"])}" rel="{rel_de(o)}" target="_blank"><span class="n" aria-hidden="true">{i:02d}</span>{ft}'
+                     f'<span><span class="pct">−{o["desconto"]}%</span><h3>{e(o["titulo"])}</h3>'
+                     f'<p class="pr">{brl(o["preco"])}<small>na {e(o["loja"])}</small></p></span></a></li>')
+    return (f'<section class="podio in" aria-labelledby="podio-t"><div class="cab"><h2 id="podio-t">Os maiores <em>descontos</em> agora</h2>'
+            f'<p>Comparados com o que esses produtos costumam custar. Toque para ir direto à loja.</p></div><ol>{"".join(itens)}</ol></section>')
+
+
+def fita_html(ofertas):
+    itens = "".join(f'<li>{e(o["titulo"])} <b>−{o["desconto"]}%</b></li>' for o in ofertas[:14])
+    return f'<div class="fita" role="presentation"><div class="trilho-fita"><ul>{itens}</ul><ul aria-hidden="true">{itens}</ul></div></div>'
+
+
+TRILHO_JS = """<script>(function(){document.querySelectorAll("[data-trilho]").forEach(function(t){
+var s=document.getElementById(t.getAttribute("data-trilho"));if(!s)return;var a=t.querySelector("[data-ant]"),p=t.querySelector("[data-prox]");
+function upd(){a.disabled=s.scrollLeft<8;p.disabled=s.scrollLeft+s.clientWidth>=s.scrollWidth-8}
+function vai(d){s.scrollBy({left:d*Math.max(280,s.clientWidth*.8),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
+a.addEventListener("click",function(){vai(-1)});p.addEventListener("click",function(){vai(1)});s.addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);upd()})})()</script>"""
+
+
 def pagina(ofertas, agora, fotos_ok, form):
     atual = agora.astimezone(BRT).strftime("%d/%m, %Hh%M")
     bf = ""
     if agora < iso(BF_FIM):
-        bf = (f'<div class="bf" data-bf>Black Friday da Coruja <span data-cd>até segunda, 30/11</span></div>'
+        bf = (f'<div class="bf" data-bf><i></i>Black Friday<em class="bfc"> da Coruja</em> <span data-cd>até segunda, 30/11</span></div>'
               f'<script>(function(){{var f=new Date("{BF_FIM}").getTime(),b=document.querySelector("[data-bf]"),c=document.querySelector("[data-cd]");'
               f'function t(){{var r=f-Date.now();if(r<=0){{b.remove();return}}var d=Math.floor(r/864e5),h=Math.floor(r%864e5/36e5),m=Math.floor(r%36e5/6e4);'
-              f'c.textContent="termina em "+(d?d+"d ":"")+h+"h "+m+"min"}}t();setInterval(t,30000)}})()</script>')
+              f'c.textContent="· acaba em "+(d?d+"d ":"")+h+"h "+m+"min"}}t();setInterval(t,30000)}})()</script>')
     grupos = agrupar(ofertas)
+    por_desc = sorted(ofertas, key=lambda o: (-o["desconto"], o["titulo"]))
     if ofertas:
+        top = por_desc[0]
+        numeros = (f'<div class="numeros"><div><b>{len(ofertas)}</b><span>{"oferta conferida" if len(ofertas) == 1 else "ofertas conferidas"}</span></div>'
+                   f'<div><b class="lima">−{top["desconto"]}%</b><span>maior desconto</span></div>'
+                   f'<div><b>{len(grupos)}</b><span>{"categoria" if len(grupos) == 1 else "categorias"}</span></div></div>')
+        lado = destaque_html(top, fotos_ok)
         chips = "".join(f'<a href="#{ancora(n)}">{e(n)} <span>{len(lst)}</span></a>' for n, lst in grupos)
-        nav = f'<nav class="cats" aria-label="Categorias">{chips}<a class="sug" href="#sugira">Sugerir produto</a></nav>'
-        secoes = "".join(
-            f'<section class="cat" id="{ancora(n)}"><h2>{e(n)} <small>{len(lst)} {"oferta" if len(lst) == 1 else "ofertas"}</small></h2>'
-            f'<div class="lista">{"".join(card(o, fotos_ok) for o in lst)}</div></section>'
-            for n, lst in grupos)
-        corpo = nav + "<main>" + secoes + "</main>"
+        nav = f'<nav class="cats" aria-label="Categorias"><div class="in">{chips}<a class="sug" href="#sugira">Sugerir produto</a></div></nav>'
+        podio = podio_html(por_desc[1:4], fotos_ok) if len(ofertas) >= 5 else ""
+        secoes = []
+        for n, lst in grupos:
+            a = ancora(n)
+            ctrl = ('' if len(lst) < 2 else
+                    f'<div class="ctrl" data-trilho="tr-{a}"><button type="button" data-ant aria-label="Ofertas anteriores de {e(n)}">←</button>'
+                    f'<button type="button" data-prox aria-label="Próximas ofertas de {e(n)}">→</button></div>')
+            com_foto = [o for o in lst if o["foto"] in fotos_ok]
+            if len(lst) > 1 and com_foto:
+                lst = [com_foto[0]] + [o for o in lst if o is not com_foto[0]]
+            cards = "".join(card(o, fotos_ok, largo=(i == 0 and len(lst) > 1 and o["foto"] in fotos_ok)) for i, o in enumerate(lst))
+            secoes.append(f'<section class="cat" id="{a}" aria-labelledby="h-{a}"><div class="in"><div class="cab"><h2 id="h-{a}">{e(n)}'
+                          f'<span class="qtd">{len(lst)} {"oferta" if len(lst) == 1 else "ofertas"}</span></h2>{ctrl}</div></div>'
+                          f'<div class="trilho" id="tr-{a}" tabindex="0" aria-label="Ofertas de {e(n)}">{cards}</div></section>')
+        corpo = fita_html(por_desc) + nav + '<main id="ofertas">' + podio + "".join(secoes) + "</main>" + TRILHO_JS
+        acoes = '<div class="acoes"><a class="bt lima" href="#ofertas">Ver as ofertas ↓</a><a class="bt contorno" href="#sugira">Sugerir um produto</a></div>'
     else:
-        corpo = f"""<main class="vazio">{OWL}<h2>A coruja está de olho</h2>
+        numeros, lado = "", f'<div class="owl" style="max-width:320px;margin:auto">{OWL_CLARA}</div>'
+        corpo = f"""<main id="ofertas" class="vazio">{OWL}<h2>A coruja está de olho</h2>
 <p>Nenhuma oferta ativa agora. As próximas aparecem aqui assim que eu conferir. Siga o canal do WhatsApp para receber primeiro.</p>
-<a class="btn" href="{CANAL}" rel="noopener" target="_blank">Entrar no canal ↗</a></main>"""
+<a class="bt escuro" href="{CANAL}" rel="noopener" target="_blank">Entrar no canal ↗</a></main>"""
+        acoes = f'<div class="acoes"><a class="bt lima" href="{CANAL}" rel="noopener" target="_blank">Entrar no canal ↗</a><a class="bt contorno" href="#sugira">Sugerir um produto</a></div>'
     favicon = "data:image/svg+xml," + OWL.replace('aria-hidden="true" ', "").replace("#", "%23").replace('"', "'")
     return f"""<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
@@ -372,28 +573,30 @@ def pagina(ofertas, agora, fotos_ok, form):
 <meta property="og:description" content="Só preço que caiu de verdade. Vigiou, comprou!">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#2D0A27">
+<meta name="theme-color" content="#1E0619">
 <link rel="icon" href="{favicon}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Inter+Tight:wght@800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Inter+Tight:wght@800;900&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
 <style>{CSS}</style></head>
 <body>
 <a class="pular" href="#ofertas">Pular para as ofertas</a>
-<header class="entra"><div class="top"><div class="owl">{OWL_CLARA}</div><div><span class="pill">Vigia de Preço</span><h1>Achados da Coruja</h1></div></div>
-<p class="intro">As promoções que eu conferi antes de mostrar aqui. Toque na oferta e vá direto pra loja.</p>
-{bf}
-<nav class="redes" aria-label="Redes da coruja">{redes_html()}</nav>
-</header>
-<div class="wrap" id="ofertas">
+<header class="hero"><span class="grao" aria-hidden="true"></span><div class="in">
+<div class="barra"><a class="marca" href="./"><span class="owl">{OWL_CLARA}</span>Vigia de Preço</a>
+<nav class="redes" aria-label="Redes da coruja">{redes_html()}</nav></div>
+<div class="palco entra"><div class="chamada">{bf}
+<h1>Achados <em>da Coruja</em></h1>
+<p class="intro">Só entra aqui o que eu vigiei e vi cair de verdade. Toque na oferta e vá direto pra loja.</p>
+{numeros}{acoes}</div>
+{lado}</div></div></header>
 {corpo}
 {sugestao_html(form)}
-<footer>
+<footer class="rodape"><div class="in"><div><p class="assina">Vigiou, <em>comprou.</em></p><nav class="redes" aria-label="Redes da coruja no rodapé">{redes_html()}</nav></div>
+<div class="txt">
 <p>Alguns links são de afiliado: se você comprar por eles, posso ganhar uma comissão, sem custo extra pra você. Como associado da Amazon, ganho com compras qualificadas.</p>
 <p>“Costuma custar” é a mediana do preço à vista do mesmo produto em outras lojas que conferi. “Já custou” é o maior preço à vista que registrei para o produto desde que comecei a vigiá-lo. Preços sem frete, conferidos na data indicada em cada oferta; podem mudar a qualquer momento. Confira na loja antes de comprar.</p>
 <p>As sugestões enviadas pelo formulário ficam guardadas numa planilha do Google, usadas só para escolher produtos para vigiar. Não peço dados pessoais.</p>
 <p>Atualizada em {atual}.</p>
-</footer>
-</div>
+</div></div></footer>
 </body></html>
 """
 
