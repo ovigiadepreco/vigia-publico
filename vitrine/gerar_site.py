@@ -17,7 +17,7 @@ do kit fica abaixo da base de comparação. As ofertas são agrupadas pela `cate
 
 Imprime um resumo em JSON com "hash": se for igual ao da última publicação, não precisa gravar.
 """
-import hashlib, html, json, os, shutil, statistics, sys
+import hashlib, html, json, os, re, shutil, statistics, sys
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
@@ -76,6 +76,19 @@ def link_seguro(u):
 
 def loja_curta(n):
     return (n or "").replace(".com.br", "").strip()
+
+
+AVISO_AMAZON = "Vale o preço na Amazon na hora da compra."
+
+
+def eh_amazon(loja):
+    return "amazon" in (loja or "").lower()
+
+
+def hora_fmt(h):
+    """'11:24' -> '11h24'; qualquer outra coisa -> ''."""
+    m = re.fullmatch(r"\s*(\d{1,2}):(\d{2})\s*", h or "")
+    return f"{int(m.group(1)):02d}h{m.group(2)}" if m else ""
 
 
 def nome_categoria(cod):
@@ -138,13 +151,20 @@ def selecionar(docs, agora):
         link = link_seguro(k.get("link") or a.get("link"))
         if not link:
             continue
+        # 29/11/2026, pedido da usuária: na Amazon, a nota mostra também a hora em que a rotina leu o preço
+        # (kit.conferidoHora, "HH:MM" de Brasília) e o aviso da Amazon (contrato de associados, Licença 2(i)).
+        amazon = eh_amazon(a.get("loja"))
+        conferido = iso(k.get("criadoEm") or a.get("criadoEm")).astimezone(BRT).strftime("%d/%m")
+        hora = hora_fmt(k.get("conferidoHora")) if amazon else ""
+        if hora:
+            conferido += f" às {hora}"
         out.append({
             "id": a["id"], "titulo": titulo(a), "sub": subtitulo(a), "loja": loja_curta(a.get("loja")),
             "categoria": nome_categoria(a.get("categoria")),
             "preco": preco, "mediana": med, "rotulo": rotulo, "desconto": round((1 - preco / med) * 100),
             "link": link, "afiliado": bool(k.get("afiliado")),
             "foto": k.get("vitrineFoto") or "", "fala": k.get("fala") or "",
-            "conferido": iso(k.get("criadoEm") or a.get("criadoEm")).astimezone(BRT).strftime("%d/%m"),
+            "conferido": conferido, "amazon": amazon,
             "verdade": VERDADE.get(k.get("verdade")) if k.get("bf") else "",
             "kitEm": k.get("criadoEm") or a.get("criadoEm") or "", "noArAte": ate.isoformat(),
         })
@@ -507,7 +527,8 @@ def foto(o, fotos_ok, classe, extra=""):
 
 
 def nota(o):
-    return (f'<p class="nota">Preço à vista, sem frete, conferido em {o["conferido"]}. Pode mudar a qualquer momento.'
+    return (f'<p class="nota">Preço à vista, sem frete, conferido em {o["conferido"]}. '
+            f'{AVISO_AMAZON if o.get("amazon") else "Pode mudar a qualquer momento."}'
             f'{" Link de afiliado." if o["afiliado"] else ""}</p>')
 
 
@@ -649,7 +670,7 @@ a{{color:#2D0A27}}</style></head><body><main>
 <p><a href="./">← Voltar para os achados</a></p>
 <h1>Avisos e como comparo os preços</h1>
 <p>Alguns links são de afiliado: se você comprar por eles, posso ganhar uma comissão, sem custo extra pra você. Como associado da Amazon, ganho com compras qualificadas.</p>
-<p>“Costuma custar” é a mediana do preço à vista do mesmo produto em outras lojas que conferi. “Já custou” é o maior preço à vista que registrei para o produto desde que comecei a vigiá-lo. Preços sem frete, conferidos na data indicada em cada oferta; podem mudar a qualquer momento. Confira na loja antes de comprar.</p>
+<p>“Costuma custar” é a mediana do preço à vista do mesmo produto em outras lojas que conferi. “Já custou” é o maior preço à vista que registrei para o produto desde que comecei a vigiá-lo. Preços sem frete, conferidos na data indicada em cada oferta (nas ofertas da Amazon, também na hora); podem mudar a qualquer momento. Confira na loja antes de comprar.</p>
 <p>As sugestões enviadas pelo formulário ficam guardadas numa planilha do Google, usadas só para escolher produtos para vigiar. Não peço dados pessoais.</p>
 <p>Atualizada em {atual}.</p>
 </main></body></html>
@@ -697,7 +718,7 @@ def gerar(docs, pasta_fotos, saida, agora, form=None):
     html_ = pagina(ofertas, agora, fotos_ok, form)
     (Path(saida) / "index.html").write_text(html_, encoding="utf-8")
     (Path(saida) / "avisos.html").write_text(avisos_html(agora), encoding="utf-8")
-    base = json.dumps([{k: o[k] for k in ("id", "preco", "foto", "link", "titulo", "noArAte", "rotulo", "categoria")} for o in ofertas]
+    base = json.dumps([{k: o[k] for k in ("id", "preco", "foto", "link", "titulo", "noArAte", "rotulo", "categoria", "conferido")} for o in ofertas]
                       + [{"form": form}, {"fotos": sorted(fotos_ok.values())}, {"layout": hashlib.sha1(Path(__file__).read_bytes()).hexdigest()}], sort_keys=True)
     return {
         "ofertas": [f'{o["categoria"]} · {o["titulo"]} · {brl(o["preco"])} na {o["loja"]}' for o in ofertas],

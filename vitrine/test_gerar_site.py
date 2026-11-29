@@ -41,3 +41,12 @@ def test_fica_5_dias_no_site_mesmo_depois_das_48_horas():
             achado("b", criado="2026-11-28T08:00:00-03:00"),  # 5 dias e 1 h: saiu
             achado("c", status="descartado")]                 # tirado do ar pela conferência: saiu
     assert [o["id"] for o in g.selecionar(docs, agora)] == ["a"]
+
+def test_amazon_mostra_hora_e_aviso_outras_lojas_so_data():
+    am = achado("a"); am["data"]["kit"]["conferidoHora"] = "11:24"
+    sem = achado("b")                                    # Amazon de kit antigo, sem hora
+    ml = achado("c"); ml["data"]["loja"] = "Mercado Livre"; ml["data"]["kit"]["conferidoHora"] = "11:24"
+    notas = {o["id"]: g.nota(o) for o in g.selecionar([am, sem, ml], AGORA)}
+    assert "conferido em 28/11 às 11h24. Vale o preço na Amazon na hora da compra." in notas["a"]
+    assert "conferido em 28/11. Vale o preço na Amazon na hora da compra." in notas["b"]
+    assert "conferido em 28/11. Pode mudar a qualquer momento." in notas["c"]
