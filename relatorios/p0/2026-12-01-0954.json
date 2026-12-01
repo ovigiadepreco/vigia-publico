@@ -1,0 +1,670 @@
+{
+ "em": "2026-12-01T09:54:39.235490-03:00",
+ "links": [
+  {
+   "loja": "Magazine Luiza",
+   "produto": "s25fe",
+   "ref": 3689.1,
+   "url": "https://www.magazineluiza.com.br/celular-samsung-galaxy-s25-fe-256gb-5g-8gb-ram-azul-67-cam-tripla-selfie-12mp/p/240576000/te/g25f/?seller_id=magazineluiza",
+   "nota": "R$ 3.689,10 era o Pix; no cartão, R$ 4.099,00",
+   "resultado": {
+    "status": 403,
+    "ms": 92,
+    "url_final": "https://www.magazineluiza.com.br/celular-samsung-galaxy-s25-fe-256gb-5g-8gb-ram-azul-67-cam-tripla-selfie-12mp/p/240576000/te/g25f/?seller_id=magazineluiza",
+    "preco": null,
+    "falha": "recusado (HTTP 403)",
+    "tentativas": [],
+    "avaliacao": "sem preço"
+   }
+  },
+  {
+   "loja": "Magazine Luiza",
+   "produto": "bec02",
+   "ref": 94.91,
+   "url": "https://www.magazineluiza.com.br/escova-secadora-britania-bec02pr-1300w-2-velocidades-ceramica/p/237161800/pf/esse/?seller_id=magazineluiza",
+   "resultado": {
+    "status": 403,
+    "ms": 38,
+    "url_final": "https://www.magazineluiza.com.br/escova-secadora-britania-bec02pr-1300w-2-velocidades-ceramica/p/237161800/pf/esse/?seller_id=magazineluiza",
+    "preco": null,
+    "falha": "recusado (HTTP 403)",
+    "tentativas": [],
+    "avaliacao": "sem preço"
+   }
+  },
+  {
+   "loja": "Magazine Luiza",
+   "produto": "truss_uo",
+   "ref": 92.99,
+   "url": "https://www.magazineluiza.com.br/truss-uso-obrigatorio-reconstrutor-260ml/p/ajhgjc41c2/pf/pelp/?seller_id=smbeauty",
+   "nota": "vendedor parceiro",
+   "resultado": {
+    "status": 403,
+    "ms": 38,
+    "url_final": "https://www.magazineluiza.com.br/truss-uso-obrigatorio-reconstrutor-260ml/p/ajhgjc41c2/pf/pelp/?seller_id=smbeauty",
+    "preco": null,
+    "falha": "recusado (HTTP 403)",
+    "tentativas": [],
+    "avaliacao": "sem preço"
+   }
+  },
+  {
+   "loja": "Beleza na Web",
+   "produto": "minesol",
+   "ref": 52.99,
+   "url": "https://www.belezanaweb.com.br/neostrata-minesol-oil-control-fps-70-protetor-solar-facial-40g/",
+   "resultado": {
+    "status": null,
+    "ms": 40463,
+    "url_final": "https://www.belezanaweb.com.br/neostrata-minesol-oil-control-fps-70-protetor-solar-facial-40g/",
+    "preco": null,
+    "falha": "falha de conexão: demorou mais de 40 s (2 tentativas)",
+    "tentativas": [],
+    "avaliacao": "sem preço"
+   }
+  },
+  {
+   "loja": "Beleza na Web",
+   "produto": "luxe",
+   "ref": 149.9,
+   "url": "https://www.belezanaweb.com.br/wella-professionals-ultimate-luxe-oil-oleo-capilar-100ml/",
+   "resultado": {
+    "status": null,
+    "ms": 40602,
+    "url_final": "https://www.belezanaweb.com.br/wella-professionals-ultimate-luxe-oil-oleo-capilar-100ml/",
+    "preco": null,
+    "falha": "falha de conexão: demorou mais de 40 s (2 tentativas)",
+    "tentativas": [],
+    "avaliacao": "sem preço"
+   }
+  },
+  {
+   "loja": "Drogasil",
+   "produto": "sunfresh",
+   "ref": 62.59,
+   "url": "https://www.drogasil.com.br/neutrogena-sun-fresh-protetor-solar-locao-fps-70-200ml.html",
+   "resultado": {
+    "status": 403,
+    "ms": 251,
+    "url_final": "https://www.drogasil.com.br/neutrogena-sun-fresh-protetor-solar-locao-fps-70-200ml.html",
+    "preco": null,
+    "falha": "recusado (HTTP 403)",
+    "tentativas": [],
+    "avaliacao": "sem preço"
+   }
+  },
+  {
+   "loja": "Drogasil",
+   "produto": "isdin",
+   "ref": 105.9,
+   "url": "https://www.drogasil.com.br/isdin-micellar-solution-400ml.html",
+   "resultado": {
+    "status": 403,
+    "ms": 30,
+    "url_final": "https://www.drogasil.com.br/isdin-micellar-solution-400ml.html",
+    "preco": null,
+    "falha": "recusado (HTTP 403)",
+    "tentativas": [],
+    "avaliacao": "sem preço"
+   }
+  },
+  {
+   "loja": "Droga Raia",
+   "produto": "isdin",
+   "ref": 105.9,
+   "url": "https://www.drogaraia.com.br/isdin-micellar-solution-400ml.html",
+   "resultado": {
+    "status": 403,
+    "ms": 262,
+    "url_final": "https://www.drogaraia.com.br/isdin-micellar-solution-400ml.html",
+    "preco": null,
+    "falha": "recusado (HTTP 403)",
+    "tentativas": [],
+    "avaliacao": "sem preço"
+   }
+  },
+  {
+   "loja": "Droga Raia",
+   "produto": "nivea_lab",
+   "ref": 15.99,
+   "url": "https://www.drogaraia.com.br/nivea-lip-care-protetor-labial-med-protection-fps-15-4-8g.html",
+   "resultado": {
+    "status": 403,
+    "ms": 31,
+    "url_final": "https://www.drogaraia.com.br/nivea-lip-care-protetor-labial-med-protection-fps-15-4-8g.html",
+    "preco": null,
+    "falha": "recusado (HTTP 403)",
+    "tentativas": [],
+    "avaliacao": "sem preço"
+   }
+  },
+  {
+   "loja": "Pague Menos",
+   "produto": "biore",
+   "ref": 41.99,
+   "url": "https://www.paguemenos.com.br/oleo-de-limpeza-demaquilante-biore-150ml/p",
+   "resultado": {
+    "preco": 55.99,
+    "metodo": "API pública VTEX",
+    "nome": "Oleo De Limpeza Demaquilante Biore 150ml",
+    "marca": "Bioré",
+    "imagem": "https://paguemenos.vteximg.com.br/arquivos/ids/1090124/oleo-de-limpeza-demaquilante-biore-150ml-principal.png?v=638971792061570000",
+    "disponivel": true,
+    "variacoes": [
+     {
+      "nome": "Oleo De Limpeza Demaquilante Biore 150ml",
+      "preco": 55.99
+     }
+    ],
+    "ms": 0,
+    "avaliacao": "conferir",
+    "diferenca": 33.3
+   }
+  },
+  {
+   "loja": "Pague Menos",
+   "produto": "hyalu",
+   "ref": 220.99,
+   "url": "https://www.paguemenos.com.br/hyalu-b5-eyes-creme-anti-idade-para-regiao-dos-olhos-15ml/p",
+   "resultado": {
+    "preco": 220.99,
+    "metodo": "API pública VTEX",
+    "nome": "Creme Anti-Idade Para Os Olhos La Roche-Posay Hyalu B5 Eyes 15ml",
+    "marca": "La Roche Posay",
+    "imagem": "https://paguemenos.vteximg.com.br/arquivos/ids/644991/hyalu-b5-eyes-creme-anti-idade-para-regiao-dos-olhos-15ml-principal.jpg?v=638008079655700000",
+    "disponivel": true,
+    "variacoes": [
+     {
+      "nome": "Creme Anti-Idade Para Os Olhos La Roche-Posay Hyalu B5 Eyes 15ml",
+      "preco": 220.99
+     }
+    ],
+    "ms": 0,
+    "avaliacao": "certo",
+    "diferenca": 0.0
+   }
+  },
+  {
+   "loja": "Panvel",
+   "produto": "minesol",
+   "ref": 67.9,
+   "url": "https://www.panvel.com/panvel/neostrata-minesol-oil-control-fps-70-40g/p-114338",
+   "resultado": {
+    "status": 403,
+    "ms": 716,
+    "url_final": "https://www.panvel.com/panvel/neostrata-minesol-oil-control-fps-70-40g/p-114338",
+    "preco": null,
+    "falha": "recusado (HTTP 403)",
+    "tentativas": [],
+    "avaliacao": "sem preço"
+   }
+  },
+  {
+   "loja": "Panvel",
+   "produto": "biore",
+   "ref": 55.99,
+   "url": "https://www.panvel.com/panvel/oleo-de-limpeza-facial-biore-cleansing-oil-150ml/p-114410",
+   "resultado": {
+    "status": 403,
+    "ms": 31,
+    "url_final": "https://www.panvel.com/panvel/oleo-de-limpeza-facial-biore-cleansing-oil-150ml/p-114410",
+    "preco": null,
+    "falha": "recusado (HTTP 403)",
+    "tentativas": [],
+    "avaliacao": "sem preço"
+   }
+  },
+  {
+   "loja": "Época Cosméticos",
+   "produto": "molecular",
+   "ref": 245.0,
+   "url": "https://www.epocacosmeticos.com.br/loreal-professionnel-absolut-repair-molecular-leave-in/p",
+   "resultado": {
+    "status": 200,
+    "ms": 728,
+    "url_final": "https://www.epocacosmeticos.com.br/loreal-professionnel-absolut-repair-molecular-leave-in/p",
+    "preco": 257.9,
+    "metodo": "metatag de preço",
+    "nome": "L'Oréal Professionnel Absolut Repair Molecular Leave-in",
+    "marca": null,
+    "imagem": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/628813-450-450/3474637153489_EN_1.jpg?v=638606184851530000",
+    "disponivel": null,
+    "tentativas": [
+     "API VTEX respondeu 429"
+    ],
+    "avaliacao": "certo",
+    "diferenca": 5.3
+   }
+  },
+  {
+   "loja": "Época Cosméticos",
+   "produto": "ar_oil",
+   "ref": 182.3,
+   "url": "https://www.epocacosmeticos.com.br/loreal-professionnel-absolut-repair-oleo-10-em-1-90ml/p",
+   "resultado": {
+    "status": 200,
+    "ms": 755,
+    "url_final": "https://www.epocacosmeticos.com.br/loreal-professionnel-absolut-repair-oleo-10-em-1-90ml/p",
+    "preco": 191.9,
+    "metodo": "metatag de preço",
+    "nome": "Óleo L'Oréal Absolut Repair 10 | Black Friday",
+    "marca": null,
+    "imagem": "https://epocacosmeticos.vteximg.com.br/arquivos/ids/951794-450-450/loreal-professionnel-absolut-repair-gold-quinoa-oleo-reparacao-10-em-1-90ml.jpg?v=638900866121300000",
+    "disponivel": null,
+    "tentativas": [
+     "API VTEX respondeu 429"
+    ],
+    "avaliacao": "certo",
+    "diferenca": 5.3
+   }
+  },
+  {
+   "loja": "KaBuM!",
+   "produto": "s25fe",
+   "ref": 3779.1,
+   "url": "https://www.kabum.com.br/produto/927090/smartphone-samsung-galaxy-s25-fe-5g-256gb-jetblack-ram-8gb-camera-50mp-selfie-de-12mp-tela-6-7-",
+   "nota": "preço à vista (Pix)",
+   "resultado": {
+    "status": 200,
+    "ms": 759,
+    "url_final": "https://www.kabum.com.br/produto/927090/smartphone-samsung-galaxy-s25-fe-5g-256gb-jetblack-ram-8gb-camera-50mp-selfie-de-12mp-tela-6-7-",
+    "preco": 3244.25,
+    "metodo": "dados estruturados (JSON-LD)",
+    "nome": "Smartphone Samsung Galaxy S25 Fe 5g 256gb Jetblack, Ram 8GB, Câmera 50mp, Selfie De 12mp, Tela 6.7\"",
+    "marca": "Samsung",
+    "imagem": "https://images.kabum.com.br/produtos/fotos/sync_mirakl/927090/large/Smartphone-Samsung-Galaxy-S25-Fe-5g-256gb-Jetblack-Ram-8GB-C-mera-50mp-Selfie-De-12mp-Tela-6-7-_1787648932.jpg",
+    "disponivel": true,
+    "tentativas": [],
+    "avaliacao": "certo",
+    "diferenca": -14.2
+   }
+  },
+  {
+   "loja": "Centauro",
+   "produto": "arpx",
+   "ref": 554.3,
+   "url": "https://www.centauro.com.br/tenis-osklen-arpx-straps-masculino-m149gz-mktp.html?cor=QX",
+   "nota": "vendedor parceiro",
+   "resultado": {
+    "status": 403,
+    "ms": 280,
+    "url_final": "https://www.centauro.com.br/tenis-osklen-arpx-straps-masculino-m149gz-mktp.html?cor=QX",
+    "preco": null,
+    "falha": "recusado (HTTP 403)",
+    "tentativas": [],
+    "avaliacao": "sem preço"
+   }
+  },
+  {
+   "loja": "Casas Bahia",
+   "produto": "bec02",
+   "ref": 89.91,
+   "url": "https://www.casasbahia.com.br/escova-secadora-britania-4-em-1-1300w-bec02pr-bivolt/p/1572954111",
+   "nota": "vendedor parceiro",
+   "resultado": {
+    "status": 403,
+    "ms": 647,
+    "url_final": "https://www.casasbahia.com.br/escova-secadora-britania-4-em-1-1300w-bec02pr-bivolt/p/1572954111",
+    "preco": null,
+    "falha": "recusado (HTTP 403)",
+    "tentativas": [],
+    "avaliacao": "sem preço"
+   }
+  },
+  {
+   "loja": "Casas Bahia",
+   "produto": "ar_oil",
+   "ref": 217.41,
+   "url": "https://www.casasbahia.com.br/oleo-reparador-l-oreal-professionnel-absolut-repair-gold-quinoa-10-em-1-90ml/p/1526967837",
+   "nota": "R$ 217,41 era o Pix",
+   "resultado": {
+    "status": 403,
+    "ms": 305,
+    "url_final": "https://www.casasbahia.com.br/oleo-reparador-l-oreal-professionnel-absolut-repair-gold-quinoa-10-em-1-90ml/p/1526967837",
+    "preco": null,
+    "falha": "recusado (HTTP 403)",
+    "tentativas": [],
+    "avaliacao": "sem preço"
+   }
+  },
+  {
+   "loja": "Fast Shop",
+   "extra": true,
+   "produto": "bec02",
+   "ref": 93.91,
+   "url": "https://site.fastshop.com.br/escova-secadora-britania-4-em-1-1300w-bivolt-bec02pr-111694/p",
+   "resultado": {
+    "preco": 99.9,
+    "metodo": "API pública VTEX",
+    "nome": "Escova Secadora Britânia 4 em 1 1300W Bivolt BEC02PR",
+    "marca": "Britânia",
+    "imagem": "https://fastshopbr.vteximg.com.br/arquivos/ids/2660516/17538089490010.jpg?v=638990727572070000",
+    "disponivel": true,
+    "variacoes": [
+     {
+      "nome": "Escova Secadora Britânia 4 em 1 1300W Bivolt BEC02PR Bivolt",
+      "preco": 99.9
+     }
+    ],
+    "ms": 0,
+    "avaliacao": "certo",
+    "diferenca": 6.4
+   }
+  },
+  {
+   "loja": "Amo Beleza",
+   "extra": true,
+   "produto": "luxe",
+   "ref": 302.0,
+   "url": "https://www.amobeleza.com.br/wella-professionals-ultimate-luxe-oil-oleo-100ml-15901/p",
+   "resultado": {
+    "preco": 189.9,
+    "metodo": "API pública VTEX",
+    "nome": "Óleo Capilar Wella Professionals Ultimate Luxe Oil 100ml",
+    "marca": "Wella Professionals",
+    "imagem": "https://amobeleza.vteximg.com.br/arquivos/ids/261537/oleo-capilar-wella-professionals-ultimate-luxe-oil-100ml-foto-zero.jpg?v=638463829862870000",
+    "disponivel": true,
+    "variacoes": [
+     {
+      "nome": "100ml",
+      "preco": 189.9
+     }
+    ],
+    "ms": 0,
+    "avaliacao": "conferir",
+    "diferenca": -37.1
+   }
+  },
+  {
+   "loja": "Wella (site oficial)",
+   "extra": true,
+   "produto": "luxe",
+   "ref": 151.9,
+   "url": "https://loja.wella.com.br/oleo-wella-professionals-ultimate-luxe-oil-oilulo/p",
+   "resultado": {
+    "preco": 116.0,
+    "metodo": "API pública VTEX",
+    "nome": "Óleo Wella Professionals Ultimate Luxe Oil",
+    "marca": "WELLA PROFESSIONALS",
+    "imagem": "https://wella.vteximg.com.br/arquivos/ids/170743/4064666594224--1-.jpg?v=638987262393030000",
+    "disponivel": true,
+    "variacoes": [
+     {
+      "nome": "Óleo Wella Professionals Ultimate Luxe Oil 30ml",
+      "preco": 116.0
+     }
+    ],
+    "ms": 0,
+    "avaliacao": "conferir",
+    "diferenca": -23.6
+   }
+  },
+  {
+   "loja": "Britânia (site oficial)",
+   "extra": true,
+   "produto": "bec02",
+   "ref": 99.9,
+   "url": "https://www.britania.com.br/escova-secadora-britania-1300w-bivolt-bec02pr/p",
+   "resultado": {
+    "preco": 99.9,
+    "metodo": "API pública VTEX",
+    "nome": "Escova Secadora Britânia 4 em 1 Cerâmica 1300W BEC02PR",
+    "marca": "Britânia",
+    "imagem": "https://philco.vteximg.com.br/arquivos/ids/279867/Escova-Secadora-BEC02PR-Biv.jpg?v=639059947551170000",
+    "disponivel": true,
+    "variacoes": [
+     {
+      "nome": "Bivolt",
+      "preco": 99.9
+     }
+    ],
+    "ms": 0,
+    "avaliacao": "certo",
+    "diferenca": 0.0
+   }
+  },
+  {
+   "loja": "The North Face (site oficial)",
+   "extra": true,
+   "produto": "fleece",
+   "ref": 449.0,
+   "url": "https://www.thenorthface.com.br/fleece-masculino-glacier-1-4-zip-dusk-blue-a018n-bom/p",
+   "resultado": {
+    "preco": 599.0,
+    "metodo": "API pública VTEX (4 variações; usada: M)",
+    "nome": "Fleece Masculino Glacier 1/4 Zip Dusk Blue",
+    "marca": "The north face",
+    "imagem": "https://thenorthface.vteximg.com.br/arquivos/ids/277622/A018NBOM-C2.png?v=639161109335130000",
+    "disponivel": true,
+    "variacoes": [
+     {
+      "nome": "M",
+      "preco": 599.0
+     },
+     {
+      "nome": "G",
+      "preco": 599.0
+     },
+     {
+      "nome": "GG",
+      "preco": 599.0
+     },
+     {
+      "nome": "GGG",
+      "preco": 599.0
+     }
+    ],
+    "ms": 0,
+    "avaliacao": "conferir",
+    "diferenca": 33.4
+   }
+  },
+  {
+   "loja": "Osklen (site oficial)",
+   "extra": true,
+   "produto": "canvas_ag",
+   "ref": 647.0,
+   "url": "https://www.osklen.com.br/canvas-ag-sneaker-masc-areia-71042-25113/p",
+   "resultado": {
+    "preco": 647.0,
+    "metodo": "API pública VTEX (3 variações; usada: Canvas ag sneaker masc - areia - 42)",
+    "nome": "Canvas ag sneaker",
+    "marca": "OSKLEN",
+    "imagem": "https://osklenbr.vteximg.com.br/arquivos/ids/570212/7104225113_CANVAS-AG-SNEAKER-MASC_1.jpg?v=638639269128970000",
+    "disponivel": true,
+    "variacoes": [
+     {
+      "nome": "Canvas ag sneaker masc - areia - 42",
+      "preco": 647.0
+     },
+     {
+      "nome": "Canvas ag sneaker masc - areia - 43",
+      "preco": 647.0
+     },
+     {
+      "nome": "Canvas ag sneaker masc - areia - 44",
+      "preco": 647.0
+     }
+    ],
+    "ms": 0,
+    "avaliacao": "certo",
+    "diferenca": 0.0
+   }
+  },
+  {
+   "loja": "Insider (site oficial)",
+   "extra": true,
+   "produto": "wingsuit",
+   "ref": 409.45,
+   "url": "https://www.insiderstore.com.br/products/wingsuit?variant=45193852944533",
+   "resultado": {
+    "preco": 472.0,
+    "metodo": "Shopify (.js público)",
+    "nome": "Casaco Feminino Wingsuit®",
+    "marca": "Insider Store",
+    "imagem": "https://cdn.shopify.com/s/files/1/0526/4123/5093/files/wing_25.jpg?v=1773466149",
+    "disponivel": true,
+    "ms": 0,
+    "avaliacao": "conferir",
+    "diferenca": 15.3
+   }
+  },
+  {
+   "loja": "Becava (site oficial)",
+   "extra": true,
+   "produto": "canoe",
+   "ref": 172.0,
+   "url": "https://becava.com.br/products/canoe-elastano-branca?variant=67638877028604",
+   "resultado": {
+    "preco": 172.0,
+    "metodo": "Shopify (.js público)",
+    "nome": "Camiseta Canoe Gola Canoa Algodão Egípcio com Elastano Branca",
+    "marca": "Be_cava",
+    "imagem": "https://cdn.shopify.com/s/files/1/0463/3057/7061/files/camiseta-canoe-gola-canoa-algodao-egipcio-com-elastano-branca-2639711.png?v=1778005641",
+    "disponivel": true,
+    "ms": 0,
+    "avaliacao": "certo",
+    "diferenca": 0.0
+   }
+  },
+  {
+   "loja": "Amazon.com.br",
+   "grupo": "amazon_ml",
+   "produto": "ar_oil",
+   "ref": 129.9,
+   "url": "https://www.amazon.com.br/dp/B0918FHY6P",
+   "resultado": {
+    "status": 200,
+    "ms": 3194,
+    "url_final": "https://www.amazon.com.br/LOr%C3%A9al-Professionnel-Multi-benef%C3%ADcios-danificados-Prote%C3%ADnas/dp/B0918FHY6P",
+    "preco": 169.9,
+    "metodo": "página da Amazon (preços na página: 169.90, 169.90, 169.90, 169.90, 247.90, 13390.00, 18300.00, 19900.00)",
+    "nome": "L'Oréal Professionnel Óleo 10 em 1 Absolut Repair | Multi-benefícios para cabelos secos e danificados | Repara e Promove Brilho | Com Gold Quinoa e Proteínas",
+    "marca": null,
+    "imagem": "https://m.media-amazon.com/images/I/61wfwHNv-NL._AC_SL1500_.jpg",
+    "disponivel": null,
+    "tentativas": [],
+    "avaliacao": "conferir",
+    "diferenca": 30.8
+   }
+  },
+  {
+   "loja": "Amazon.com.br",
+   "grupo": "amazon_ml",
+   "produto": "sunfresh",
+   "ref": 53.71,
+   "url": "https://www.amazon.com.br/dp/B079VVY5FG",
+   "resultado": {
+    "status": 200,
+    "ms": 1806,
+    "url_final": "https://www.amazon.com.br/Protetor-Solar-Sun-Fresh-Neutrogena/dp/B079VVY5FG",
+    "preco": 62.59,
+    "metodo": "página da Amazon (preços na página: 62.59, 312.95, 62.59, 62.59, 59.46, 297.30, 297.30, 62.59)",
+    "nome": "Protetor Solar Corporal em Loção Neutrogena Sun Fresh, FPS 70, 200ml",
+    "marca": null,
+    "imagem": "https://m.media-amazon.com/images/I/51MhSVQucUL._AC_SL1500_.jpg",
+    "disponivel": null,
+    "tentativas": [],
+    "avaliacao": "conferir",
+    "diferenca": 16.5
+   }
+  },
+  {
+   "loja": "Amazon.com.br",
+   "grupo": "amazon_ml",
+   "produto": "s25fe",
+   "ref": 3499.2,
+   "url": "https://www.amazon.com.br/dp/B0FS95H9JK",
+   "resultado": {
+    "status": 200,
+    "ms": 1698,
+    "url_final": "https://www.amazon.com.br/Celular-Samsung-Galaxy-C%C3%A2mera-Tripla/dp/B0FS95H9JK",
+    "preco": 3419.05,
+    "metodo": "página da Amazon (preços na página: 3419.05, 3599.00, 3599.00, 3059.15, 3599.00, 3599.00, 3059.15, 5499.00)",
+    "nome": "Celular Samsung Galaxy S25 FE 5G, 256GB, 8GB, Câmera Tripla - Azul",
+    "marca": null,
+    "imagem": "https://m.media-amazon.com/images/I/51EzEIVZ3cL._AC_SL1500_.jpg",
+    "disponivel": null,
+    "tentativas": [],
+    "avaliacao": "certo",
+    "diferenca": -2.3
+   }
+  },
+  {
+   "loja": "Mercado Livre",
+   "grupo": "amazon_ml",
+   "produto": "s25fe",
+   "ref": null,
+   "url": "https://www.mercadolivre.com.br/celular-samsung-galaxy-s25-fe-icyblue-256gb-sm-s731bdbmltp/p/MLB66267122",
+   "nota": "sem preço de referência: o Vigia não lê o Mercado Livre",
+   "resultado": {
+    "status": 200,
+    "ms": 956,
+    "url_final": "https://www.mercadolivre.com.br/gz/account-verification?go=https%3A%2F%2Fwww.mercadolivre.com.br%2Fcelular-samsung-galaxy-s25-fe-icyblue-256gb-sm-s731bdbmltp%2Fp%2FMLB66267122&tid=df35d278-c956-4110-86e9-10196cc7cc5a",
+    "preco": null,
+    "falha": "pediu login",
+    "tentativas": [],
+    "avaliacao": "sem preço"
+   }
+  }
+ ],
+ "mercadolivre_api": [
+  {
+   "url": "https://api.mercadolibre.com/products/MLB66267122",
+   "status": 401,
+   "ms": 141,
+   "falha": "recusado (HTTP 401)"
+  },
+  {
+   "url": "https://api.mercadolibre.com/products/MLB66267122/items",
+   "status": 403,
+   "ms": 148,
+   "falha": "recusado (HTTP 403)"
+  }
+ ],
+ "promobit": [
+  {
+   "termo": "Galaxy S25 FE",
+   "url": "https://www.promobit.com.br/buscar/?q=Galaxy%20S25%20FE",
+   "status": 200,
+   "falha": "nenhuma oferta reconhecida nos dados",
+   "ofertas": [],
+   "diagnostico": {
+    "chaves_topo": [
+     "indexableSearchQuery",
+     "searchContext"
+    ],
+    "objetos_com_preco": []
+   }
+  },
+  {
+   "termo": "Neutrogena Sun Fresh",
+   "url": "https://www.promobit.com.br/buscar/?q=Neutrogena%20Sun%20Fresh",
+   "status": 200,
+   "falha": "nenhuma oferta reconhecida nos dados",
+   "ofertas": [],
+   "diagnostico": {
+    "chaves_topo": [
+     "indexableSearchQuery",
+     "searchContext"
+    ],
+    "objetos_com_preco": []
+   }
+  },
+  {
+   "termo": "Wella Ultimate Luxe Oil",
+   "url": "https://www.promobit.com.br/buscar/?q=Wella%20Ultimate%20Luxe%20Oil",
+   "status": 200,
+   "falha": "nenhuma oferta reconhecida nos dados",
+   "ofertas": [],
+   "diagnostico": {
+    "chaves_topo": [
+     "indexableSearchQuery",
+     "searchContext"
+    ],
+    "objetos_com_preco": []
+   }
+  }
+ ],
+ "ia": null
+}
