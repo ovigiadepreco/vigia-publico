@@ -30,6 +30,7 @@ CANAL = "https://whatsapp.com/channel/0029Vb9fAcBFcow0RDmmaM47"
 TIKTOK = "https://www.tiktok.com/@vigiadepreco"
 X = "https://x.com/ovigiadepreco_"
 BF_FIM = "2026-12-01T00:00:00-03:00"
+NATAL_INI, NATAL_FIM = "2026-12-01T00:00:00-03:00", "2026-12-26T00:00:00-03:00"   # Natal da Coruja (01/12/2026): selo até o fim de 25/12
 VERDADE = {"abaixo_menor": "Desconto de verdade: abaixo do que vigiamos antes da Black Friday",
            "abaixo_media": "Abaixo da média que vigiamos antes da Black Friday"}
 
@@ -37,6 +38,7 @@ CATEGORIAS = {
     "beleza": "Beleza",
     "eletronicos": "Eletrônicos",
     "eletrodomesticos": "Eletrodomésticos",
+    "bebidas": "Bebidas e vinhos",
     "casa": "Casa",
     "cmb": "Cama, mesa e banho",
     "moda": "Moda",
@@ -240,6 +242,10 @@ transition:background-color 160ms var(--ease),border-color 160ms var(--ease),tra
 font-weight:700;font-size:14px;padding:8px 14px 8px 10px;border-radius:999px}
 .chamada .bf i{width:8px;height:8px;border-radius:50%;background:var(--lima);box-shadow:0 0 0 0 rgba(212,238,26,.6);animation:pulsa 1.8s infinite}
 .chamada .bf span{color:var(--creme);font-weight:600;font-variant-numeric:tabular-nums}
+.chamada .natal{display:inline-flex;align-items:center;gap:10px;background:#C8102E;border:1px solid #E8B84A;color:#FFF6E5;font-weight:700;font-size:14px;padding:8px 14px 8px 12px;border-radius:999px}
+.chamada .natal b{color:#E8B84A;font-weight:900}
+.chamada .natal span{color:#FFF6E5;font-weight:600}
+.chamada .natal+h1,.chamada .bf+h1{margin-top:22px}
 @keyframes pulsa{70%{box-shadow:0 0 0 10px rgba(212,238,26,0)}100%{box-shadow:0 0 0 0 rgba(212,238,26,0)}}
 h1{font-family:var(--disp);font-weight:900;font-size:clamp(52px,8.6vw,118px);line-height:.88;letter-spacing:-.045em;margin-top:22px}
 h1 em{display:block;font-weight:400;color:var(--lilas);font-size:.92em;letter-spacing:-.03em;margin-top:.06em}
@@ -416,6 +422,7 @@ transition:border-color 140ms var(--ease),box-shadow 140ms var(--ease),backgroun
 .barra{gap:8px}.barra .redes{gap:4px}.barra .redes a{width:36px!important;height:36px!important}.barra .redes a svg{width:16px;height:16px}
 .redes{gap:6px}.barra .redes a{width:40px;height:40px}
 .chamada .bf{font-size:13px;white-space:nowrap}.bfc{display:none}
+.chamada .natal{font-size:13px}.chamada .natal span{display:none}
 h1{margin-top:18px}
 .chamada p.intro{font-size:17px;margin-top:18px}
 .numeros{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:8px 24px;margin-top:22px}.numeros b{font-size:28px}.numeros span{font-size:13px}
@@ -442,7 +449,7 @@ h1{margin-top:18px}
 @keyframes sobe{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes chega{from{opacity:0;transform:rotate(2deg) translateY(30px) scale(.97)}to{opacity:1;transform:rotate(-1.2deg)}}
 .entra h1{animation:sobe 800ms var(--ease-in) both}
-.entra .bf{animation:sobe 600ms var(--ease-in) both}
+.entra .bf,.entra .natal{animation:sobe 600ms var(--ease-in) both}
 .entra .intro{animation:sobe 600ms var(--ease-in) 120ms both}
 .entra .numeros{animation:sobe 600ms var(--ease-in) 200ms both}
 .entra .acoes{animation:sobe 600ms var(--ease-in) 260ms both}
@@ -594,6 +601,9 @@ def pagina(ofertas, agora, fotos_ok, form):
               f'<script>(function(){{var f=new Date("{BF_FIM}").getTime(),b=document.querySelector("[data-bf]"),c=document.querySelector("[data-cd]");'
               f'function t(){{var r=f-Date.now();if(r<=0){{b.remove();return}}var d=Math.floor(r/864e5),h=Math.floor(r%864e5/36e5),m=Math.floor(r%36e5/6e4);'
               f'c.textContent="· acaba em "+(d?d+"d ":"")+h+"h "+m+"min"}}t();setInterval(t,30000)}})()</script>')
+    if iso(NATAL_INI) <= agora < iso(NATAL_FIM):
+        bf += (f'<div class="natal" data-natal><b>✦</b> Natal da Coruja <b>✦</b><span>· presentes e ceia conferidos até 25/12</span></div>'
+               f'<script>(function(){{if(Date.now()>=new Date("{NATAL_FIM}").getTime()){{var b=document.querySelector("[data-natal]");if(b)b.remove()}}}})()</script>')
     grupos = agrupar(ofertas)
     por_desc = sorted(ofertas, key=lambda o: (-o["desconto"], o["titulo"]))
     if ofertas:
