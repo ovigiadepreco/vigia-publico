@@ -1,4 +1,4 @@
-# P0 · rodada da manhã de 30/11/2026 às 08h42 (Brasília)
+# P0 · rodada da noite de 30/11/2026 às 21h41 (Brasília)
 
 _Rodada agendada: conta para as 3 rodadas seguidas._
 
@@ -26,9 +26,9 @@ Robô identificado (`Mozilla/5.0 (compatible; VigiaDePrecoBot/0.1; +https://gith
 | Pague Menos | certo | La Roche-Posay Hyalu B5 Olhos 15 ml | R$ 220,99 | R$ 220,99 | +0,0% | API pública VTEX |
 | Panvel | sem preço | Neostrata Minesol Oil Control FPS 70 40 g | — | R$ 67,90 | — | recusado (HTTP 403) |
 | Panvel | sem preço | Bioré Óleo Demaquilante 150 ml | — | R$ 55,99 | — | recusado (HTTP 403) |
-| Época Cosméticos | certo | L'Oréal Absolut Repair Molecular Leave-in 100 ml | R$ 257,90 | R$ 245,00 | +5,3% | metatag de preço |
-| Época Cosméticos | sem preço | L'Oréal Absolut Repair Óleo 10 em 1 90 ml | — | R$ 182,30 | — | recusado (HTTP 429) |
-| KaBuM! | certo | Samsung Galaxy S25 FE 256 GB | R$ 3.779,10 | R$ 3.779,10 | +0,0% | dados estruturados (JSON-LD) |
+| Época Cosméticos | sem preço | L'Oréal Absolut Repair Molecular Leave-in 100 ml | — | R$ 245,00 | — | recusado (HTTP 429) |
+| Época Cosméticos | certo | L'Oréal Absolut Repair Óleo 10 em 1 90 ml | R$ 191,90 | R$ 182,30 | +5,3% | metatag de preço |
+| KaBuM! | certo | Samsung Galaxy S25 FE 256 GB | R$ 3.244,25 | R$ 3.779,10 | -14,2% | dados estruturados (JSON-LD) |
 | Centauro | sem preço | Tênis Osklen Arpx Straps | — | R$ 554,30 | — | recusado (HTTP 403) |
 | Casas Bahia | sem preço | Escova Secadora Britânia BEC02PR | — | R$ 89,91 | — | recusado (HTTP 403) |
 | Casas Bahia | sem preço | L'Oréal Absolut Repair Óleo 10 em 1 90 ml | — | R$ 217,41 | — | recusado (HTTP 403) |
@@ -39,7 +39,7 @@ Robô identificado (`Mozilla/5.0 (compatible; VigiaDePrecoBot/0.1; +https://gith
 | --- | --- | --- | --- | --- |
 | Fast Shop | certo | R$ 99,90 | R$ 93,91 | API pública VTEX |
 | Amo Beleza | conferir | R$ 189,90 | R$ 302,00 | API pública VTEX |
-| Wella (site oficial) | certo | R$ 151,90 | R$ 151,90 | API pública VTEX (2 variações; usada: Óleo Wella Professionals Ultimate Luxe Oil 100ml) |
+| Wella (site oficial) | conferir | R$ 76,90 | R$ 151,90 | API pública VTEX |
 | Britânia (site oficial) | certo | R$ 99,90 | R$ 99,90 | API pública VTEX |
 | The North Face (site oficial) | conferir | R$ 599,00 | R$ 449,00 | API pública VTEX (4 variações; usada: M) |
 | Osklen (site oficial) | certo | R$ 647,00 | R$ 647,00 | API pública VTEX (3 variações; usada: Canvas ag sneaker masc - areia - 42) |
@@ -50,16 +50,16 @@ Robô identificado (`Mozilla/5.0 (compatible; VigiaDePrecoBot/0.1; +https://gith
 
 | Loja | Resultado | Produto | Preço lido | Referência | Como leu / por que falhou |
 | --- | --- | --- | --- | --- | --- |
-| Amazon.com.br | certo | L'Oréal Absolut Repair Óleo 10 em 1 90 ml | R$ 129,90 | R$ 129,90 | página da Amazon (preços na página: 129.90, 129.90, 129.90, 129.90, 247.90) |
+| Amazon.com.br | conferir | L'Oréal Absolut Repair Óleo 10 em 1 90 ml | R$ 159,90 | R$ 129,90 | página da Amazon (preços na página: 159.90, 159.90, 159.90, 159.90, 247.90) |
 | Amazon.com.br | conferir | Neutrogena Sun Fresh FPS 70 200 ml | R$ 62,59 | R$ 53,71 | página da Amazon (preços na página: 62.59, 312.95, 62.59, 62.59, 59.46, 297.30, 297.30, 62.59) |
 | Amazon.com.br | certo | Samsung Galaxy S25 FE 256 GB | R$ 3.419,05 | R$ 3.499,20 | página da Amazon (preços na página: 3419.05, 3599.00, 3599.00, 3059.15, 3599.00, 3599.00, 3059.15, 5499.00) |
 | Mercado Livre | sem preço | Samsung Galaxy S25 FE 256 GB | — | — | pediu login |
 | Mercado Livre (API sem token) | falhou | `/products/MLB66267122` | — | — | recusado (HTTP 401) |
-| Mercado Livre (API sem token) | falhou | `/products/MLB66267122/items` | — | — | recusado (HTTP 429) |
+| Mercado Livre (API sem token) | falhou | `/products/MLB66267122/items` | — | — | recusado (HTTP 403) |
 
 ## Promobit
 
-- **Galaxy S25 FE:** nenhuma oferta reconhecida nos dados (HTTP 200) · diagnóstico: {"chaves_topo": ["searchContext"], "objetos_com_preco": []}
-- **Neutrogena Sun Fresh:** nenhuma oferta reconhecida nos dados (HTTP 200) · diagnóstico: {"chaves_topo": ["searchContext"], "objetos_com_preco": []}
-- **Wella Ultimate Luxe Oil:** nenhuma oferta reconhecida nos dados (HTTP 200) · diagnóstico: {"chaves_topo": ["searchContext"], "objetos_com_preco": []}
+- **Galaxy S25 FE:** nenhuma oferta reconhecida nos dados (HTTP 200) · diagnóstico: {"chaves_topo": ["indexableSearchQuery", "searchContext"], "objetos_com_preco": []}
+- **Neutrogena Sun Fresh:** nenhuma oferta reconhecida nos dados (HTTP 200) · diagnóstico: {"chaves_topo": ["indexableSearchQuery", "searchContext"], "objetos_com_preco": []}
+- **Wella Ultimate Luxe Oil:** nenhuma oferta reconhecida nos dados (HTTP 200) · diagnóstico: {"chaves_topo": ["indexableSearchQuery", "searchContext"], "objetos_com_preco": []}
 
