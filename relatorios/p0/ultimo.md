@@ -1,4 +1,4 @@
-# P0 · rodada da manhã de 01/12/2026 às 09h54 (Brasília)
+# P0 · rodada da noite de 01/12/2026 às 22h19 (Brasília)
 
 _Rodada agendada: conta para as 3 rodadas seguidas._
 
@@ -26,8 +26,8 @@ Robô identificado (`Mozilla/5.0 (compatible; VigiaDePrecoBot/0.1; +https://gith
 | Pague Menos | certo | La Roche-Posay Hyalu B5 Olhos 15 ml | R$ 220,99 | R$ 220,99 | +0,0% | API pública VTEX |
 | Panvel | sem preço | Neostrata Minesol Oil Control FPS 70 40 g | — | R$ 67,90 | — | recusado (HTTP 403) |
 | Panvel | sem preço | Bioré Óleo Demaquilante 150 ml | — | R$ 55,99 | — | recusado (HTTP 403) |
-| Época Cosméticos | certo | L'Oréal Absolut Repair Molecular Leave-in 100 ml | R$ 257,90 | R$ 245,00 | +5,3% | metatag de preço |
-| Época Cosméticos | certo | L'Oréal Absolut Repair Óleo 10 em 1 90 ml | R$ 191,90 | R$ 182,30 | +5,3% | metatag de preço |
+| Época Cosméticos | certo | L'Oréal Absolut Repair Molecular Leave-in 100 ml | R$ 229,19 | R$ 245,00 | -6,5% | metatag de preço |
+| Época Cosméticos | certo | L'Oréal Absolut Repair Óleo 10 em 1 90 ml | R$ 194,24 | R$ 182,30 | +6,5% | metatag de preço |
 | KaBuM! | certo | Samsung Galaxy S25 FE 256 GB | R$ 3.244,25 | R$ 3.779,10 | -14,2% | dados estruturados (JSON-LD) |
 | Centauro | sem preço | Tênis Osklen Arpx Straps | — | R$ 554,30 | — | recusado (HTTP 403) |
 | Casas Bahia | sem preço | Escova Secadora Britânia BEC02PR | — | R$ 89,91 | — | recusado (HTTP 403) |
@@ -38,21 +38,21 @@ Robô identificado (`Mozilla/5.0 (compatible; VigiaDePrecoBot/0.1; +https://gith
 | Loja | Resultado | Preço lido | Referência | Como leu / por que falhou |
 | --- | --- | --- | --- | --- |
 | Fast Shop | certo | R$ 99,90 | R$ 93,91 | API pública VTEX |
-| Amo Beleza | conferir | R$ 189,90 | R$ 302,00 | API pública VTEX |
-| Wella (site oficial) | conferir | R$ 116,00 | R$ 151,90 | API pública VTEX |
+| Amo Beleza | conferir | R$ 224,90 | R$ 302,00 | API pública VTEX |
+| Wella (site oficial) | conferir | R$ 239,00 | R$ 151,90 | API pública VTEX (2 variações; usada: Óleo Wella Professionals Ultimate Luxe Oil 100ml) |
 | Britânia (site oficial) | certo | R$ 99,90 | R$ 99,90 | API pública VTEX |
 | The North Face (site oficial) | conferir | R$ 599,00 | R$ 449,00 | API pública VTEX (4 variações; usada: M) |
 | Osklen (site oficial) | certo | R$ 647,00 | R$ 647,00 | API pública VTEX (3 variações; usada: Canvas ag sneaker masc - areia - 42) |
-| Insider (site oficial) | conferir | R$ 472,00 | R$ 409,45 | Shopify (.js público) |
+| Insider (site oficial) | conferir | R$ 494,00 | R$ 409,45 | Shopify (.js público) |
 | Becava (site oficial) | certo | R$ 172,00 | R$ 172,00 | Shopify (.js público) |
 
 ## Amazon e Mercado Livre (sem API)
 
 | Loja | Resultado | Produto | Preço lido | Referência | Como leu / por que falhou |
 | --- | --- | --- | --- | --- | --- |
-| Amazon.com.br | conferir | L'Oréal Absolut Repair Óleo 10 em 1 90 ml | R$ 169,90 | R$ 129,90 | página da Amazon (preços na página: 169.90, 169.90, 169.90, 169.90, 247.90, 13390.00, 18300.00, 19900.00) |
+| Amazon.com.br | conferir | L'Oréal Absolut Repair Óleo 10 em 1 90 ml | R$ 169,90 | R$ 129,90 | página da Amazon (preços na página: 169.90, 169.90, 169.90, 163.99, 247.90, 14768.00, 18300.00, 19900.00) |
 | Amazon.com.br | conferir | Neutrogena Sun Fresh FPS 70 200 ml | R$ 62,59 | R$ 53,71 | página da Amazon (preços na página: 62.59, 312.95, 62.59, 62.59, 59.46, 297.30, 297.30, 62.59) |
-| Amazon.com.br | certo | Samsung Galaxy S25 FE 256 GB | R$ 3.419,05 | R$ 3.499,20 | página da Amazon (preços na página: 3419.05, 3599.00, 3599.00, 3059.15, 3599.00, 3599.00, 3059.15, 5499.00) |
+| Amazon.com.br | certo | Samsung Galaxy S25 FE 256 GB | R$ 3.419,05 | R$ 3.499,20 | página da Amazon (preços na página: 3419.05, 3599.00, 3599.00, 3599.00, 5499.00, 3599.00, 24.90, 1965.00) |
 | Mercado Livre | sem preço | Samsung Galaxy S25 FE 256 GB | — | — | pediu login |
 | Mercado Livre (API sem token) | falhou | `/products/MLB66267122` | — | — | recusado (HTTP 401) |
 | Mercado Livre (API sem token) | falhou | `/products/MLB66267122/items` | — | — | recusado (HTTP 403) |
