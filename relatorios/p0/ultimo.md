@@ -1,4 +1,4 @@
-# P0 · rodada da noite de 02/12/2026 às 22h39 (Brasília)
+# P0 · rodada da manhã de 03/12/2026 às 10h00 (Brasília)
 
 _Rodada agendada: conta para as 3 rodadas seguidas._
 
@@ -50,9 +50,9 @@ Robô identificado (`Mozilla/5.0 (compatible; VigiaDePrecoBot/0.1; +https://gith
 
 | Loja | Resultado | Produto | Preço lido | Referência | Como leu / por que falhou |
 | --- | --- | --- | --- | --- | --- |
-| Amazon.com.br | conferir | L'Oréal Absolut Repair Óleo 10 em 1 90 ml | R$ 169,90 | R$ 129,90 | página da Amazon (preços na página: 169.90, 169.90, 169.90, 163.99, 247.90, 18990.00, 14768.00, 9890.00) |
+| Amazon.com.br | conferir | L'Oréal Absolut Repair Óleo 10 em 1 90 ml | R$ 169,90 | R$ 129,90 | página da Amazon (preços na página: 169.90, 169.90, 169.90, 177.99, 247.90) |
 | Amazon.com.br | conferir | Neutrogena Sun Fresh FPS 70 200 ml | R$ 62,59 | R$ 53,71 | página da Amazon (preços na página: 62.59, 312.95, 62.59, 62.59, 59.46, 297.30, 297.30, 62.59) |
-| Amazon.com.br | certo | Samsung Galaxy S25 FE 256 GB | R$ 3.499,20 | R$ 3.499,20 | página da Amazon (preços na página: 3499.20, 3888.00, 3888.00, 3888.00, 5499.00, 3888.00, 24.90, 1965.00) |
+| Amazon.com.br | certo | Samsung Galaxy S25 FE 256 GB | R$ 3.499,20 | R$ 3.499,20 | página da Amazon (preços na página: 3499.20, 3888.00, 3888.00, 3888.00, 5499.00) |
 | Mercado Livre | sem preço | Samsung Galaxy S25 FE 256 GB | — | — | pediu login |
 | Mercado Livre (API sem token) | falhou | `/products/MLB66267122` | — | — | recusado (HTTP 401) |
 | Mercado Livre (API sem token) | falhou | `/products/MLB66267122/items` | — | — | recusado (HTTP 403) |
