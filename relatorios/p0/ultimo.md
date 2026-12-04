@@ -1,4 +1,4 @@
-# P0 · rodada da manhã de 03/12/2026 às 10h00 (Brasília)
+# P0 · rodada da noite de 03/12/2026 às 22h44 (Brasília)
 
 _Rodada agendada: conta para as 3 rodadas seguidas._
 
@@ -22,7 +22,7 @@ Robô identificado (`Mozilla/5.0 (compatible; VigiaDePrecoBot/0.1; +https://gith
 | Drogasil | sem preço | ISDIN Micellar Solution 400 ml | — | R$ 105,90 | — | recusado (HTTP 403) |
 | Droga Raia | sem preço | ISDIN Micellar Solution 400 ml | — | R$ 105,90 | — | recusado (HTTP 403) |
 | Droga Raia | sem preço | Nivea Med Repair FPS 15 4,8 g | — | R$ 15,99 | — | recusado (HTTP 403) |
-| Pague Menos | conferir | Bioré Óleo Demaquilante 150 ml | R$ 55,99 | R$ 41,99 | +33,3% | API pública VTEX |
+| Pague Menos | conferir | Bioré Óleo Demaquilante 150 ml | R$ 51,99 | R$ 41,99 | +23,8% | API pública VTEX |
 | Pague Menos | certo | La Roche-Posay Hyalu B5 Olhos 15 ml | R$ 220,99 | R$ 220,99 | +0,0% | API pública VTEX |
 | Panvel | sem preço | Neostrata Minesol Oil Control FPS 70 40 g | — | R$ 67,90 | — | recusado (HTTP 403) |
 | Panvel | sem preço | Bioré Óleo Demaquilante 150 ml | — | R$ 55,99 | — | recusado (HTTP 403) |
@@ -50,9 +50,9 @@ Robô identificado (`Mozilla/5.0 (compatible; VigiaDePrecoBot/0.1; +https://gith
 
 | Loja | Resultado | Produto | Preço lido | Referência | Como leu / por que falhou |
 | --- | --- | --- | --- | --- | --- |
-| Amazon.com.br | conferir | L'Oréal Absolut Repair Óleo 10 em 1 90 ml | R$ 169,90 | R$ 129,90 | página da Amazon (preços na página: 169.90, 169.90, 169.90, 177.99, 247.90) |
-| Amazon.com.br | conferir | Neutrogena Sun Fresh FPS 70 200 ml | R$ 62,59 | R$ 53,71 | página da Amazon (preços na página: 62.59, 312.95, 62.59, 62.59, 59.46, 297.30, 297.30, 62.59) |
-| Amazon.com.br | certo | Samsung Galaxy S25 FE 256 GB | R$ 3.499,20 | R$ 3.499,20 | página da Amazon (preços na página: 3499.20, 3888.00, 3888.00, 3888.00, 5499.00) |
+| Amazon.com.br | conferir | L'Oréal Absolut Repair Óleo 10 em 1 90 ml | R$ 176,90 | R$ 129,90 | página da Amazon (preços na página: 176.90, 176.90, 176.90, 177.99, 247.90, 18990.00, 9890.00, 20699.00) |
+| Amazon.com.br | conferir | Neutrogena Sun Fresh FPS 70 200 ml | R$ 71,76 | R$ 53,71 | página da Amazon (preços na página: 71.76, 358.80, 71.76, 71.76, 68.17, 340.85, 340.85, 71.76) |
+| Amazon.com.br | certo | Samsung Galaxy S25 FE 256 GB | R$ 3.499,20 | R$ 3.499,20 | página da Amazon (preços na página: 3499.20, 3888.00, 3888.00, 3888.00, 5499.00, 3888.00, 24.90, 3172.00) |
 | Mercado Livre | sem preço | Samsung Galaxy S25 FE 256 GB | — | — | pediu login |
 | Mercado Livre (API sem token) | falhou | `/products/MLB66267122` | — | — | recusado (HTTP 401) |
 | Mercado Livre (API sem token) | falhou | `/products/MLB66267122/items` | — | — | recusado (HTTP 403) |
