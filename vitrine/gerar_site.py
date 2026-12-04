@@ -528,12 +528,12 @@ function novo(){{var a="23456789abcdefghjkmnpqrstuvwxyz",r=new Uint32Array(10),s
 function marca(el,ruim){{if(!el)return;var er=document.getElementById(el.id+"-erro");el.setAttribute("aria-invalid",ruim?"true":"false");if(er)er.classList.toggle("oculto",!ruim)}}
 f.addEventListener("submit",function(ev){{ev.preventDefault();var p=f.querySelector("#sg-produto"),l=f.querySelector("#sg-link"),erros=[];
 var pr=!p.value.trim();marca(p,pr);if(pr)erros.push(p);
-if(l){{var v=l.value.trim(),lr=v&&!/^https?:\/\/\S+\.\S+/.test(v);marca(l,lr);if(lr)erros.push(l)}}
+if(l){{var v=l.value.trim(),lr=v&&!/^https?:\\/\\/\\S+\\.\\S+/.test(v);marca(l,lr);if(lr)erros.push(l)}}
 if(erros.length){{st.textContent=erros.length==1?"Falta corrigir 1 campo.":"Faltam corrigir "+erros.length+" campos.";erros[0].focus();return}}
 if(ci){{if(!cod){{cod=novo();try{{localStorage.setItem("coruja.codigo",cod)}}catch(x){{}}}}ci.value=cod}}
 var b=f.querySelector("button"),t=setTimeout(function(){{st.textContent="Enviando…"}},300);b.disabled=true;
 fetch(f.action,{{method:"POST",mode:"no-cors",body:new FormData(f)}}).then(function(){{clearTimeout(t);st.textContent="";f.classList.add("oculto");ok.classList.remove("oculto");
-var m=ok.querySelector("[data-meu]");if(m&&cod){{var a=m.querySelector("[data-meu-a]");a.href=url(cod);a.textContent=url(cod).replace(/^https?:\/\//,"");m.classList.remove("oculto");
+var m=ok.querySelector("[data-meu]");if(m&&cod){{var a=m.querySelector("[data-meu-a]");a.href=url(cod);a.textContent=url(cod).replace(/^https?:\\/\\//,"");m.classList.remove("oculto");
 m.querySelector("[data-meu-copiar]").onclick=function(ev){{var bb=ev.currentTarget,o=bb.textContent;Promise.resolve().then(function(){{return navigator.clipboard.writeText(url(cod))}}).then(function(){{bb.textContent="Link copiado"}},function(){{bb.textContent="Copie o link acima"}}).then(function(){{setTimeout(function(){{bb.textContent=o}},2500)}})}}}}
 ok.focus()}})
 .catch(function(){{clearTimeout(t);st.textContent="Não consegui enviar agora. O que você escreveu continua aqui; tente de novo em instantes.";b.disabled=false}})}})}})()</script>
