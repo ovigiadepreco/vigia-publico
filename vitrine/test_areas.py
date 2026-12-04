@@ -112,3 +112,20 @@ def test_pagina_404_explica_area_em_preparo():
         h = (Path(t) / "404.html").read_text(encoding="utf-8")
     assert "Sua página está sendo preparada" in h and "noindex" in h
     assert r"/^\/minha\/([a-z2-9]{10})\/?$/" in h
+
+
+def test_links_das_lojas_saem_comissionados():
+    # 04/12/2026: quem vê a área não é o casal, então Amazon, Mercado Livre e Magalu levam a identificação de afiliada.
+    L = a.link_afiliado
+    assert L("https://www.amazon.com.br/Flosser-x/dp/B0DR2ZWZND?__mk=1&sr=8-5") == "https://www.amazon.com.br/dp/B0DR2ZWZND?tag=vigiadepre0e9-20"
+    assert L("https://www.amazon.com.br/gp/product/B07QBBT9XR") == "https://www.amazon.com.br/dp/B07QBBT9XR?tag=vigiadepre0e9-20"
+    assert L("https://www.amazon.com.br/s?k=irrigador") == "https://www.amazon.com.br/s?k=irrigador"
+    assert L("https://produto.mercadolivre.com.br/MLB-123-x?tracking=1#a") == "https://produto.mercadolivre.com.br/MLB-123-x?matt_word=mapr9806149&matt_tool=98598675"
+    assert L("https://m.magazineluiza.com.br/x/p/abc123/pf/hdtf/?seller_id=y") == "https://www.magazinevoce.com.br/magazinevigiadepreco/x/p/abc123/pf/hdtf/"
+    assert L("https://www.magazineluiza.com.br/busca/x/") == "https://www.magazineluiza.com.br/busca/x/"
+    assert L("https://www.drogasil.com.br/x.html") == "https://www.drogasil.com.br/x.html"
+    assert L("https://amazon.com.br.golpe.com/dp/B0DR2ZWZND") == "https://amazon.com.br.golpe.com/dp/B0DR2ZWZND"
+    d = dados()
+    d["history"][0]["data"]["obs"]["b"]["link"] = "https://www.amazon.com.br/dp/B0DR2ZWZND"
+    p, _ = a.montar(d, AGORA)[COD]
+    assert p["lojas"][1]["link"] == "https://www.amazon.com.br/dp/B0DR2ZWZND?tag=vigiadepre0e9-20"

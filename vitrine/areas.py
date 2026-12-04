@@ -19,6 +19,7 @@ Regras:
 - A página não tem nome, @ nem contato da pessoa e leva noindex; nenhum link público aponta para ela.
 """
 import html, json, re
+from urllib.parse import urlsplit, urlunsplit
 from datetime import timedelta
 from pathlib import Path
 
@@ -60,6 +61,35 @@ def observacoes(hist_docs, item_id, desde=None):
     return obs
 
 
+AMAZON_TAG = "vigiadepre0e9-20"
+ML_WORD, ML_TOOL = "mapr9806149", "98598675"
+MAGALU_LOJA = "https://www.magazinevoce.com.br/magazinevigiadepreco"
+
+
+def link_afiliado(url):
+    """Link comissionado nas áreas de quem sugere (04/12/2026, pedido da usuária): quem vê a área não é o casal,
+    então os links da Amazon, do Mercado Livre e da Magalu saem com a identificação de afiliada. Outras lojas e
+    links que não são de produto voltam como vieram. Mesmas regras de divulgacao.py e link_magalu.py."""
+    u = (url or "").strip()
+    try:
+        p = urlsplit(u)
+    except ValueError:
+        return u
+    if p.scheme != "https":
+        return u
+    host = p.netloc.lower()
+    if host == "amazon.com.br" or host.endswith(".amazon.com.br"):
+        m = re.search(r"/(?:dp|gp/product)/([A-Z0-9]{10})", p.path)
+        return f"https://www.amazon.com.br/dp/{m.group(1)}?tag={AMAZON_TAG}" if m else u
+    if host == "mercadolivre.com.br" or host.endswith(".mercadolivre.com.br"):
+        return urlunsplit(("https", p.netloc, p.path, f"matt_word={ML_WORD}&matt_tool={ML_TOOL}", ""))
+    if host == "magazineluiza.com.br" or host.endswith(".magazineluiza.com.br"):
+        if "/p/" not in p.path:
+            return u
+        return MAGALU_LOJA + (p.path if p.path.endswith("/") else p.path + "/")
+    return u
+
+
 def lojas_hoje(obs, agora):
     recentes = [o for o in obs if agora - o["data"] <= timedelta(hours=36)]
     por = {}
@@ -69,7 +99,7 @@ def lojas_hoje(obs, agora):
             por[k] = o
     lst = sorted(por.values(), key=lambda o: o["preco"])
     ult = max((o["data"] for o in recentes), default=None)
-    return [{"loja": o["loja"], "preco": round(o["preco"], 2), "link": o["link"] if o["link"].startswith("https://") else ""} for o in lst], ult
+    return [{"loja": o["loja"], "preco": round(o["preco"], 2), "link": link_afiliado(o["link"]) if o["link"].startswith("https://") else ""} for o in lst], ult
 
 
 def serie_12m(obs, agora):
