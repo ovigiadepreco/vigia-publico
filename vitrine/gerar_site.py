@@ -2,7 +2,10 @@
 """Site público "Achados da Coruja" (fora do Claude), gerado a partir dos achados do Vigia de Preço.
 
 Uso:
-  python3 vitrine/gerar_site.py <achados.json> <pasta das fotos> <pasta de saída> [agora ISO]
+  python3 vitrine/gerar_site.py <achados.json> <pasta das fotos> <pasta de saída> [agora ISO] [areas.json]
+
+- areas.json (opcional, 03/12/2026): sugestões, itens e histórico para as áreas de quem sugere
+  (ver vitrine/areas.py). As fotos desses itens vêm da pasta das fotos como item-<itemId>.<ext>.
 
 - achados.json: documentos da coleção `achados`, como [{"id": ..., "data": {...}}, ...].
 - pasta das fotos: arquivos <id do asset>.<ext> (as fotos `kit.vitrineFoto` baixadas da vitrine atual).
@@ -386,6 +389,9 @@ h3{font-family:var(--disp);font-weight:800;font-size:19px;line-height:1.15;lette
 .sugira h2 em{color:var(--lilas);font-weight:400}
 .sugira p{margin-top:16px;font-size:17px;line-height:1.55;color:var(--claro);max-width:44ch}
 .sugira .owlz{width:120px;margin-top:28px}
+.meu{background:#fff;color:var(--ameixa);border-radius:16px;padding:16px;margin:12px 0}.meu p{margin:0 0 8px;color:var(--ameixa);max-width:none;font-size:15px;font-weight:400}
+.meu-l a{font-weight:700;overflow-wrap:anywhere;color:var(--ameixa)}.meu .meu-n{font-size:13px;color:var(--texto);margin-top:10px}
+.meus{margin:0 0 12px}.meus a{color:var(--lima);font-weight:700}
 .sugira form{display:grid;gap:18px}
 .sugira .campo{display:grid;gap:8px}
 .sugira label{font-size:15px;font-weight:600}
@@ -493,29 +499,43 @@ def sugestao_html(form):
     link = (f'<div class="campo"><label for="sg-link">Link do produto (opcional)</label>'
             f'<input id="sg-link" name="{e(c["link"])}" type="url" inputmode="url" maxlength="500" placeholder="https://" aria-describedby="sg-link-erro">'
             f'<p class="erro-campo oculto" id="sg-link-erro">Cole o link completo, começando com https://, ou deixe em branco.</p></div>') if c.get("link") else ""
+    cod_in = f'<input type="hidden" name="{e(c["codigo"])}" data-codigo>' if c.get("codigo") else ""
+    meu_link = ('<div class="meu oculto" data-meu><p>Este é o seu link. Nele você acompanha os produtos que pediu: o preço de hoje em cada loja, o histórico e se está em promoção.</p>'
+                '<p class="meu-l"><a data-meu-a href="#"></a></p><button class="bt escuro" type="button" data-meu-copiar>Copiar link</button>'
+                '<p class="meu-n">Guarde o link: ele não tem seu nome e é a única forma de entrar. Neste navegador ele fica salvo, e suas próximas sugestões vão para a mesma lista. '
+                'A página aparece depois da próxima atualização do site (por volta das 12h e das 22h).</p></div>') if c.get("codigo") else ""
+    ver_meus = '<p class="meus oculto" data-meus><a href="#">Ver seus pedidos</a></p>' if c.get("codigo") else ""
     return f"""<section class="sugira" id="sugira">{topo}
-<div><form data-sugestao action="{e(form["acao"])}" method="POST" target="envio-sugestao" novalidate>
+<div>{ver_meus}<form data-sugestao action="{e(form["acao"])}" method="POST" target="envio-sugestao" novalidate>
 <div class="campo"><label for="sg-produto">Qual produto?</label><p class="dica" id="sg-produto-dica">Marca, modelo e tamanho, se souber.</p>
 <textarea id="sg-produto" name="{e(c["produto"])}" maxlength="500" placeholder="Ex.: Air fryer Mondial 4 litros, 127 V" aria-describedby="sg-produto-dica sg-produto-erro"></textarea>
 <p class="erro-campo oculto" id="sg-produto-erro">Escreva qual produto você quer que eu vigie.</p></div>
-{link}{insta}
+{link}{insta}{cod_in}
 <button class="bt lima" type="submit">Mandar sugestão</button>
 <p class="status" data-status role="status" aria-live="polite"></p>
 <p class="aviso">Não precisa de cadastro. Não peço nome, e-mail nem telefone. Leio todas as sugestões, mas não consigo vigiar todas.</p>
 </form>
 <div class="ok oculto" data-ok tabindex="-1"><p class="ok-t">Sugestão enviada. Obrigada!</p>
-<p>Se eu começar a vigiar e o preço cair de verdade, aparece aqui e nas redes.</p>
+{meu_link}<p>Se eu começar a vigiar e o preço cair de verdade, aparece aqui e nas redes.</p>
 <p class="ok-canal">No canal do WhatsApp fica fácil acompanhar os itens que eu vigio: cada achado chega direto no seu celular, sem precisar procurar.</p>
 <a class="bt escuro" href="{CANAL}" rel="noopener" target="_blank">{ICONES["whatsapp"]}Entrar no canal do WhatsApp</a></div>
 <iframe name="envio-sugestao" title="envio" class="oculto"></iframe></div>
 <script>(function(){{var f=document.querySelector("[data-sugestao]"),ok=document.querySelector("[data-ok]"),st=document.querySelector("[data-status]");
+var ci=f.querySelector("[data-codigo]"),cod=null;function url(c){{return location.origin+"/minha/"+c+"/"}}
+try{{cod=localStorage.getItem("coruja.codigo");if(cod&&!/^[a-z2-9]{{10}}$/.test(cod))cod=null}}catch(x){{}}
+var vm=document.querySelector("[data-meus]");if(vm&&cod){{vm.querySelector("a").href=url(cod);vm.classList.remove("oculto")}}
+function novo(){{var a="23456789abcdefghjkmnpqrstuvwxyz",r=new Uint32Array(10),s="";crypto.getRandomValues(r);for(var i=0;i<10;i++)s+=a[r[i]%a.length];return s}}
 function marca(el,ruim){{if(!el)return;var er=document.getElementById(el.id+"-erro");el.setAttribute("aria-invalid",ruim?"true":"false");if(er)er.classList.toggle("oculto",!ruim)}}
 f.addEventListener("submit",function(ev){{ev.preventDefault();var p=f.querySelector("#sg-produto"),l=f.querySelector("#sg-link"),erros=[];
 var pr=!p.value.trim();marca(p,pr);if(pr)erros.push(p);
-if(l){{var v=l.value.trim(),lr=v&&!/^https?:\/\/\S+\.\S+/.test(v);marca(l,lr);if(lr)erros.push(l)}}
+if(l){{var v=l.value.trim(),lr=v&&!/^https?:\\/\\/\\S+\\.\\S+/.test(v);marca(l,lr);if(lr)erros.push(l)}}
 if(erros.length){{st.textContent=erros.length==1?"Falta corrigir 1 campo.":"Faltam corrigir "+erros.length+" campos.";erros[0].focus();return}}
+if(ci){{if(!cod){{cod=novo();try{{localStorage.setItem("coruja.codigo",cod)}}catch(x){{}}}}ci.value=cod}}
 var b=f.querySelector("button"),t=setTimeout(function(){{st.textContent="Enviando…"}},300);b.disabled=true;
-fetch(f.action,{{method:"POST",mode:"no-cors",body:new FormData(f)}}).then(function(){{clearTimeout(t);st.textContent="";f.classList.add("oculto");ok.classList.remove("oculto");ok.focus()}})
+fetch(f.action,{{method:"POST",mode:"no-cors",body:new FormData(f)}}).then(function(){{clearTimeout(t);st.textContent="";f.classList.add("oculto");ok.classList.remove("oculto");
+var m=ok.querySelector("[data-meu]");if(m&&cod){{var a=m.querySelector("[data-meu-a]");a.href=url(cod);a.textContent=url(cod).replace(/^https?:\\/\\//,"");m.classList.remove("oculto");
+m.querySelector("[data-meu-copiar]").onclick=function(ev){{var bb=ev.currentTarget,o=bb.textContent;Promise.resolve().then(function(){{return navigator.clipboard.writeText(url(cod))}}).then(function(){{bb.textContent="Link copiado"}},function(){{bb.textContent="Copie o link acima"}}).then(function(){{setTimeout(function(){{bb.textContent=o}},2500)}})}}}}
+ok.focus()}})
 .catch(function(){{clearTimeout(t);st.textContent="Não consegui enviar agora. O que você escreveu continua aqui; tente de novo em instantes.";b.disabled=false}})}})}})()</script>
 </section>"""
 
@@ -687,7 +707,7 @@ a{{color:#2D0A27}}</style></head><body><main>
 """
 
 
-def preparar_fotos(ofertas, pasta_fotos, saida):
+def preparar_fotos(ofertas, pasta_fotos, saida, extras=()):
     """Copia para saida/fotos só as fotos das ofertas no ar e apaga as que saíram. Devolve {asset_id: arquivo}."""
     destino = Path(saida) / "fotos"
     destino.mkdir(parents=True, exist_ok=True)
@@ -708,6 +728,11 @@ def preparar_fotos(ofertas, pasta_fotos, saida):
             existentes = [x.name for x in destino.glob(f + ".*")]
             if existentes:
                 usados[f] = existentes[0]
+    for f in extras:   # fotos dos produtos das áreas de quem sugere: "item-<itemId>"
+        if f in disponiveis and f not in usados:
+            nome = f + disponiveis[f].suffix.lower()
+            shutil.copyfile(disponiveis[f], destino / nome)
+            usados[f] = nome
     for p in destino.iterdir():
         if p.is_file() and p.name not in usados.values():
             p.unlink()
@@ -721,19 +746,25 @@ def carregar_form():
     return None
 
 
-def gerar(docs, pasta_fotos, saida, agora, form=None):
+def gerar(docs, pasta_fotos, saida, agora, form=None, dados_areas=None):
     ofertas = selecionar(docs, agora)
     Path(saida).mkdir(parents=True, exist_ok=True)
-    fotos_ok = preparar_fotos(ofertas, pasta_fotos, saida)
+    ids_area = sorted({d["id"] for d in (dados_areas or {}).get("items") or []})
+    fotos_ok = preparar_fotos(ofertas, pasta_fotos, saida, ["item-" + i for i in ids_area])
+    import areas
+    codigos = areas.gerar_areas(dados_areas, saida, agora, {i: fotos_ok["item-" + i] for i in ids_area if "item-" + i in fotos_ok})
+    paginas_areas = sorted((p.parent.name, p.read_text(encoding="utf-8")) for p in (Path(saida) / "minha").glob("*/index.html"))
     html_ = pagina(ofertas, agora, fotos_ok, form)
     (Path(saida) / "index.html").write_text(html_, encoding="utf-8")
     (Path(saida) / "avisos.html").write_text(avisos_html(agora), encoding="utf-8")
     base = json.dumps([{k: o[k] for k in ("id", "preco", "foto", "link", "titulo", "noArAte", "rotulo", "categoria", "conferido")} for o in ofertas]
-                      + [{"form": form}, {"fotos": sorted(fotos_ok.values())}, {"layout": hashlib.sha1(Path(__file__).read_bytes()).hexdigest()}], sort_keys=True)
+                      + [{"form": form}, {"fotos": sorted(fotos_ok.values())}, {"layout": hashlib.sha1(Path(__file__).read_bytes()).hexdigest()},
+                         {"areas": hashlib.sha1(json.dumps(paginas_areas).encode()).hexdigest()}], sort_keys=True)
     return {
         "ofertas": [f'{o["categoria"]} · {o["titulo"]} · {brl(o["preco"])} na {o["loja"]}' for o in ofertas],
         "ids": [o["id"] for o in ofertas],
         "fotos_faltando": sorted({o["foto"] for o in ofertas if o["foto"] and o["foto"] not in fotos_ok}),
+        "areas": codigos,
         "hash": hashlib.sha1(base.encode()).hexdigest(),
     }
 
@@ -743,8 +774,9 @@ def main():
         print(__doc__)
         sys.exit(0)
     docs = json.load(open(sys.argv[1], encoding="utf-8"))
-    agora = iso(sys.argv[4]) if len(sys.argv) > 4 else datetime.now(timezone.utc)
-    resumo = gerar(docs, sys.argv[2], sys.argv[3], agora, carregar_form())
+    agora = iso(sys.argv[4]) if len(sys.argv) > 4 and sys.argv[4] else datetime.now(timezone.utc)
+    dados_areas = json.load(open(sys.argv[5], encoding="utf-8")) if len(sys.argv) > 5 else None
+    resumo = gerar(docs, sys.argv[2], sys.argv[3], agora, carregar_form(), dados_areas)
     print(json.dumps(resumo, ensure_ascii=False, indent=1))
 
 

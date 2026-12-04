@@ -1,6 +1,11 @@
 {
   "sugestao": {
     "acao": "https://docs.google.com/forms/d/e/1FAIpQLSdIEp34fkLq9kNqXznu8Bs15KFSCn8p7M-fcg_awIpdmp9RcQ/formResponse",
-    "campos": {"produto": "entry.1314471526", "link": "entry.470056206", "instagram": "entry.748228476"}
+    "campos": {
+      "produto": "entry.1314471526",
+      "link": "entry.470056206",
+      "instagram": "entry.748228476",
+      "codigo": "entry.1792544424"
+    }
   }
 }
