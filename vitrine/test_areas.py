@@ -103,3 +103,12 @@ def test_nome_sugestao_sem_descricao():
     assert a.nome_sugestao({"produto": " Café Baggio ", "link": "https://x.com"}) == "Café Baggio"
     assert a.nome_sugestao({"produto": "", "link": "https://www.amazon.com.br/dp/B0"}) == "Produto da amazon.com.br"
     assert a.nome_sugestao({}) == "Produto sugerido"
+
+
+def test_pagina_404_explica_area_em_preparo():
+    # 04/12/2026: link aberto antes da atualização seguinte do site caía na página inicial
+    with tempfile.TemporaryDirectory() as t:
+        g.gerar([], None, t, AGORA, None, None)
+        h = (Path(t) / "404.html").read_text(encoding="utf-8")
+    assert "Sua página está sendo preparada" in h and "noindex" in h
+    assert r"/^\/minha\/([a-z2-9]{10})\/?$/" in h

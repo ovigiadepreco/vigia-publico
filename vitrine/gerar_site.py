@@ -706,6 +706,30 @@ a{{color:#2D0A27}}</style></head><body><main>
 """
 
 
+def nao_encontrada_html():
+    """404.html (04/12/2026): a Cloudflare Pages serve esta página para qualquer endereço que não existe.
+    Motivo: quem acabou de sugerir abre /minha/<código>/ antes da atualização seguinte do site (12h e 22h),
+    quando a área ainda não foi gerada; antes, caía na página inicial e parecia que o link não funcionava."""
+    return r"""<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Achados da Coruja</title><meta name="robots" content="noindex"><meta name="theme-color" content="#F6F1E9">
+<style>body{font-family:Inter,system-ui,sans-serif;background:#F6F1E9;color:#4A3A47;margin:0;line-height:1.6;font-size:16px}
+main{max-width:560px;margin:0 auto;padding:56px 20px 64px}h1{font-size:24px;line-height:1.25;color:#2D0A27;margin:0 0 16px}p{margin:0 0 14px}
+a{color:#2D0A27;font-weight:600}.oculto{display:none}.cx{background:#fff;border-radius:16px;padding:16px 18px;margin:20px 0;word-break:break-all;font-size:15px}</style></head><body><main>
+<div id="minha" class="oculto"><h1>Sua página está sendo preparada</h1>
+<p>Recebi sua sugestão. A página com os seus pedidos fica pronta na próxima atualização do site, por volta das 12h e das 22h (horário de Brasília). Até lá, este endereço ainda não abre.</p>
+<p class="cx" id="end"></p>
+<p>Guarde o link e volte depois desse horário. Ele não tem seu nome e é a única forma de entrar.</p>
+<p><a href="/">← Ver os achados</a></p></div>
+<div id="outra"><h1>Página não encontrada</h1>
+<p>Este endereço não existe ou saiu do ar. As ofertas mudam ao longo do dia.</p>
+<p><a href="/">← Ver os achados de agora</a></p></div>
+</main><script>(function(){var m=location.pathname.match(/^\/minha\/([a-z2-9]{10})\/?$/);if(!m)return;
+document.getElementById("outra").classList.add("oculto");document.getElementById("minha").classList.remove("oculto");
+document.getElementById("end").textContent=location.host+"/minha/"+m[1]+"/";document.title="Sua página está sendo preparada · Achados da Coruja"})()</script></body></html>
+"""
+
+
 def preparar_fotos(ofertas, pasta_fotos, saida, extras=()):
     """Copia para saida/fotos só as fotos das ofertas no ar e apaga as que saíram. Devolve {asset_id: arquivo}."""
     destino = Path(saida) / "fotos"
@@ -756,6 +780,7 @@ def gerar(docs, pasta_fotos, saida, agora, form=None, dados_areas=None):
     html_ = pagina(ofertas, agora, fotos_ok, form)
     (Path(saida) / "index.html").write_text(html_, encoding="utf-8")
     (Path(saida) / "avisos.html").write_text(avisos_html(agora), encoding="utf-8")
+    (Path(saida) / "404.html").write_text(nao_encontrada_html(), encoding="utf-8")
     base = json.dumps([{k: o[k] for k in ("id", "preco", "foto", "link", "titulo", "noArAte", "rotulo", "categoria", "conferido")} for o in ofertas]
                       + [{"form": form}, {"fotos": sorted(fotos_ok.values())}, {"layout": hashlib.sha1(Path(__file__).read_bytes()).hexdigest()},
                          {"areas": hashlib.sha1(json.dumps(paginas_areas).encode()).hexdigest()}], sort_keys=True)
