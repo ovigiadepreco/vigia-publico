@@ -389,11 +389,27 @@ h3{font-family:var(--disp);font-weight:800;font-size:19px;line-height:1.15;lette
 .sugira h2 em{color:var(--lilas);font-weight:400}
 .sugira p{margin-top:16px;font-size:17px;line-height:1.55;color:var(--claro);max-width:44ch}
 .sugira .owlz{width:120px;margin-top:28px}
+.passos{list-style:none;counter-reset:p;margin:28px 0 0;padding:0;display:grid;gap:14px;max-width:44ch}
+.passos li{counter-increment:p;display:grid;grid-template-columns:36px 1fr;gap:14px;align-items:center;font-size:16px;line-height:1.5;color:var(--claro)}
+.passos li:before{content:counter(p);width:36px;height:36px;border-radius:50%;background:var(--lima);color:var(--ameixa);font-family:var(--disp);font-weight:900;font-size:17px;display:grid;place-items:center}
+.passos b{color:var(--creme);font-weight:700}
+.sg-cartao{background:rgba(246,241,233,.06);border:1px solid rgba(246,241,233,.14);border-radius:28px;padding:24px}
+@media(min-width:720px){.sg-cartao{padding:32px}}
+.sg-mais summary{cursor:pointer;list-style:none;font-size:15px;font-weight:600;color:var(--creme);display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.sg-mais summary::-webkit-details-marker{display:none}
+.sg-mais summary:before{content:"+";width:24px;height:24px;border-radius:50%;border:1.5px solid rgba(246,241,233,.4);display:grid;place-items:center;font-size:16px;line-height:1}
+.sg-mais[open] summary:before{content:"–"}
+.sg-mais summary span{color:var(--claro);font-weight:400}
+.sg-mais summary:focus-visible{outline:2px solid var(--lima);outline-offset:4px;border-radius:8px}
+.sg-mais .campo{margin-top:10px}
+.sugira .status:empty{display:none}
+@media(max-width:899px){.sugira .sg-intro .owlz{display:none}}
 .meu{background:#fff;color:var(--ameixa);border-radius:16px;padding:16px;margin:12px 0}.meu p{margin:0 0 8px;color:var(--ameixa);max-width:none;font-size:15px;font-weight:400}
 .meu-l a{font-weight:700;overflow-wrap:anywhere;color:var(--ameixa)}.meu .meu-n{font-size:13px;color:var(--texto);margin-top:10px}
-.meus{margin:0 0 12px}.meus a{color:var(--lima);font-weight:700}
+.meus{margin:0 0 20px}.meus a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 16px;border:1.5px solid var(--lima);border-radius:999px;color:var(--lima);font-weight:700;font-size:15px;text-decoration:none}.meus a:hover{background:rgba(212,238,26,.12)}
 .sugira form{display:grid;gap:18px}
 .sugira .campo{display:grid;gap:8px}
+.sugira .sg-intro>p{font-size:18px}
 .sugira label{font-size:15px;font-weight:600}
 .sugira .dica{font-size:14px;color:var(--claro);margin-top:-4px}
 .sugira input,.sugira textarea{font:inherit;font-size:16px;color:var(--creme);background:rgba(246,241,233,.07);border:1.5px solid rgba(246,241,233,.2);border-radius:16px;padding:14px 16px;min-height:52px;width:100%;
@@ -488,14 +504,14 @@ def redes_html():
 def sugestao_html(form):
     """Formulário de sugestão. `form` = {"acao": URL formResponse do Google Forms, "campos": {"produto": "entry.X", ...}}.
     Sem configuração, a seção mostra só o convite para mandar pelo Instagram."""
-    topo = f"""<div><h2>Sugira um produto <em>pra coruja vigiar</em></h2>
-<p>Tem algo que você quer comprar e quer saber se o preço está bom ou vigiar se vai rolar uma boa promoção? Me conta. Eu escolho os produtos que vou acompanhar, confiro os preços com calma e, quando cair de verdade, aparece aqui e nas redes.</p><div class="owlz">{OWL_ETIQUETA}</div></div>"""
+    topo = f"""<div class="sg-intro"><h2>Sugira um produto <em>pra coruja vigiar</em></h2>
+<p>Tem algo que você quer comprar? Mande o link e a coruja passa a vigiar o preço pra você.</p>
+<ol class="passos"><li><span><b>Cole o link</b> do produto, de qualquer loja.</span></li><li><span><b>A coruja confere</b> os preços duas vezes por dia, nas lojas brasileiras.</span></li><li><span><b>Você acompanha</b> na sua página o preço de hoje, o histórico e as promoções.</span></li></ol>
+<div class="owlz">{OWL_ETIQUETA}</div></div>"""
     if not (form and form.get("acao") and form.get("campos", {}).get("produto")):
         return f"""<section class="sugira" id="sugira">{topo}
 <div><a class="bt lima" href="{INSTAGRAM}" rel="noopener" target="_blank">Mandar no Instagram ↗</a></div></section>"""
     c = form["campos"]
-    insta = (f'<div class="campo"><label for="sg-insta">Seu @ no Instagram (opcional)</label><p class="dica" id="sg-insta-dica">Se quiser que eu te marque quando achar.</p>'
-             f'<input id="sg-insta" name="{e(c["instagram"])}" autocomplete="off" maxlength="60" placeholder="@seuperfil" aria-describedby="sg-insta-dica"></div>') if c.get("instagram") else ""
     link = (f'<div class="campo"><label for="sg-link">Link de referência do produto</label><p class="dica" id="sg-link-dica">Cole o link do produto em qualquer loja, para eu saber exatamente qual é.</p>'
             f'<input id="sg-link" name="{e(c["link"])}" type="url" inputmode="url" maxlength="500" placeholder="https://" aria-required="true" aria-describedby="sg-link-dica sg-link-erro">'
             f'<p class="erro-campo oculto" id="sg-link-erro">Cole o link do produto, começando com https://.</p></div>') if c.get("link") else ""
@@ -504,18 +520,18 @@ def sugestao_html(form):
                 '<p class="meu-l"><a data-meu-a href="#"></a></p><button class="bt escuro" type="button" data-meu-copiar>Copiar link</button>'
                 '<p class="meu-n">Guarde o link: ele não tem seu nome e é a única forma de entrar. Neste navegador ele fica salvo, e suas próximas sugestões vão para a mesma lista. '
                 'A página aparece depois da próxima atualização do site (por volta das 12h e das 22h).</p></div>') if c.get("codigo") else ""
-    ver_meus = '<p class="meus oculto" data-meus><a href="#">Ver seus pedidos</a></p>' if c.get("codigo") else ""
+    ver_meus = '<p class="meus oculto" data-meus><a href="#">Ver seus pedidos <span aria-hidden="true">→</span></a></p>' if c.get("codigo") else ""
     return f"""<section class="sugira" id="sugira">{topo}
-<div>{ver_meus}<form data-sugestao action="{e(form["acao"])}" method="POST" target="envio-sugestao" novalidate>
-{link}<div class="campo"><label for="sg-produto">Quer explicar melhor? (opcional)</label><p class="dica" id="sg-produto-dica">Tamanho, cor, voltagem ou o que fizer diferença.</p>
-<textarea id="sg-produto" name="{e(c["produto"])}" maxlength="500" placeholder="Ex.: o de 4 litros, 127 V" aria-describedby="sg-produto-dica"></textarea></div>
-{insta}{cod_in}
-<button class="bt lima" type="submit">Mandar sugestão</button>
+<div class="sg-cartao">{ver_meus}<form data-sugestao action="{e(form["acao"])}" method="POST" target="envio-sugestao" novalidate>
+{link}<details class="sg-mais"><summary>Adicionar detalhes <span>(opcional)</span></summary><div class="campo"><label for="sg-produto">Quer explicar melhor?</label><p class="dica" id="sg-produto-dica">Tamanho, cor, voltagem ou o que fizer diferença.</p>
+<textarea id="sg-produto" name="{e(c["produto"])}" maxlength="500" placeholder="Ex.: o de 4 litros, 127 V" aria-describedby="sg-produto-dica"></textarea></div></details>
+{cod_in}
+<button class="bt lima" type="submit">Mandar pra coruja vigiar</button>
 <p class="status" data-status role="status" aria-live="polite"></p>
-<p class="aviso">Não precisa de cadastro. Não peço nome, e-mail nem telefone. Leio todas as sugestões, mas não consigo vigiar todas.</p>
+<p class="aviso">Não precisa de cadastro. Não peço nome, e-mail nem telefone.</p>
 </form>
-<div class="ok oculto" data-ok tabindex="-1"><p class="ok-t">Sugestão enviada. Obrigada!</p>
-{meu_link}<p>Se eu começar a vigiar e o preço cair de verdade, aparece aqui e nas redes.</p>
+<div class="ok oculto" data-ok tabindex="-1"><p class="ok-t">Pronto, a coruja já vai vigiar!</p>
+{meu_link}<p>Quando o preço cair de verdade, aparece aqui e nas redes.</p>
 <p class="ok-canal">No canal do WhatsApp fica fácil acompanhar os itens que eu vigio: cada achado chega direto no seu celular, sem precisar procurar.</p>
 <a class="bt escuro" href="{CANAL}" rel="noopener" target="_blank">{ICONES["whatsapp"]}Entrar no canal do WhatsApp</a></div>
 <iframe name="envio-sugestao" title="envio" class="oculto"></iframe></div>
