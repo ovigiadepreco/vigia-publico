@@ -108,6 +108,15 @@ def produto(it_doc, hist_docs, agora):
             "conferido": ult.astimezone(BRT).strftime("%d/%m às %Hh%M") if ult else "", "foto": None}
 
 
+def nome_sugestao(sd):
+    """Nome de uma sugestão sem item: a descrição; sem ela (opcional desde 04/12/2026), a loja do link."""
+    p = (sd.get("produto") or "").strip()
+    if p:
+        return p
+    m = re.match(r"https?://(?:www\.)?([^/?#]+)", (sd.get("link") or "").strip())
+    return f"Produto da {m.group(1)}" if m else "Produto sugerido"
+
+
 def montar(dados, agora):
     """Devolve {codigo: [entradas]}; cada entrada é um produto ou uma sugestão sem item."""
     items = {d["id"]: d for d in dados.get("items") or []}
@@ -131,7 +140,7 @@ def montar(dados, agora):
                     lst.append(produto(items[iid], hist, agora))
         else:
             lst.append({"id": s["id"], "estado": "recusada" if st == "recusada" else "analise",
-                        "nome": (sd.get("produto") or "Produto sugerido")[:140], "em": sd.get("em") or ""})
+                        "nome": nome_sugestao(sd)[:140], "em": sd.get("em") or ""})
     return {c: v for c, v in areas.items() if v}
 
 

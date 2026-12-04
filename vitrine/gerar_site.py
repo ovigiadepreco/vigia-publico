@@ -496,9 +496,9 @@ def sugestao_html(form):
     c = form["campos"]
     insta = (f'<div class="campo"><label for="sg-insta">Seu @ no Instagram (opcional)</label><p class="dica" id="sg-insta-dica">Se quiser que eu te marque quando achar.</p>'
              f'<input id="sg-insta" name="{e(c["instagram"])}" autocomplete="off" maxlength="60" placeholder="@seuperfil" aria-describedby="sg-insta-dica"></div>') if c.get("instagram") else ""
-    link = (f'<div class="campo"><label for="sg-link">Link do produto (opcional)</label>'
-            f'<input id="sg-link" name="{e(c["link"])}" type="url" inputmode="url" maxlength="500" placeholder="https://" aria-describedby="sg-link-erro">'
-            f'<p class="erro-campo oculto" id="sg-link-erro">Cole o link completo, começando com https://, ou deixe em branco.</p></div>') if c.get("link") else ""
+    link = (f'<div class="campo"><label for="sg-link">Link de referência do produto</label><p class="dica" id="sg-link-dica">Cole o link do produto em qualquer loja, para eu saber exatamente qual é.</p>'
+            f'<input id="sg-link" name="{e(c["link"])}" type="url" inputmode="url" maxlength="500" placeholder="https://" aria-required="true" aria-describedby="sg-link-dica sg-link-erro">'
+            f'<p class="erro-campo oculto" id="sg-link-erro">Cole o link do produto, começando com https://.</p></div>') if c.get("link") else ""
     cod_in = f'<input type="hidden" name="{e(c["codigo"])}" data-codigo>' if c.get("codigo") else ""
     meu_link = ('<div class="meu oculto" data-meu><p>Este é o seu link. Nele você acompanha os produtos que pediu: o preço de hoje em cada loja, o histórico e se está em promoção.</p>'
                 '<p class="meu-l"><a data-meu-a href="#"></a></p><button class="bt escuro" type="button" data-meu-copiar>Copiar link</button>'
@@ -507,10 +507,9 @@ def sugestao_html(form):
     ver_meus = '<p class="meus oculto" data-meus><a href="#">Ver seus pedidos</a></p>' if c.get("codigo") else ""
     return f"""<section class="sugira" id="sugira">{topo}
 <div>{ver_meus}<form data-sugestao action="{e(form["acao"])}" method="POST" target="envio-sugestao" novalidate>
-<div class="campo"><label for="sg-produto">Qual produto?</label><p class="dica" id="sg-produto-dica">Marca, modelo e tamanho, se souber.</p>
-<textarea id="sg-produto" name="{e(c["produto"])}" maxlength="500" placeholder="Ex.: Air fryer Mondial 4 litros, 127 V" aria-describedby="sg-produto-dica sg-produto-erro"></textarea>
-<p class="erro-campo oculto" id="sg-produto-erro">Escreva qual produto você quer que eu vigie.</p></div>
-{link}{insta}{cod_in}
+{link}<div class="campo"><label for="sg-produto">Quer explicar melhor? (opcional)</label><p class="dica" id="sg-produto-dica">Tamanho, cor, voltagem ou o que fizer diferença.</p>
+<textarea id="sg-produto" name="{e(c["produto"])}" maxlength="500" placeholder="Ex.: o de 4 litros, 127 V" aria-describedby="sg-produto-dica"></textarea></div>
+{insta}{cod_in}
 <button class="bt lima" type="submit">Mandar sugestão</button>
 <p class="status" data-status role="status" aria-live="polite"></p>
 <p class="aviso">Não precisa de cadastro. Não peço nome, e-mail nem telefone. Leio todas as sugestões, mas não consigo vigiar todas.</p>
@@ -527,8 +526,8 @@ var vm=document.querySelector("[data-meus]");if(vm&&cod){{vm.querySelector("a").
 function novo(){{var a="23456789abcdefghjkmnpqrstuvwxyz",r=new Uint32Array(10),s="";crypto.getRandomValues(r);for(var i=0;i<10;i++)s+=a[r[i]%a.length];return s}}
 function marca(el,ruim){{if(!el)return;var er=document.getElementById(el.id+"-erro");el.setAttribute("aria-invalid",ruim?"true":"false");if(er)er.classList.toggle("oculto",!ruim)}}
 f.addEventListener("submit",function(ev){{ev.preventDefault();var p=f.querySelector("#sg-produto"),l=f.querySelector("#sg-link"),erros=[];
-var pr=!p.value.trim();marca(p,pr);if(pr)erros.push(p);
-if(l){{var v=l.value.trim(),lr=v&&!/^https?:\\/\\/\\S+\\.\\S+/.test(v);marca(l,lr);if(lr)erros.push(l)}}
+if(l){{var v=l.value.trim(),lr=!/^https?:\\/\\/\\S+\\.\\S+/.test(v);marca(l,lr);if(lr)erros.push(l)}}
+else{{var pr=!p.value.trim();marca(p,pr);if(pr)erros.push(p)}}
 if(erros.length){{st.textContent=erros.length==1?"Falta corrigir 1 campo.":"Faltam corrigir "+erros.length+" campos.";erros[0].focus();return}}
 if(ci){{if(!cod){{cod=novo();try{{localStorage.setItem("coruja.codigo",cod)}}catch(x){{}}}}ci.value=cod}}
 var b=f.querySelector("button"),t=setTimeout(function(){{st.textContent="Enviando…"}},300);b.disabled=true;

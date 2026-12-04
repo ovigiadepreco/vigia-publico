@@ -96,3 +96,10 @@ def test_formulario_com_codigo_mostra_link_pessoal():
     assert 'name="entry.4" data-codigo' in h and "Este é o seu link" in h
     sem = g.sugestao_html({**form, "campos": {"produto": "entry.1"}})
     assert "type=\"hidden\"" not in sem and "Este é o seu link" not in sem
+
+
+def test_nome_sugestao_sem_descricao():
+    # 04/12/2026: link obrigatório e descrição opcional no formulário
+    assert areas.nome_sugestao({"produto": " Café Baggio ", "link": "https://x.com"}) == "Café Baggio"
+    assert areas.nome_sugestao({"produto": "", "link": "https://www.amazon.com.br/dp/B0"}) == "Produto da amazon.com.br"
+    assert areas.nome_sugestao({}) == "Produto sugerido"
