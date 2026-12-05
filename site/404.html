@@ -9,9 +9,16 @@ a{color:#2D0A27;font-weight:600}.oculto{display:none}.cx{background:#fff;border-
 <p class="cx" id="end"></p>
 <p>Guarde o link e volte depois desse horário. Ele não tem seu nome e é a única forma de entrar.</p>
 <p><a href="/">← Ver os achados</a></p></div>
+<div id="lista" class="oculto"><h1>Sua lista está sendo preparada</h1>
+<p>Recebi sua lista. A página com a comparação aparece na próxima atualização do site, por volta das 12h e das 22h (horário de Brasília), e os preços chegam em até 1 dia. Até lá, este endereço ainda não abre.</p>
+<p class="cx" id="end-l"></p>
+<p>Guarde o link e volte depois desse horário. Ele não tem seu nome e é a única forma de entrar.</p>
+<p><a href="/lista-escolar/">← Voltar para a lista escolar</a></p></div>
 <div id="outra"><h1>Página não encontrada</h1>
 <p>Este endereço não existe ou saiu do ar. As ofertas mudam ao longo do dia.</p>
 <p><a href="/">← Ver os achados de agora</a></p></div>
-</main><script>(function(){var m=location.pathname.match(/^\/minha\/([a-z2-9]{10})\/?$/);if(!m)return;
+</main><script>(function(){var l=location.pathname.match(/^\/lista\/([a-z2-9]{10})\/?$/);if(l){document.getElementById("outra").classList.add("oculto");document.getElementById("lista").classList.remove("oculto");
+document.getElementById("end-l").textContent=location.host+"/lista/"+l[1]+"/";document.title="Sua lista está sendo preparada · Achados da Coruja";return}
+var m=location.pathname.match(/^\/minha\/([a-z2-9]{10})\/?$/);if(!m)return;
 document.getElementById("outra").classList.add("oculto");document.getElementById("minha").classList.remove("oculto");
 document.getElementById("end").textContent=location.host+"/minha/"+m[1]+"/";document.title="Sua página está sendo preparada · Achados da Coruja"})()</script></body></html>
