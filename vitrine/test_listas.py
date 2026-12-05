@@ -66,3 +66,43 @@ def test_pagina_de_envio_sem_e_com_formulario():
     f = {"acao": "https://docs.google.com/forms/d/e/X/formResponse", "campos": {"texto": "entry.1", "link": "entry.2", "nome": "entry.3", "codigo": "entry.4"}}
     h = listas.pagina_envio(f, AGORA)
     assert 'name="entry.1"' in h and 'name="entry.4"' in h and "ler-arquivo.js" in h
+
+
+FORM = {"acao": "https://docs.google.com/forms/d/e/x/formResponse", "campos": {"texto": "entry.1", "link": "entry.2", "nome": "entry.3", "codigo": "entry.4"}}
+
+
+def dados_orc(precos=None, orcs=None):
+    d = dados(precos=precos)
+    d["listasSite"][0]["data"]["orcamentos"] = orcs if orcs is not None else {
+        "s-77": {"loja": "Papelaria Central", "data": "2026-12-05", "obs": "Rua A, 1", "itens": {"a1": {"total": 15.8, "qtd": 2, "produto": "Caderno Tilibra"}, "a2": None}},
+        "../x": {"loja": "Ruim", "itens": {"a1": {"total": 1}}}, "s-78": {"loja": " ", "itens": {}}}
+    return d
+
+
+def test_orcamento_vira_loja_sem_link_e_poe_item_na_conta():
+    p = {"a1": {"base": listas.base(IT), "pesquisadoEm": "2026-12-05T10:00:00Z", "incompleto": False, "precos": [{"loja": "amazon", "preco": 10, "link": "https://www.amazon.com.br/dp/B07MQG8FYQ"}]}}
+    d = listas.montar(dados_orc(precos=p))["abcdefgh23"]
+    assert d["orcs"] == ["orc-s-77"]
+    assert d["lojas"]["orc-s-77"] == {"nome": "Papelaria Central", "orc": {"data": "2026-12-05", "obs": "Rua A, 1"}}
+    a1 = d["itens"][0]
+    assert a1["s"] == "ok" and a1["s0"] == "ok"
+    assert a1["of"][-1] == {"l": "orc-s-77", "p": 15.8, "e": 2, "n": "Caderno Tilibra", "u": ""}
+    # sem pesquisa ainda: o orçamento já põe o item na conta
+    d2 = listas.montar(dados_orc())["abcdefgh23"]
+    assert d2["itens"][0]["s"] == "ok" and d2["itens"][0]["s0"] == "aguardando" and [o["l"] for o in d2["itens"][0]["of"]] == ["orc-s-77"]
+    assert d2["itens"][1]["s"] == "aguardando"
+    # item vago com orçamento: continua com as opções para escolher
+    pv = {"a1": {"base": listas.base(IT), "pesquisadoEm": "x", "opcoes": [{"descricao": "caderno A", "preco": 9, "loja": "amazon"}]}}
+    a = listas.montar(dados_orc(precos=pv))["abcdefgh23"]["itens"][0]
+    assert a["s"] == "ok" and a["s0"] == "escolher" and a["op"][0]["d"] == "caderno A"
+
+
+def test_pagina_com_orcamento_e_formulario():
+    with tempfile.TemporaryDirectory() as t:
+        listas.gerar_listas(dados_orc(), t, AGORA, FORM)
+        h = (Path(t) / "lista" / "abcdefgh23" / "index.html").read_text(encoding="utf-8")
+        assert "Orçamentos de lojas sem site" in h and 'data-orc action="https://docs.google.com/forms/d/e/x/formResponse"' in h
+        assert 'name="entry.3" data-nome' in h and 'name="entry.4" value="abcdefgh23"' in h and "../../lista-escolar/ler-arquivo.js" in h
+        listas.gerar_listas(dados_orc(), t, AGORA)
+        h = (Path(t) / "lista" / "abcdefgh23" / "index.html").read_text(encoding="utf-8")
+        assert "data-orc " not in h and "ler-arquivo.js" not in h

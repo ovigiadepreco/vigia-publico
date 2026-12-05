@@ -22,6 +22,11 @@ Regras:
   e Magalu comissionados (areas.link_afiliado). Carrinho por link: Amazon (ASIN) e lojas VTEX com `carrinho` em
   config/lojas (sku). Kalunga e as outras: item por item.
 - A página não tem nome, @ nem contato, leva noindex e nenhum link público aponta para ela.
+- Orçamentos de lojas sem site (05/12/2026, pedido da usuária): na própria página, a pessoa manda o orçamento de uma
+  papelaria do bairro (texto colado, PDF ou Word lido no aparelho, ou link da foto na nuvem) pelo mesmo formulário das
+  listas, com o nome "orçamento: <loja>" e o código da lista. A tarefa da vitrine (parte L) liga cada linha a um item e
+  grava em `listas-site/<id>.orcamentos`. Cada orçamento vira a loja "orc-<id>": entra na comparação, sem link nem
+  carrinho. Tirar um orçamento da conta fica só no navegador.
 """
 import json, re, unicodedata
 from datetime import datetime, timezone
@@ -30,6 +35,8 @@ from pathlib import Path
 CODIGO = re.compile(r"^[a-z2-9]{10}$")
 AMAZON_TAG = "vigiadepre0e9-20"
 MAX_ITENS = 150
+MAX_ORC = 8
+ORC_ID = re.compile(r"^[A-Za-z0-9_-]{1,80}$")
 
 
 def norm(s):   # igual ao norm() da página do Vigia e do motor escolar.py
@@ -85,7 +92,31 @@ def oferta(p):
     return o
 
 
-def item(it, info):
+def orcamentos(l):
+    """Orçamentos válidos da lista, do mais novo para o mais velho: [(id, {loja, data, obs})]."""
+    out = []
+    for oid, o in ((l or {}).get("orcamentos") or {}).items():
+        if not isinstance(o, dict) or not str(o.get("loja") or "").strip() or not ORC_ID.match(str(oid)):
+            continue
+        data = str(o.get("data") or "")[:10]
+        out.append((str(oid), {"loja": str(o["loja"]).strip()[:60], "data": data if re.fullmatch(r"\d{4}-\d{2}-\d{2}", data) else "",
+                               "obs": str(o.get("obs") or "").strip()[:120], "itens": o.get("itens") if isinstance(o.get("itens"), dict) else {}}))
+    out.sort(key=lambda x: (x[1]["data"], x[0]), reverse=True)
+    return out[:MAX_ORC]
+
+
+def ofertas_orc(it, orcs):
+    out = []
+    for oid, o in orcs:
+        x = o["itens"].get(str(it.get("id")))
+        if not isinstance(x, dict) or _num(x.get("total")) <= 0:
+            continue
+        out.append({"l": "orc-" + oid, "p": round(_num(x.get("total")), 2), "e": max(1, int(_num(x.get("qtd")) or _num(it.get("qtd")) or 1)),
+                    "n": str(x.get("produto") or "").strip()[:160] or "Preço do orçamento", "u": ""})
+    return out
+
+
+def item(it, info, orcs=()):
     """Item pronto para a página: situação, ofertas e opções (como escSituacaoItem e escOfertas)."""
     x = {"id": str(it.get("id")), "q": max(1, int(_num(it.get("qtd")) or 1)), "d": str(it.get("descricao") or "")[:200],
          "mc": str(it.get("marca") or "")[:60], "ex": bool(it.get("exigida")), "lv": eh_livro(it)}
@@ -106,6 +137,14 @@ def item(it, info):
             x["inc"] = True
     if info and info.get("nota"):
         x["nt"] = str(info["nota"])[:140]
+    q = ofertas_orc(it, orcs)
+    if q:   # o orçamento põe o item na conta mesmo antes da pesquisa; o item vago continua pedindo a escolha
+        x["s0"] = x["s"]
+        if x["s"] == "ok":
+            x["of"] = x["of"] + q
+        else:
+            x["s"], x["of"] = "ok", q
+            x.pop("inc", None)
     return x
 
 
@@ -137,10 +176,14 @@ def montar(dados):
         if nome.startswith("[teste]") and not cod.startswith("teste"):
             continue
         pr = precos.get(d["id"]) or {}
-        its = [item(it, (pr.get("itens") or {}).get(str(it.get("id")))) for it in (l.get("itens") or [])[:MAX_ITENS]
+        orcs = orcamentos(l)
+        lj = dict(lojas)
+        for oid, o in orcs:
+            lj["orc-" + oid] = {"nome": o["loja"], "orc": {"data": o["data"], "obs": o["obs"]}}
+        its = [item(it, (pr.get("itens") or {}).get(str(it.get("id"))), orcs) for it in (l.get("itens") or [])[:MAX_ITENS]
                if it and it.get("id") and str(it.get("descricao") or "").strip()]
         la = l.get("linkArquivo") or {}
-        out[cod] = {"codigo": cod, "nome": nome, "itens": its, "lojas": lojas, "atualizadoEm": pr.get("atualizadoEm") or "",
+        out[cod] = {"codigo": cod, "nome": nome, "itens": its, "lojas": lj, "orcs": ["orc-" + oid for oid, _ in orcs], "atualizadoEm": pr.get("atualizadoEm") or "",
                     "criadoEm": l.get("criadoEm") or "", "link": la.get("status") or "", "motivo": str(la.get("motivo") or "")[:200],
                     "conferir": bool(l.get("conferirItens")), "comprada": l.get("status") == "comprada"}
     return out
@@ -235,6 +278,23 @@ dialog::backdrop{background:rgba(30,6,25,.55)}
 .folha-cab{display:flex;align-items:center;gap:8px}.folha-cab h2{flex:1;font-size:19px}
 .fechar{width:44px;height:44px;border-radius:50%;border:1px solid var(--linha);background:#fff;font-size:22px;cursor:pointer;color:var(--ameixa)}
 .snack{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ameixa);color:var(--creme);padding:12px 18px;border-radius:14px;font-size:14px;max-width:calc(100% - 32px);z-index:9}
+.tag.orc{background:transparent;border:1px solid var(--linha);color:var(--suave)}
+.velho{color:var(--ambar);font-weight:700}
+.orcs{display:grid;gap:12px;margin-top:24px}
+.orc-l{cursor:default;flex-wrap:wrap}.orc-l .mini{flex-basis:100%}@media(min-width:700px){.orc-l .mini{flex-basis:auto}}.orc-l.fora .g,.orc-l.fora .v,.orc-l.fora .cob{opacity:.5}
+.mini{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--linha);background:var(--creme);font:600 14px Inter,sans-serif;color:var(--ameixa);cursor:pointer}
+.envs{list-style:none;display:grid;gap:8px}.env{display:grid;gap:2px;border:1.5px dashed var(--ambar);background:#FFF8EC;border-radius:16px;padding:12px 14px;font-size:14px;color:var(--texto)}.env b{color:var(--ameixa);font-size:15px}
+.mandar{background:#fff;border:1px solid var(--linha);border-radius:20px;padding:6px 16px}
+.mandar summary{list-style:none;cursor:pointer;min-height:52px;display:flex;align-items:center;gap:8px;font:700 16px Inter,sans-serif}.mandar summary::-webkit-details-marker{display:none}
+.mandar summary:after{content:"+";margin-left:auto;font-size:24px;font-weight:400}.mandar[open] summary:after{content:"–"}
+.mandar form{display:grid;gap:14px;padding:4px 0 16px}
+.campo{display:grid;gap:6px}.campo label,.campo .rot{font-size:15px;font-weight:700}.dica{font-size:14px;color:var(--suave)}
+.mandar input:not([type=file]):not([type=hidden]),.mandar textarea{font:inherit;font-size:16px;color:var(--ameixa);background:#fff;border:1.5px solid rgba(45,10,39,.18);border-radius:14px;padding:12px 14px;min-height:50px;width:100%}
+.mandar textarea{min-height:160px;resize:vertical}
+.mandar input:focus,.mandar textarea:focus{outline:none;border-color:var(--ameixa);box-shadow:0 0 0 4px rgba(212,238,26,.45)}
+.arq{display:grid;gap:8px;justify-items:start;border:1.5px dashed rgba(45,10,39,.3);border-radius:16px;padding:16px}.arq p{font-size:14px;color:var(--suave)}
+.bt.contorno{background:#fff;color:var(--ameixa);border:1.5px solid var(--ameixa)}
+.stt{font-size:15px;font-weight:600}.stt:empty{display:none}
 .oculto{display:none!important}
 @media (prefers-reduced-motion:no-preference){.total,.loja{animation:sobe .25s ease-out}@keyframes sobe{from{opacity:0;transform:translateY(4px)}}}
 """
@@ -242,7 +302,7 @@ dialog::backdrop{background:rgba(30,6,25,.55)}
 JS = r"""(function(){
 const D=JSON.parse(document.getElementById("dados").textContent),L=D.lojas||{};
 const K="coruja.lista."+D.codigo;let E={};try{E=JSON.parse(localStorage.getItem(K)||"{}")||{}}catch(x){}
-E.des=E.des||{};E.esc=E.esc||{};E.modo=E.modo==="varias"?"varias":"uma";E.max=[2,3,4,5].includes(E.max)?E.max:2;
+E.des=E.des||{};E.esc=E.esc||{};E.oc=E.oc||{};E.modo=E.modo==="varias"?"varias":"uma";E.max=[2,3,4,5].includes(E.max)?E.max:2;
 const salva=()=>{try{localStorage.setItem(K,JSON.stringify(E))}catch(x){}};
 try{const a=JSON.parse(localStorage.getItem("coruja.listas")||"[]");if(Array.isArray(a)&&!a.some(x=>x&&x.c===D.codigo)){a.push({c:D.codigo,n:D.nome||"",em:new Date().toISOString()});localStorage.setItem("coruja.listas",JSON.stringify(a.slice(-20)))}}catch(x){}
 const brl=v=>"R$ "+(+v).toFixed(2).replace(".",",").replace(/\B(?=(\d{3})+(?!\d))/g,".");
@@ -253,8 +313,13 @@ const r2=v=>Math.round(v*100)/100;
 const PARTES=[["materiais","Materiais escolares"],["livros","Livros escolares"]];
 const partes=()=>PARTES.map(([k,n])=>({k,n,its:D.itens.filter(i=>(k==="livros")===!!i.lv)})).filter(p=>p.its.length);
 // item com a escolha feita neste navegador: entra com o preço e a loja da própria opção
-const efetivo=it=>{if(it.s!=="escolher")return it;const o=(it.op||[]).find(x=>x.d===E.esc[it.id]);
- if(!o||!(o.p>0)||!o.l)return it;return{...it,s:"ok",escolhido:o.d,of:[{l:o.l,p:o.p,e:o.e||1,n:o.d+" · preço da opção",u:o.u||""}]}};
+// orçamento tirado da conta neste navegador: as ofertas dele somem; sem outra oferta, o item volta à situação de antes
+const efetivo=it=>{if(it.s==="ok"){const of=(it.of||[]).filter(x=>!E.oc[x.l]);it=of.length?{...it,of}:{...it,s:it.s0||"aguardando",of:[]}}
+ const o=(it.op||[]).find(x=>x.d===E.esc[it.id]);if(!o||!(o.p>0)||!o.l)return it;const po={l:o.l,p:o.p,e:o.e||1,n:o.d+" · preço da opção",u:o.u||""};
+ return it.s==="escolher"?{...it,s:"ok",escolhido:o.d,of:[po]}:it.s==="ok"?{...it,escolhido:o.d,of:[...it.of,po]}:it};
+const ehOrc=id=>!!(L[id]&&L[id].orc),tagOrc=id=>ehOrc(id)?'<span class="tag orc">orçamento</span>':"";
+const dataBR=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||"")?d.slice(8,10)+"/"+d.slice(5,7)+"/"+d.slice(0,4):"";
+const velho=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||"")&&(Date.now()-Date.parse(d+"T12:00:00-03:00"))/864e5>30;
 const ofertas=it=>{const m={};for(const p of it.of||[]){const c=compras(it.q,p.e),custo=r2(c*p.p);if(!m[p.l]||custo<m[p.l].custo)m[p.l]={...p,compras:c,custo}}return m};
 const combos=(ids,k)=>{const out=[],cur=[];(function rec(i){if(cur.length===k){out.push(cur.slice());return}for(let j=i;j<ids.length;j++){cur.push(ids[j]);rec(j+1);cur.pop()}})(0);return out};
 function comparar(itens,modo,max){
@@ -282,17 +347,18 @@ function carrinho(lj,sel){const c=L[lj]&&L[lj].car;if(!c)return null;const ok=se
 const CAR='<svg viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2 2h3l2.7 12.4a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 6H6"/></svg>',COP='<svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
 const qd=it=>(it.q>1?it.q+"× ":"")+esc(it.d);
 const linhaOf=x=>{const o=x.o;return`<li class="of ${x.fora?"fora":""}"><label class="ck" title="Entra na compra"><input type="checkbox" data-sel="${esc(x.it.id)}" ${x.fora?"":"checked"} aria-label="Comprar ${esc(x.it.d)}"></label>
- <span class="tx"><b>${qd(x.it)}</b><span>${esc(o.n)}${o.e>1?" · embalagem com "+o.e:""}${o.m?" · Marketplace"+(o.m!==true?", "+esc(o.m):""):""}</span></span>
+ <span class="tx"><b>${qd(x.it)}</b><span>${esc(o.n)}${o.e>1&&!ehOrc(o.l)?" · embalagem com "+o.e:""}${o.m?" · Marketplace"+(o.m!==true?", "+esc(o.m):""):""}</span></span>
  <span class="pr"><b>${brl(o.custo)}</b>${o.compras>1?`<span>${o.compras} × ${brl(o.p)}</span>`:""}${/^https:\/\//.test(o.u||"")?`<a href="${esc(o.u)}" target="_blank" rel="noopener sponsored">Ver ↗</a>`:""}</span></li>`};
 const linhaFalta=(it,m)=>`<li class="of falta"><span class="ck sem"></span><span class="tx"><b>${qd(it)}</b><span>${esc(m)}</span></span><span class="pr"><b>—</b></span></li>`;
 function blocoLoja(g,faltam){const sel=g.linhas.filter(x=>!x.fora),car=carrinho(g.loja,sel),c=curta(g.loja);let t;
- if(car&&car.url)t=`<a class="bt esc" href="${esc(car.url)}" target="_blank" rel="noopener sponsored">${CAR}Montar o carrinho na ${esc(c)} ↗</a>
+ if(ehOrc(g.loja)){const o=L[g.loja].orc;t=`<p class="nota">Loja sem site: preços do orçamento de ${esc(dataBR(o.data)||"data não informada")}${o.obs?" · "+esc(o.obs):""}. Não tem carrinho nem link: leve a lista à loja ou fale com ela.${velho(o.data)?' <b class="velho">O orçamento tem mais de 30 dias: confirme os preços.</b>':""}</p>`}
+ else if(car&&car.url)t=`<a class="bt esc" href="${esc(car.url)}" target="_blank" rel="noopener sponsored">${CAR}Montar o carrinho na ${esc(c)} ↗</a>
   <button class="bt claro" type="button" data-copiar="${esc(car.url)}">${COP}Copiar link do carrinho</button><div class="car-link oculto"><input readonly value="${esc(car.url)}" aria-label="Link do carrinho"></div>
   <p class="nota">${car.ok.length} ${car.ok.length===1?"item vai":"itens vão"} de uma vez.${sel.length>car.ok.length?` Os outros ${sel.length-car.ok.length} você abre um por um, abaixo.`:""} No celular, o app da ${esc(c)} ignora o link e abre o carrinho antigo: copie o link e cole na barra de endereço do navegador (Safari ou Chrome).${car.c.tipo==="amazon"?' A Amazon pode pedir para entrar e mostra uma tela para confirmar: toque em "Adicionar ao carrinho".':""} Os itens se somam ao que já estiver no carrinho. Confira antes de pagar.</p>`;
  else if(car)t=`<p class="nota">Esta loja aceita carrinho por link, mas ainda não temos o código dos produtos. Abra cada item abaixo.</p>`;
  else t=`<p class="nota">A ${esc(c)} não aceita montar o carrinho por link. Abra cada item abaixo.</p>`;
  const n=g.linhas.length,d=n-sel.length;
- return`<section class="loja"><div class="loja-cab"><b>${esc(nome(g.loja))}</b><span>· ${faltam.length?`${n} de ${n+faltam.length} itens`:`${n} ${n===1?"item":"itens"}`}${d?`, ${d} ${d===1?"desmarcado":"desmarcados"}`:""}</span><span class="v">${brl(g.sub)}</span></div>
+ return`<section class="loja"><div class="loja-cab"><b>${esc(nome(g.loja))}${tagOrc(g.loja)}</b><span>· ${faltam.length?`${n} de ${n+faltam.length} itens`:`${n} ${n===1?"item":"itens"}`}${d?`, ${d} ${d===1?"desmarcado":"desmarcados"}`:""}</span><span class="v">${brl(g.sub)}</span></div>
  ${t}<ul class="ofs">${g.linhas.map(linhaOf).join("")}${faltam.map(it=>linhaFalta(it,"Não tem nesta loja")).join("")}</ul></section>`}
 const box=document.getElementById("app"),dlg=document.getElementById("folha"),fol=document.getElementById("folha-c");
 let parte=E.parte;
@@ -313,7 +379,7 @@ function pinta(){
   <div class="seg" role="group" aria-label="Como comprar"><button type="button" data-modo="uma" aria-pressed="${E.modo==="uma"}">Tudo numa loja só</button><button type="button" data-modo="varias" aria-pressed="${E.modo==="varias"}">Em várias lojas</button></div>
   ${E.modo==="varias"?`<div class="chips" role="group" aria-label="No máximo quantas lojas">${[2,3,4,5].map(k=>`<button type="button" data-max="${k}" aria-pressed="${E.max===k}">Até ${k} lojas</button>`).join("")}</div>`:""}
   <p class="leg">Totais sem frete: cada loja cobra o seu.</p></section>`;
- const esco=its.filter(i=>i.s==="escolher");
+ const esco=its.filter(i=>i.op&&i.op.length&&(i.s==="escolher"||i.s0==="escolher"));
  if(esco.length)h+=`<section class="escolha"><h2>Escolha o produto (${esco.length})</h2><p class="leg" style="margin-top:-8px">A lista não diz exatamente qual comprar. Toque na opção que a escola pede; ela entra na conta com o preço da opção.</p>
   ${esco.map(it=>`<div class="op-it"><b>${qd(it)}</b>${it.nt?`<span class="leg">${esc(it.nt)}</span>`:""}${(it.op||[]).map(o=>`<button type="button" class="op" data-item="${esc(it.id)}" data-opcao="${esc(o.d)}" aria-pressed="${E.esc[it.id]===o.d}"><span class="g"><b>${esc(o.d)}</b>${o.n?`<span>${esc(o.n)}</span>`:""}</span>${o.p>0?`<span class="p">a partir de <b>${brl(o.p)}</b></span>`:""}</button>`).join("")}</div>`).join("")}</section>`;
  if(!r.com)h+=`<div class="vazio"><span class="owl">${document.getElementById("owl").innerHTML}</span><b>A coruja está pesquisando os preços.</b><span class="leg">Os ${n} itens são procurados na Kalunga, Magazine Luiza, Casas Bahia, Amazon, Mercado Livre e livrarias. A comparação aparece aqui em até 1 dia; a página é atualizada por volta das 12h e das 22h.</span></div>`;
@@ -321,7 +387,7 @@ function pinta(){
   h+=`<section class="total" aria-live="polite"><small>Mais barato numa loja só</small><span class="big">${brl(m.total)}</span>
    <p>na <b>${esc(nome(m.id))}</b> · ${m.cob===r.com?`todos os ${m.cob} itens com preço`:`${m.cob} de ${r.com} itens; faltam ${m.faltam.length}`}</p>${m.compl>0?`<p>O que falta sai por mais ${brl(m.compl)} em outras lojas: <b>${brl(m.cmp)}</b> a lista toda.</p>`:""}</section>
    <section class="bloco"><h2>Lojas pesquisadas (${r.ranking.length})</h2><p class="leg">Itens achados de ${n} e o total na loja. A ordem soma o que falta pelo menor preço das outras lojas, para comparar a lista inteira. Toque para ver os itens.</p>
-   <ul class="rank">${r.ranking.map((x,i)=>`<li><button type="button" class="rk ${i?"":"melhor"}" data-ver="${esc(x.id)}" aria-label="${esc(nome(x.id))}: ${x.cob} de ${n} itens, ${brl(x.total)}"><span class="g"><b>${esc(nome(x.id))}${i?"":'<span class="tag">mais barata</span>'}</b>${x.compl>0?`<span class="cmp">+ ${brl(x.compl)} do que falta</span>`:""}</span><span class="cob">${x.cob}/${n}</span><span class="v">${brl(x.total)}</span><svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button></li>`).join("")}</ul></section>
+   <ul class="rank">${r.ranking.map((x,i)=>`<li><button type="button" class="rk ${i?"":"melhor"}" data-ver="${esc(x.id)}" aria-label="${esc(nome(x.id))}: ${x.cob} de ${n} itens, ${brl(x.total)}"><span class="g"><b>${esc(nome(x.id))}${tagOrc(x.id)}${i?"":'<span class="tag">mais barata</span>'}</b>${x.compl>0?`<span class="cmp">+ ${brl(x.compl)} do que falta</span>`:""}</span><span class="cob">${x.cob}/${n}</span><span class="v">${brl(x.total)}</span><svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button></li>`).join("")}</ul></section>
    <section class="bloco"><h2>Itens na ${esc(curta(m.id))}</h2>${blocoLoja(m.lojas[0],m.faltam)}</section>`}
  else{const m=r.melhor,u=r.umaSo,eco=u&&u.cob===m.cob?r2(u.total-m.total):0;
   h+=`<section class="total" aria-live="polite"><small>Mais barato em até ${E.max} lojas</small><span class="big">${brl(m.total)}</span>
@@ -333,11 +399,43 @@ function pinta(){
  if(ag.length&&r.com)h+=`<section class="caixa"><h2>Ainda não pesquisados (${ag.length})</h2><ul class="ofs">${ag.map(it=>linhaFalta(it,"Pesquisa na próxima atualização")).join("")}</ul></section>`;
  if(sem.length)h+=`<section class="caixa"><h2>Sem preço em nenhuma loja (${sem.length})</h2><ul class="ofs">${sem.map(it=>linhaFalta(it,it.nt||"Nenhuma loja tem")).join("")}</ul></section>`;
  h+=`<details class="todos"><summary>Itens da lista (${D.itens.length})</summary><ol>${D.itens.map(i=>`<li>${i.q}× ${esc(i.d)}${i.mc?` · ${esc(i.mc)}${i.ex?" (exigida)":""}`:""}</li>`).join("")}</ol></details>`;
- box.innerHTML=h}
+ box.innerHTML=h;pintaOrc()}
+// orçamentos de lojas sem site (05/12/2026): lista dos que já entraram, os enviados deste navegador e o formulário (fixo no HTML)
+const KO="coruja.orc."+D.codigo;
+function enviados(){let a=[];try{a=JSON.parse(localStorage.getItem(KO)||"[]")}catch(x){}const ns=(D.orcs||[]).map(id=>nome(id).toLowerCase());
+ return(Array.isArray(a)?a:[]).filter(x=>x&&x.loja&&Date.now()-Date.parse(x.em)<3*864e5&&!ns.includes(String(x.loja).toLowerCase()))}
+function pintaOrc(){const el=document.getElementById("orc-lista");if(!el)return;const os=D.orcs||[],N=D.itens.length;
+ const lin=os.map(id=>{let k=0,t=0;for(const it of D.itens){const o=(it.of||[]).find(x=>x.l===id);if(o){k++;t+=compras(it.q,o.e)*o.p}}const o=L[id].orc,fo=!!E.oc[id];
+  return`<li class="rk orc-l ${fo?"fora":""}"><span class="g"><b>${esc(nome(id))}</b><span class="cmp">Orçamento de ${esc(dataBR(o.data)||"—")}${velho(o.data)?' · <span class="velho">mais de 30 dias</span>':""}${fo?" · fora da conta":""}${!k&&o.obs?" · "+esc(o.obs):""}</span></span><span class="cob">${k}/${N}</span><span class="v">${brl(r2(t))}</span>
+  <button type="button" class="mini" data-oc="${esc(id)}" aria-pressed="${!fo}">${fo?"Voltar a contar":"Tirar da conta"}</button></li>`});
+ const env=enviados().map(x=>`<li class="env"><b>${esc(x.loja)}</b><span>Enviado em ${esc(new Date(x.em).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}))}. A coruja lê o orçamento na próxima atualização (por volta das 12h e das 22h) e a loja aparece aqui.</span></li>`);
+ el.innerHTML=`<p class="leg">${os.length?"Cada orçamento entra na comparação como mais uma loja. Não quer contar com um deles? Tire da conta: fica salvo só neste navegador.":"Pegou orçamento numa papelaria do bairro ou numa loja sem site? Mande pra coruja e a loja entra na comparação, ao lado das lojas on-line."}</p>
+ ${lin.length?`<ul class="rank">${lin.join("")}</ul>`:""}${env.length?`<ul class="envs">${env.join("")}</ul>`:""}`;
+ const h=document.getElementById("orc-h");if(h)h.textContent="Orçamentos de lojas sem site"+(os.length?` (${os.length})`:"")}
+(function(){const f=document.querySelector("[data-orc]");if(!f)return;const st=f.querySelector("[data-st]"),tx=f.querySelector("#oc-texto"),lk=f.querySelector("#oc-link"),lj=f.querySelector("#oc-loja");let modo="colar";
+ const NUV=["drive.google.com","docs.google.com","1drv.ms","onedrive.live.com","sharepoint.com","dropbox.com","icloud.com"];
+ const nuvem=t=>{try{const u=new URL(String(t||"").trim());if(u.protocol!=="https:")return null;const h=u.hostname.toLowerCase();return NUV.some(d=>h===d||h.endsWith("."+d))?u.href:null}catch(e){return null}};
+ const mostra=m=>{modo=m;f.querySelectorAll("[data-om]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.om===m));f.querySelectorAll("[data-op]").forEach(p=>p.classList.toggle("oculto",p.dataset.op!==m))};
+ f.querySelectorAll("[data-om]").forEach(b=>b.addEventListener("click",()=>mostra(b.dataset.om)));
+ const fi=f.querySelector("#oc-arq"),fs=f.querySelector("[data-arq-st]");f.querySelector("[data-escolher]").addEventListener("click",()=>fi.click());
+ fi.addEventListener("change",async()=>{const a=fi.files&&fi.files[0];fi.value="";if(!a)return;fs.textContent="Lendo o arquivo…";
+  try{const r=await escLerArquivo(a);if(r.erro){fs.textContent=r.erro.replace("da lista","do orçamento");return}
+   if(r.fotos||!r.texto){fs.textContent="Este PDF é uma imagem digitalizada e não dá para ler aqui. Coloque o arquivo no Google Drive e cole o link em “Foto ou link”.";return}
+   tx.value=r.texto.slice(0,12000);mostra("colar");st.textContent="Li o arquivo. Confira o texto abaixo e mande.";tx.focus()}catch(e){fs.textContent="Não deu para ler o arquivo. Tente de novo ou cole o texto."}});
+ f.addEventListener("submit",ev=>{ev.preventDefault();const loja=lj.value.trim().replace(/\s+/g," ").slice(0,60);
+  if(loja.length<2){st.textContent="Escreva o nome da loja.";lj.focus();return}
+  if(modo==="link"){const u=nuvem(lk.value);if(!u){st.textContent="Cole um link do Google Drive, OneDrive, Dropbox ou iCloud.";lk.focus();return}lk.value=u;tx.value=""}
+  else{if(tx.value.replace(/\s/g,"").length<8){st.textContent="Cole o orçamento ou escolha o arquivo.";mostra("colar");tx.focus();return}lk.value=""}
+  f.querySelector("[data-nome]").value="orçamento: "+loja;const b=f.querySelector("button[type=submit]");b.disabled=true;st.textContent="Enviando…";
+  fetch(f.action,{method:"POST",mode:"no-cors",body:new FormData(f)}).then(()=>{
+   try{const a=enviados();a.push({loja,em:new Date().toISOString()});localStorage.setItem(KO,JSON.stringify(a.slice(-10)))}catch(x){}
+   tx.value="";lk.value="";lj.value="";b.disabled=false;st.textContent=`Orçamento recebido! A ${loja} entra na comparação depois da próxima atualização da página.`;pintaOrc()})
+  .catch(()=>{b.disabled=false;st.textContent="Não consegui enviar agora. O que você colou continua aqui; tente de novo em instantes."})})})();
 let snT;const snack=t=>{let s=document.querySelector(".snack");if(!s){s=document.createElement("div");s.className="snack";s.setAttribute("role","status");document.body.appendChild(s)}s.textContent=t;clearTimeout(snT);snT=setTimeout(()=>s.remove(),3500)};
 async function copia(t){try{await navigator.clipboard.writeText(t);return true}catch(x){}try{const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();const ok=document.execCommand("copy");a.remove();return ok}catch(x){return false}}
 let volta=null;
 document.addEventListener("click",async e=>{const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.oc){if(E.oc[t.dataset.oc])delete E.oc[t.dataset.oc];else E.oc[t.dataset.oc]=true;salva();pinta();snack(E.oc[t.dataset.oc]?"Orçamento fora da conta neste navegador.":"Orçamento de volta à conta.");return}
  if(t.dataset.parte){parte=E.parte=t.dataset.parte;salva();pinta();return}
  if(t.dataset.modo){E.modo=t.dataset.modo;salva();pinta();return}
  if(t.dataset.max){E.max=+t.dataset.max;salva();pinta();return}
@@ -365,7 +463,31 @@ def _quando(s):
         return ""
 
 
-def pagina(d, agora):
+def form_orc(form, codigo):
+    """Formulário de orçamento da página da lista: mesmo Google Forms das listas (nome "orçamento: <loja>")."""
+    from gerar_site import e
+    c = (form or {}).get("campos") or {}
+    if not (form and form.get("acao") and all(c.get(k) for k in ("texto", "link", "nome", "codigo"))):
+        return ""
+    return f"""<details class="mandar"><summary><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h14v20l-2.5-1.5L14 22l-2-1.5-2 1.5-2.5-1.5L5 22z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>Mandar orçamento de loja</summary>
+<form data-orc action="{e(form["acao"])}" method="POST" novalidate>
+<div class="campo"><label for="oc-loja">Nome da loja</label><input id="oc-loja" maxlength="60" autocomplete="off" placeholder="Ex.: Papelaria Central"></div>
+<div class="campo"><span class="rot" id="oc-como">Como você tem o orçamento?</span>
+<div class="seg" role="group" aria-labelledby="oc-como"><button type="button" data-om="colar" aria-pressed="true">Colar o texto</button><button type="button" data-om="arquivo" aria-pressed="false">PDF ou Word</button><button type="button" data-om="link" aria-pressed="false">Foto ou link</button></div></div>
+<div class="campo" data-op="colar"><label for="oc-texto">Cole o orçamento aqui</label><p class="dica">Do jeito que a loja mandou (WhatsApp, e-mail), com os preços.</p>
+<textarea id="oc-texto" name="{e(c["texto"])}" maxlength="12000" placeholder="2 cadernos brochura 96 fls ... R$ 25,80&#10;Cola bastão 40 g ... R$ 6,50&#10;…"></textarea></div>
+<div class="campo oculto" data-op="arquivo"><div class="arq"><button class="bt contorno" type="button" data-escolher>Escolher o arquivo</button><p>Aceita PDF e Word (.docx). O arquivo é lido no seu aparelho: só o texto vai pra coruja.</p><p class="stt" data-arq-st role="status" aria-live="polite"></p>
+<input id="oc-arq" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" class="oculto" tabindex="-1" aria-hidden="true"></div></div>
+<div class="campo oculto" data-op="link"><label for="oc-link">Link da foto ou do arquivo na nuvem</label><p class="dica">Tirou foto do orçamento? Ponha no Google Drive, OneDrive, Dropbox ou iCloud, compartilhe como “qualquer pessoa com o link” e cole aqui.</p>
+<input id="oc-link" name="{e(c["link"])}" type="url" inputmode="url" maxlength="500" placeholder="https://drive.google.com/…"></div>
+<input type="hidden" name="{e(c["nome"])}" data-nome><input type="hidden" name="{e(c["codigo"])}" value="{e(codigo)}">
+<button class="bt esc" type="submit">Mandar o orçamento pra coruja</button>
+<p class="stt" data-st role="status" aria-live="polite"></p>
+<p class="leg">A coruja lê o orçamento na próxima atualização (por volta das 12h e das 22h) e põe o preço em cada item da sua lista. Não peço nome, e-mail nem telefone.</p>
+</form></details>"""
+
+
+def pagina(d, agora, form=None):
     from gerar_site import BRT, OWL, OWL_LUPA, e
     atual = agora.astimezone(BRT).strftime("%d/%m às %Hh%M")
     n = len(d["itens"])
@@ -386,15 +508,16 @@ def pagina(d, agora):
 <div class="acoes"><button class="bt lima" type="button" data-meu-link>Copiar meu link</button><a class="bt cont" href="../../lista-escolar/">Mandar outra lista</a></div>
 </div></header>
 <main class="in" id="app"></main>
+{f'<section class="in orcs" aria-labelledby="orc-h"><h2 id="orc-h">Orçamentos de lojas sem site</h2><div id="orc-lista"></div>{form_orc(form, d["codigo"])}</section>' if d["itens"] else ""}
 <div class="in"><p class="fim"><b>Esta página é só sua.</b> Ela não tem seu nome nem contato e não aparece no Google, mas quem tiver o link consegue ver. Desmarcar itens e escolher opções fica salvo só neste navegador. Preços à vista, sem frete, conferidos nas lojas; podem mudar a qualquer momento: confira na loja antes de pagar. Links de afiliado: posso ganhar comissão, sem custo extra pra você. Como associado da Amazon, ganho com compras qualificadas. Atualizada em {atual}. <a href="../../avisos.html">Avisos</a></p></div>
 <dialog id="folha" aria-label="Itens da loja"><div class="folha" id="folha-c"></div></dialog>
 <template id="owl">{OWL}</template>
 <script type="application/json" id="dados">{dados}</script>
-<script>{JS}</script></body></html>
+{'<script src="../../lista-escolar/ler-arquivo.js"></script>' if form_orc(form, d["codigo"]) and d["itens"] else ""}<script>{JS}</script></body></html>
 """
 
 
-def gerar_listas(dados, saida, agora):
+def gerar_listas(dados, saida, agora, form=None):
     """Escreve saida/lista/<código>/index.html e apaga as pastas de códigos que não existem mais. Devolve os códigos."""
     paginas = montar(dados or {})
     base_ = Path(saida) / "lista"
@@ -402,7 +525,7 @@ def gerar_listas(dados, saida, agora):
     for cod, d in paginas.items():
         p = base_ / cod
         p.mkdir(exist_ok=True)
-        (p / "index.html").write_text(pagina(d, agora), encoding="utf-8")
+        (p / "index.html").write_text(pagina(d, agora, form), encoding="utf-8")
     for p in base_.iterdir():
         if p.is_dir() and p.name not in paginas:
             for f in p.iterdir():

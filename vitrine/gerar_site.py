@@ -858,7 +858,7 @@ def gerar(docs, pasta_fotos, saida, agora, form=None, dados_areas=None, form_lis
     import areas
     codigos = areas.gerar_areas(dados_areas, saida, agora, {i: fotos_ok["item-" + i] for i in ids_area if "item-" + i in fotos_ok})
     import listas
-    cod_listas = listas.gerar_listas(dados_areas, saida, agora)
+    cod_listas = listas.gerar_listas(dados_areas, saida, agora, form_lista)
     listas.gerar_envio(form_lista, saida, agora)
     paginas_areas = sorted((p.parent.name, p.read_text(encoding="utf-8")) for p in (Path(saida) / "minha").glob("*/index.html"))
     # páginas das listas sem a linha "Atualizada em" (muda a cada execução), para o hash só mudar com os dados
