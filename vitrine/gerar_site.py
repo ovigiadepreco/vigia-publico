@@ -748,31 +748,59 @@ a{{color:#2D0A27}}</style></head><body><main>
 def nao_encontrada_html():
     """404.html (04/12/2026): a Cloudflare Pages serve esta página para qualquer endereço que não existe.
     Motivo: quem acabou de sugerir abre /minha/<código>/ antes da atualização seguinte do site (12h e 22h),
-    quando a área ainda não foi gerada; antes, caía na página inicial e parecia que o link não funcionava."""
-    return r"""<!DOCTYPE html>
+    quando a área ainda não foi gerada; antes, caía na página inicial e parecia que o link não funcionava.
+    05/12/2026 (pedido da usuária: "melhore o design dessa página, está fora do nosso padrão"): mesmo visual
+    da página /lista-escolar/ (topo noite, marca, cartão creme, passos com bolinha lima, botões em pílula)."""
+    from listas import CSS_ENVIO
+    favicon = "data:image/svg+xml," + OWL.replace('aria-hidden="true" ', "").replace("#", "%23").replace('"', "'")
+    css = CSS_ENVIO + """
+.hero{min-height:100vh;min-height:100dvh}
+.passos li.feito:before{content:"✓"}
+.passos li.feito span{color:var(--creme)}
+.passos li.agora:before{background:transparent;color:var(--lima);box-shadow:inset 0 0 0 2px var(--lima)}
+.cartao .owl-g{width:96px}
+.cartao p{color:var(--texto)}
+.cartao .acoes{display:grid;gap:10px}
+.cartao .acoes .bt{width:100%}
+.lk{background:#fff;border:1.5px solid rgba(45,10,39,.18);border-radius:14px;padding:13px 15px;word-break:break-all;font-weight:700;font-size:15px}
+.oculto{display:none!important}
+"""
+    return f"""<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Achados da Coruja</title><meta name="robots" content="noindex"><meta name="theme-color" content="#F6F1E9">
-<style>body{font-family:Inter,system-ui,sans-serif;background:#F6F1E9;color:#4A3A47;margin:0;line-height:1.6;font-size:16px}
-main{max-width:560px;margin:0 auto;padding:56px 20px 64px}h1{font-size:24px;line-height:1.25;color:#2D0A27;margin:0 0 16px}p{margin:0 0 14px}
-a{color:#2D0A27;font-weight:600}.oculto{display:none}.cx{background:#fff;border-radius:16px;padding:16px 18px;margin:20px 0;word-break:break-all;font-size:15px}</style></head><body><main>
-<div id="minha" class="oculto"><h1>Sua página está sendo preparada</h1>
-<p>Recebi sua sugestão. A página com os seus pedidos fica pronta na próxima atualização do site, por volta das 12h e das 22h (horário de Brasília). Até lá, este endereço ainda não abre.</p>
-<p class="cx" id="end"></p>
-<p>Guarde o link e volte depois desse horário. Ele não tem seu nome e é a única forma de entrar.</p>
-<p><a href="/">← Ver os achados</a></p></div>
-<div id="lista" class="oculto"><h1>Sua lista está sendo preparada</h1>
-<p>Recebi sua lista. A página com a comparação aparece na próxima atualização do site, por volta das 12h e das 22h (horário de Brasília), e os preços chegam em até 1 dia. Até lá, este endereço ainda não abre.</p>
-<p class="cx" id="end-l"></p>
-<p>Guarde o link e volte depois desse horário. Ele não tem seu nome e é a única forma de entrar.</p>
-<p><a href="/lista-escolar/">← Voltar para a lista escolar</a></p></div>
-<div id="outra"><h1>Página não encontrada</h1>
-<p>Este endereço não existe ou saiu do ar. As ofertas mudam ao longo do dia.</p>
-<p><a href="/">← Ver os achados de agora</a></p></div>
-</main><script>(function(){var l=location.pathname.match(/^\/lista\/([a-z2-9]{10})\/?$/);if(l){document.getElementById("outra").classList.add("oculto");document.getElementById("lista").classList.remove("oculto");
-document.getElementById("end-l").textContent=location.host+"/lista/"+l[1]+"/";document.title="Sua lista está sendo preparada · Achados da Coruja";return}
-var m=location.pathname.match(/^\/minha\/([a-z2-9]{10})\/?$/);if(!m)return;
-document.getElementById("outra").classList.add("oculto");document.getElementById("minha").classList.remove("oculto");
-document.getElementById("end").textContent=location.host+"/minha/"+m[1]+"/";document.title="Sua página está sendo preparada · Achados da Coruja"})()</script></body></html>
+<title>Achados da Coruja</title><meta name="robots" content="noindex"><meta name="theme-color" content="#1E0619"><link rel="icon" href="{favicon}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@900&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
+<style>{css}</style></head><body>
+<header class="hero"><div class="in">
+<div class="barra"><a class="marca" href="/"><span class="owl">{OWL_LUPA}</span>Vigia <em>de</em> Preço</a><a class="voltar" href="/" data-voltar>← Ver os achados</a></div>
+<div class="palco">
+<div id="lista" class="oculto"><h1>Sua lista está <em>a caminho</em></h1>
+<p class="intro">Recebi sua lista. A comparação aparece neste endereço na próxima atualização do site, por volta das 12h e das 22h (horário de Brasília). Os preços chegam em até 1 dia.</p>
+<ol class="passos"><li class="feito"><span><b>Lista recebida</b></span></li><li class="agora"><span><b>A coruja separa os itens</b> e pesquisa cada um nas lojas</span></li><li><span><b>A comparação aparece aqui</b>: a loja mais barata e o carrinho montado</span></li></ol></div>
+<div id="minha" class="oculto"><h1>Sua página está <em>a caminho</em></h1>
+<p class="intro">Recebi sua sugestão. A página com os seus pedidos fica pronta neste endereço na próxima atualização do site, por volta das 12h e das 22h (horário de Brasília).</p>
+<ol class="passos"><li class="feito"><span><b>Sugestão recebida</b></span></li><li class="agora"><span><b>A coruja confere</b> o produto e começa a vigiar</span></li><li><span><b>Seus pedidos aparecem aqui</b>, com o preço de cada um</span></li></ol></div>
+<div id="outra"><h1>Página <em>não encontrada</em></h1>
+<p class="intro">Este endereço não existe ou saiu do ar. As ofertas mudam ao longo do dia.</p></div>
+<div class="cartao">
+<div class="owl-g">{OWL_ETIQUETA}</div>
+<div id="c-link" class="oculto" style="display:grid;gap:12px"><h2>Guarde este link</h2>
+<p class="lk" id="end"></p>
+<div class="acoes"><button class="bt esc" type="button" data-copiar>Copiar link</button>
+<p class="status" data-status role="status" aria-live="polite"></p></div>
+<p>Volte depois desse horário. O link não tem seu nome e é a única forma de entrar.</p>
+<div class="acoes"><a class="bt contorno" href="/" data-outro>Ver os achados</a></div></div>
+<div id="c-outra" style="display:grid;gap:12px"><h2>Volte para os achados</h2>
+<p>Só entra lá o que a coruja vigiou e viu cair de verdade.</p>
+<div class="acoes"><a class="bt lima" href="/">Ver os achados de agora</a><a class="bt contorno" href="/lista-escolar/">Comparar minha lista escolar</a></div></div>
+</div></div></div></header>
+<script>(function(){{var p=location.pathname,l=p.match(/^\/lista\/([a-z2-9]{{10}})\/?$/),m=p.match(/^\/minha\/([a-z2-9]{{10}})\/?$/);if(!l&&!m)return;
+var $=function(s){{return document.getElementById(s)}};$("outra").classList.add("oculto");$("c-outra").classList.add("oculto");$("c-link").classList.remove("oculto");
+$(l?"lista":"minha").classList.remove("oculto");var url=location.host+(l?"/lista/"+l[1]:"/minha/"+m[1])+"/";$("end").textContent=url;
+document.title=(l?"Sua lista está a caminho":"Sua página está a caminho")+" · Achados da Coruja";
+if(l){{var o=document.querySelector("[data-outro]");o.href="/lista-escolar/";o.textContent="Mandar outra lista";var v=document.querySelector("[data-voltar]");v.href="/lista-escolar/";v.textContent="← Lista escolar"}}
+var st=document.querySelector("[data-status]");document.querySelector("[data-copiar]").onclick=function(){{var t="https://"+url;
+(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){{st.textContent="Link copiado. Guarde: é a única forma de voltar aqui."}},function(){{st.textContent="Não deu para copiar sozinho. Copie o link acima."}})}}}})()</script></body></html>
 """
 
 

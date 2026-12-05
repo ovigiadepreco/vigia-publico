@@ -110,8 +110,8 @@ def test_pagina_404_explica_area_em_preparo():
     with tempfile.TemporaryDirectory() as t:
         g.gerar([], None, t, AGORA, None, None)
         h = (Path(t) / "404.html").read_text(encoding="utf-8")
-    assert "Sua página está sendo preparada" in h and "noindex" in h
-    assert r"/^\/minha\/([a-z2-9]{10})\/?$/" in h
+    assert "Sua página está <em>a caminho</em>" in h and "Sua lista está <em>a caminho</em>" in h and "noindex" in h
+    assert r"/^\/minha\/([a-z2-9]{10})\/?$/" in h and r"/^\/lista\/([a-z2-9]{10})\/?$/" in h
 
 
 def test_links_das_lojas_saem_comissionados():
