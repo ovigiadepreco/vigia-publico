@@ -139,3 +139,14 @@ def test_foto_da_loja_quando_nao_ha_foto_da_vitrine():
     assert a.foto_loja(None) is None
     p = a.produto({"id": "i1", "data": {"nome": "X", "fotoUrl": "https://img.loja.com.br/p.jpg"}}, [], AGORA)
     assert p["foto"] == "https://img.loja.com.br/p.jpg"
+
+
+def test_pedido_aparece_na_hora():
+    # 05/12/2026: o pedido aparece na página da pessoa sem esperar a atualização do site
+    d = {"sugestoes": [{"id": "s1", "data": {"codigo": COD, "link": " https://loja.com.br/p ", "status": "vigiando", "itemIds": []}}]}
+    assert a.links_por_codigo(d) == {COD: ["https://loja.com.br/p"]}
+    h = a.pagina(COD, [], AGORA, ["https://loja.com.br/p"])
+    assert '"links": ["https://loja.com.br/p"]' in h and "coruja.pedidos" in h
+    with tempfile.TemporaryDirectory() as t:
+        g.gerar([], None, t, AGORA, None, None)
+        assert "coruja.pedidos" in (Path(t) / "404.html").read_text(encoding="utf-8")

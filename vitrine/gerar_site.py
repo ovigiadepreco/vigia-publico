@@ -561,6 +561,7 @@ if(erros.length){{st.textContent=erros.length==1?"Falta corrigir 1 campo.":"Falt
 if(ci){{if(!cod){{cod=novo();try{{localStorage.setItem("coruja.codigo",cod)}}catch(x){{}}}}ci.value=cod}}
 var b=f.querySelector("button"),t=setTimeout(function(){{st.textContent="Enviando…"}},300);b.disabled=true;
 fetch(f.action,{{method:"POST",mode:"no-cors",body:new FormData(f)}}).then(function(){{clearTimeout(t);st.textContent="";f.classList.add("oculto");ok.classList.remove("oculto");
+try{{var pd=JSON.parse(localStorage.getItem("coruja.pedidos")||"[]");pd.push({{l:l?l.value.trim().slice(0,500):"",p:p.value.trim().slice(0,140),em:new Date().toISOString()}});localStorage.setItem("coruja.pedidos",JSON.stringify(pd.slice(-20)))}}catch(x){{}}
 var m=ok.querySelector("[data-meu]");if(m&&cod){{var a=m.querySelector("[data-meu-a]");a.href=url(cod);a.textContent=url(cod).replace(/^https?:\\/\\//,"");m.classList.remove("oculto");
 m.querySelector("[data-meu-copiar]").onclick=function(ev){{var bb=ev.currentTarget,o=bb.textContent;Promise.resolve().then(function(){{return navigator.clipboard.writeText(url(cod))}}).then(function(){{bb.textContent="Link copiado"}},function(){{bb.textContent="Copie o link acima"}}).then(function(){{setTimeout(function(){{bb.textContent=o}},2500)}})}}}}
 ok.focus()}})
@@ -763,6 +764,10 @@ def nao_encontrada_html():
 .cartao .acoes{display:grid;gap:10px}
 .cartao .acoes .bt{width:100%}
 .lk{background:#fff;border:1.5px solid rgba(45,10,39,.18);border-radius:14px;padding:13px 15px;word-break:break-all;font-weight:700;font-size:15px}
+.pend-t{margin-top:28px;font-size:14px;font-weight:600;color:var(--claro)}
+.pend{list-style:none;display:grid;gap:8px;margin-top:10px}
+.pend li{background:rgba(246,241,233,.07);border:1px solid rgba(246,241,233,.14);border-radius:14px;padding:12px 14px;color:var(--creme);font-weight:600;font-size:15px;display:grid;gap:2px}
+.pend li small{color:var(--claro);font-weight:400;font-size:13px}
 .oculto{display:none!important}
 """
     return f"""<!DOCTYPE html>
@@ -779,7 +784,7 @@ def nao_encontrada_html():
 <ol class="passos"><li class="feito"><span><b>Lista recebida</b></span></li><li class="agora"><span><b>A coruja separa os itens</b> e pesquisa cada um nas lojas</span></li><li><span><b>A comparação aparece aqui</b>: a loja mais barata e o carrinho montado</span></li></ol></div>
 <div id="minha" class="oculto"><h1>Sua página está <em>a caminho</em></h1>
 <p class="intro">Recebi sua sugestão. A página com os seus pedidos fica pronta neste endereço na próxima atualização do site, por volta das 12h e das 22h (horário de Brasília).</p>
-<ol class="passos"><li class="feito"><span><b>Sugestão recebida</b></span></li><li class="agora"><span><b>A coruja confere</b> o produto e começa a vigiar</span></li><li><span><b>Seus pedidos aparecem aqui</b>, com o preço de cada um</span></li></ol></div>
+<ol class="passos"><li class="feito"><span><b>Sugestão recebida</b></span></li><li class="agora"><span><b>A coruja confere</b> o produto e começa a vigiar</span></li><li><span><b>Seus pedidos aparecem aqui</b>, com o preço de cada um</span></li></ol><div id="pend" class="oculto"><p class="pend-t">Seus pedidos</p><ul class="pend"></ul></div></div>
 <div id="outra"><h1>Página <em>não encontrada</em></h1>
 <p class="intro">Este endereço não existe ou saiu do ar. As ofertas mudam ao longo do dia.</p></div>
 <div class="cartao">
@@ -798,6 +803,8 @@ def nao_encontrada_html():
 var $=function(s){{return document.getElementById(s)}};$("outra").classList.add("oculto");$("c-outra").classList.add("oculto");$("c-link").classList.remove("oculto");
 $(l?"lista":"minha").classList.remove("oculto");var url=location.host+(l?"/lista/"+l[1]:"/minha/"+m[1])+"/";$("end").textContent=url;
 document.title=(l?"Sua lista está a caminho":"Sua página está a caminho")+" · Achados da Coruja";
+if(m){{try{{var pd=JSON.parse(localStorage.getItem("coruja.pedidos")||"[]"),ul=document.querySelector(".pend");pd.forEach(function(x){{if(!x||!x.l)return;var d="";try{{d=new URL(x.l).hostname.replace(/^www\./,"")}}catch(e){{}}
+var li=document.createElement("li");li.textContent=x.p||("Produto da "+d);var sm=document.createElement("small");sm.textContent="Primeira conferência em breve";li.appendChild(sm);ul.appendChild(li)}});if(ul.children.length)$("pend").classList.remove("oculto")}}catch(e){{}}}}
 if(l){{var o=document.querySelector("[data-outro]");o.href="/lista-escolar/";o.textContent="Mandar outra lista";var v=document.querySelector("[data-voltar]");v.href="/lista-escolar/";v.textContent="← Lista escolar"}}
 var st=document.querySelector("[data-status]");document.querySelector("[data-copiar]").onclick=function(){{var t="https://"+url;
 (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){{st.textContent="Link copiado. Guarde: é a única forma de voltar aqui."}},function(){{st.textContent="Não deu para copiar sozinho. Copie o link acima."}})}}}})()</script></body></html>
