@@ -50,3 +50,18 @@ def test_amazon_mostra_hora_e_aviso_outras_lojas_so_data():
     assert "conferido em 28/11 às 11h24. Vale o preço na Amazon na hora da compra." in notas["a"]
     assert "conferido em 28/11. Vale o preço na Amazon na hora da compra." in notas["b"]
     assert "conferido em 28/11. Pode mudar a qualquer momento." in notas["c"]
+
+def test_busca_na_pagina_inicial():
+    # 05/12/2026, pedido da usuária: campo de busca no menu fixo; cada card leva o texto de busca sem acento
+    with tempfile.TemporaryDirectory() as t:
+        g.gerar([achado("a", titulo="Panela Elétrica Mondial"), achado("b", cat="cmb")], t, Path(t) / "site", AGORA)
+        html = (Path(t) / "site" / "index.html").read_text(encoding="utf-8")
+        assert 'id="busca"' in html and 'placeholder="Buscar produto, marca ou loja"' in html
+        assert 'data-b="panela eletrica mondial x amazon beleza"' in html
+        assert "Nenhum achado com" in html and "Pedir pra coruja vigiar" in html
+    assert g.norm_busca("Café 3-em-1", "Época Cosméticos") == "cafe 3 em 1 epoca cosmeticos"
+
+def test_sem_ofertas_nao_tem_busca():
+    with tempfile.TemporaryDirectory() as t:
+        g.gerar([], t, Path(t) / "site", AGORA)
+        assert 'id="busca"' not in (Path(t) / "site" / "index.html").read_text(encoding="utf-8")

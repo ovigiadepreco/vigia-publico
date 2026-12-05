@@ -297,6 +297,22 @@ dialog::backdrop{background:rgba(30,6,25,.55)}
 .stt{font-size:15px;font-weight:600}.stt:empty{display:none}
 .oculto{display:none!important}
 @media (prefers-reduced-motion:no-preference){.total,.loja{animation:sobe .25s ease-out}@keyframes sobe{from{opacity:0;transform:translateY(4px)}}}
+
+/* busca (05/12/2026, pedido da usuária): barra fixa no alto ao rolar; o resultado mostra cada item com o preço em cada loja */
+.busca-l{position:sticky;top:0;z-index:5;background:rgba(246,241,233,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--linha)}
+.busca-l .in{padding-top:10px;padding-bottom:10px}
+.busca{position:relative}
+.busca svg{position:absolute;left:16px;top:50%;width:20px;height:20px;margin-top:-10px;fill:none;stroke:var(--suave);stroke-width:2;stroke-linecap:round;pointer-events:none}
+.busca input{width:100%;height:44px;border-radius:999px;border:1px solid var(--linha);background:#fff;font:500 16px Inter,system-ui,sans-serif;color:var(--ameixa);padding:0 48px 0 46px;-webkit-appearance:none;appearance:none}
+.busca input::placeholder{color:var(--suave)}.busca input::-webkit-search-cancel-button{display:none}
+.busca input:focus{outline:2px solid var(--ameixa);outline-offset:1px;border-color:transparent}
+.busca .limpa{position:absolute;right:4px;top:4px;width:36px;height:36px;border-radius:50%;border:0;background:var(--creme2);color:var(--ameixa);font-size:20px;line-height:1;cursor:pointer}
+.busca-res{padding-top:24px;padding-bottom:8px;display:grid;gap:16px}
+.busca-res .lk{background:none;border:0;font:inherit;font-weight:700;color:var(--ameixa);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px;padding:0 4px}
+.res{background:#fff;border:1px solid var(--linha);border-radius:20px;padding:16px}
+.res>b{font-size:16px;line-height:1.35;display:block}.res>.leg{display:block;margin-top:2px}
+.res .ofs{margin-top:8px}
+.buscando main#app,.buscando .orcs{display:none}
 """
 
 JS = r"""(function(){
@@ -452,6 +468,25 @@ document.addEventListener("change",e=>{const c=e.target.closest("[data-sel]");if
  if(x)fol.innerHTML=`<div class="folha-cab"><h2>${esc(nome(x.id))} · ${brl(x.total)}</h2><button class="fechar" type="button" data-fechar aria-label="Fechar">×</button></div>${blocoLoja(x.lojas[0],x.faltam)}`}});
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});dlg.addEventListener("close",()=>{if(volta&&document.body.contains(volta))volta.focus()});
 pinta();
+// busca (05/12/2026): sem diferenciar acento nem maiúscula; procura na descrição, na marca e no nome do produto em cada loja
+(function(){const i=document.getElementById("busca"),rs=document.getElementById("busca-res");if(!i||!rs)return;const lp=document.querySelector("[data-limpa]");
+ const nb=t=>String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+ const res=it0=>{const it=efetivo(it0),of=Object.values(ofertas(it)).sort((a,b)=>a.custo-b.custo||a.l.localeCompare(b.l));
+  const st=it.s==="ok"?"":it.s==="escolher"?"A lista não diz qual comprar: escolha a opção em “Escolha o produto”.":it.s==="semPreco"?(it.nt||"Nenhuma loja tem"):"Pesquisa na próxima atualização";
+  return`<article class="res"><b>${qd(it)}</b>${it.mc?`<span class="leg">Marca ${esc(it.mc)}${it.ex?" (exigida)":""}</span>`:""}${E.des[it.id]?'<span class="leg">Desmarcado: fora da compra neste navegador.</span>':""}
+  ${of.length?`<ul class="ofs">${of.map((o,j)=>`<li class="of"><span class="tx"><b>${esc(nome(o.l))}${tagOrc(o.l)}${j||of.length<2?"":'<span class="tag">mais barata</span>'}</b><span>${esc(o.n||(ehOrc(o.l)?"Preço do orçamento":""))}${o.e>1&&!ehOrc(o.l)?" · embalagem com "+o.e:""}</span></span>
+   <span class="pr"><b>${brl(o.custo)}</b>${o.compras>1?`<span>${o.compras} × ${brl(o.p)}</span>`:""}${/^https:\/\//.test(o.u||"")?`<a href="${esc(o.u)}" target="_blank" rel="noopener sponsored">Ver ↗</a>`:""}</span></li>`).join("")}</ul>`:`<p class="leg" style="margin-top:6px">${esc(st)}</p>`}</article>`};
+ const filtra=()=>{const t=nb(i.value),ps=t?t.split(" "):[];document.body.classList.toggle("buscando",!!t);lp.classList.toggle("oculto",!i.value);
+  if(!t){rs.classList.add("oculto");rs.innerHTML="";return}
+  const its=D.itens.filter(it=>{const b=nb([it.d,it.mc,...(it.of||[]).map(o=>o.n),...(it.op||[]).map(o=>o.d)].join(" "));return ps.every(p=>(" "+b).includes(" "+p))});
+  const q=esc(i.value.trim());
+  rs.innerHTML=its.length?`<p role="status"><b>${its.length} ${its.length===1?"item":"itens"}</b> com “${q}” <button type="button" class="lk" data-limpar>Limpar busca</button></p><p class="leg" style="margin-top:-8px">O preço de cada loja, do mais barato ao mais caro, para a quantidade da lista. Sem frete.</p>${its.map(res).join("")}`
+   :`<div class="vazio" role="status"><b>Nenhum item da lista com “${q}”.</b><span class="leg">A busca procura no começo das palavras: tente “cad” para caderno. Limpe a busca para ver a lista inteira.</span><button type="button" class="bt esc" style="width:auto" data-limpar>Limpar busca</button></div>`;
+  rs.classList.remove("oculto")};
+ const limpa=()=>{i.value="";filtra();i.focus()};
+ i.addEventListener("input",filtra);lp.addEventListener("click",limpa);rs.addEventListener("click",e=>{if(e.target.closest("[data-limpar]"))limpa()});
+ i.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();i.blur()}else if(e.key==="Escape"&&i.value){e.preventDefault();limpa()}});
+ try{const b=new URLSearchParams(location.search).get("busca");if(b){i.value=b.slice(0,60);filtra()}}catch(x){}})();
 })();"""
 
 
@@ -487,6 +522,12 @@ def form_orc(form, codigo):
 </form></details>"""
 
 
+BUSCA_MIN = 6   # 05/12/2026: a busca só aparece em lista com 6 itens ou mais
+BUSCA_L = ('<div class="busca-l"><div class="in"><div class="busca" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>'
+           '<label class="oculto" for="busca">Buscar item da lista</label><input id="busca" type="search" placeholder="Buscar item da lista" autocomplete="off" enterkeyhint="search" maxlength="60">'
+           '<button type="button" class="limpa oculto" data-limpa aria-label="Limpar a busca">×</button></div></div></div><div class="in busca-res oculto" id="busca-res" aria-live="polite"></div>')
+
+
 def pagina(d, agora, form=None):
     from gerar_site import BRT, OWL, OWL_LUPA, e
     atual = agora.astimezone(BRT).strftime("%d/%m às %Hh%M")
@@ -507,7 +548,7 @@ def pagina(d, agora, form=None):
 {f'<p class="nomel">{e(d["nome"])}</p>' if d["nome"] else ""}<p class="st">{e(st)}</p>
 <div class="acoes"><button class="bt lima" type="button" data-meu-link>Copiar meu link</button><a class="bt cont" href="../../lista-escolar/">Mandar outra lista</a></div>
 </div></header>
-<main class="in" id="app"></main>
+{BUSCA_L if len(d["itens"]) >= BUSCA_MIN else ""}<main class="in" id="app"></main>
 {f'<section class="in orcs" aria-labelledby="orc-h"><h2 id="orc-h">Orçamentos de lojas sem site</h2><div id="orc-lista"></div>{form_orc(form, d["codigo"])}</section>' if d["itens"] else ""}
 <div class="in"><p class="fim"><b>Esta página é só sua.</b> Ela não tem seu nome nem contato e não aparece no Google, mas quem tiver o link consegue ver. Desmarcar itens e escolher opções fica salvo só neste navegador. Preços à vista, sem frete, conferidos nas lojas; podem mudar a qualquer momento: confira na loja antes de pagar. Links de afiliado: posso ganhar comissão, sem custo extra pra você. Como associado da Amazon, ganho com compras qualificadas. Atualizada em {atual}. <a href="../../avisos.html">Avisos</a></p></div>
 <dialog id="folha" aria-label="Itens da loja"><div class="folha" id="folha-c"></div></dialog>

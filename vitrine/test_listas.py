@@ -106,3 +106,12 @@ def test_pagina_com_orcamento_e_formulario():
         listas.gerar_listas(dados_orc(), t, AGORA)
         h = (Path(t) / "lista" / "abcdefgh23" / "index.html").read_text(encoding="utf-8")
         assert "data-orc " not in h and "ler-arquivo.js" not in h
+
+
+def test_busca_so_em_lista_com_6_itens_ou_mais():
+    # 05/12/2026, pedido da usuária: campo de busca no site público
+    base = {"codigo": "abcdefgh23", "nome": "", "lojas": {}, "orcs": [], "atualizadoEm": "", "link": None, "conferir": False}
+    pouca = listas.pagina({**base, "itens": [{"id": f"i{n}", "q": 1, "d": "lápis", "s": "aguardando"} for n in range(5)]}, AGORA)
+    cheia = listas.pagina({**base, "itens": [{"id": f"i{n}", "q": 1, "d": "lápis", "s": "aguardando"} for n in range(6)]}, AGORA)
+    assert 'id="busca"' not in pouca and 'id="busca"' in cheia
+    assert 'placeholder="Buscar item da lista"' in cheia and "Nenhum item da lista com" in cheia

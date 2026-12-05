@@ -254,6 +254,17 @@ tr.melhor td{font-weight:700}
 .nota{font-size:13px;color:var(--suave);margin-top:10px}
 .aviso{background:var(--creme2);border-radius:16px;padding:16px 18px;font-size:14px;color:var(--texto);margin:16px 0 48px}
 .aviso a{color:var(--ameixa)}
+/* busca (05/12/2026, pedido da usuária): aparece com 6 pedidos ou mais e filtra a lista na hora */
+.busca{position:relative;margin-top:32px}
+.busca svg{position:absolute;left:16px;top:50%;width:20px;height:20px;margin-top:-10px;fill:none;stroke:var(--suave);stroke-width:2;stroke-linecap:round;pointer-events:none}
+.busca input{width:100%;height:44px;border-radius:999px;border:1px solid var(--linha);background:#fff;font:500 16px Inter,system-ui,sans-serif;color:var(--ameixa);padding:0 48px 0 46px;-webkit-appearance:none;appearance:none}
+.busca input::placeholder{color:var(--suave)}.busca input::-webkit-search-cancel-button{display:none}
+.busca input:focus{outline:2px solid var(--ameixa);outline-offset:1px;border-color:transparent}
+.busca .limpa{position:absolute;right:4px;top:4px;width:36px;height:36px;border-radius:50%;border:0;background:var(--creme2);color:var(--ameixa);font-size:20px;line-height:1;cursor:pointer}
+.busca:not(.oculto)~.linhas{margin-top:16px}
+.busca-n{font-size:15px;color:var(--texto);margin-top:12px}.busca-n:empty{display:none}
+.busca-n button{background:none;border:0;font:inherit;font-weight:700;color:var(--ameixa);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px;padding:0 4px}
+.oculto{display:none!important}
 """
 
 JS = r"""{
@@ -287,6 +298,15 @@ let PEND=[];try{const ls=JSON.parse(localStorage.getItem("coruja.pedidos")||"[]"
  PEND=ls.filter(x=>x&&x.l&&!C.has(x.l));localStorage.setItem("coruja.pedidos",JSON.stringify(PEND))}catch(e){}
 const novo=x=>`<li><div class="lin parada"><span class="ft tr">${LUPA}</span><span class="meio"><span class="nm">${esc(x.p||("Produto da "+dom(x.l)))}</span><span class="mv">Pedido recebido. A coruja começa a vigiar e o preço aparece aqui na próxima atualização, por volta das 12h ou das 22h.</span><span class="pl"><span class="pos it">Primeira conferência em breve</span></span></span></div></li>`;
 document.getElementById("lista").innerHTML=PEND.map(novo).join("")+P.map(lin).join("");
+(function(){const ul=document.getElementById("lista"),lis=[...ul.children];if(lis.length<6)return;const bx=document.querySelector("[data-busca]"),i=bx.querySelector("input"),lp=bx.querySelector("[data-limpa]"),n=document.querySelector("[data-busca-n]");
+ const nb=t=>String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+ const tx=lis.map(li=>nb(li.textContent));bx.classList.remove("oculto");
+ const filtra=()=>{const t=nb(i.value),ps=t?t.split(" "):[];let k=0;lis.forEach((li,j)=>{const ok=ps.every(p=>(" "+tx[j]).includes(" "+p));li.classList.toggle("oculto",!ok);if(ok)k++});
+  ul.classList.toggle("oculto",!k);lp.classList.toggle("oculto",!i.value);const q=esc(i.value.trim());
+  n.innerHTML=!t?"":k?`<b>${k} ${k===1?"pedido":"pedidos"}</b> com “${q}” <button type="button" data-limpar>Limpar busca</button>`:`Nenhum pedido com “${q}”. <button type="button" data-limpar>Limpar busca</button>`};
+ const limpa=()=>{i.value="";filtra();i.focus()};i.addEventListener("input",filtra);lp.addEventListener("click",limpa);n.addEventListener("click",e=>{if(e.target.closest("[data-limpar]"))limpa()});
+ i.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();i.blur()}else if(e.key==="Escape"&&i.value){e.preventDefault();limpa()}});
+ try{const b=new URLSearchParams(location.search).get("busca");if(b){i.value=b.slice(0,60);filtra()}}catch(x){}})();
 if(PEND.length){const t=document.querySelector("[data-total]"),v=document.querySelector("[data-vig]");if(t){t.textContent=P.length+PEND.length;t.nextElementSibling.textContent="pedidos"}if(v)v.textContent=+v.textContent+PEND.length}
 const desenha=f=>{const p=P[+f.dataset.i],s=f.querySelector("svg"),W=f.clientWidth,H=f.clientHeight;if(!W)return;
  const pts=p.serie.map((x,i)=>[i,x.preco]).filter(x=>x[1]!=null),vs=pts.map(x=>x[1]).concat(p.media?[p.media]:[]);
@@ -332,7 +352,8 @@ def pagina(codigo, itens, agora, links=()):
 {nums}
 <div class="acoes"><button class="bt lima" type="button" data-copiar>Copiar meu link</button><a class="bt cont" href="../../#sugira">Sugerir mais um</a></div>
 </div></header>
-<main class="in"><ul class="linhas" id="lista"></ul>
+<main class="in"><div class="busca oculto" role="search" data-busca><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><label class="oculto" for="busca">Buscar nos seus pedidos</label><input id="busca" type="search" placeholder="Buscar nos seus pedidos" autocomplete="off" enterkeyhint="search" maxlength="60"><button type="button" class="limpa oculto" data-limpa aria-label="Limpar a busca">×</button></div>
+<p class="busca-n" role="status" aria-live="polite" data-busca-n></p><ul class="linhas" id="lista"></ul>
 <p class="dica-lista">Toque num produto para ver o histórico e comparar as lojas.</p>
 <p class="aviso"><b>Esta página é só sua.</b> Ela não tem seu nome nem contato e não aparece no Google, mas quem tiver o link consegue ver. Atualizada em {atual}. Alguns links podem ser de afiliado. <a href="../../avisos.html">Avisos</a></p>
 <dialog id="folha" aria-label="Detalhe do produto"><div id="det"></div></dialog></main>

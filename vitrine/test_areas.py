@@ -150,3 +150,9 @@ def test_pedido_aparece_na_hora():
     with tempfile.TemporaryDirectory() as t:
         g.gerar([], None, t, AGORA, None, None)
         assert "coruja.pedidos" in (Path(t) / "404.html").read_text(encoding="utf-8")
+
+
+def test_busca_nos_pedidos():
+    # 05/12/2026: o campo vem escondido e o script só mostra com 6 pedidos ou mais
+    h = a.pagina(COD, [], AGORA)
+    assert 'data-busca' in h and 'placeholder="Buscar nos seus pedidos"' in h and "lis.length<6" in h

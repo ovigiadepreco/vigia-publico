@@ -185,6 +185,13 @@ def agrupar(ofertas):
     return sorted(grupos.items(), key=lambda kv: (-len(kv[1]), kv[0]))
 
 
+def norm_busca(*partes):
+    """Texto de busca (05/12/2026): minúsculas, sem acento e sem pontuação, igual ao nb() do JS das páginas."""
+    import unicodedata
+    s = unicodedata.normalize("NFKD", " ".join(p or "" for p in partes)).encode("ascii", "ignore").decode().lower()
+    return " ".join(re.sub(r"[^a-z0-9]+", " ", s).split())
+
+
 def ancora(nome):
     import unicodedata
     s = unicodedata.normalize("NFKD", nome).encode("ascii", "ignore").decode().lower()
@@ -304,15 +311,38 @@ transform:rotate(12deg);font-family:var(--disp);box-shadow:0 12px 24px -8px rgba
 
 /* menu de categorias */
 .cats{position:sticky;top:0;z-index:20;background:rgba(246,241,233,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--linha)}
-.cats .in{display:flex;gap:8px;overflow-x:auto;padding-top:12px;padding-bottom:12px;scrollbar-width:none}
-.cats .in::-webkit-scrollbar{display:none}
+.cats .in{display:flex;align-items:center;gap:8px 12px;padding-top:12px;padding-bottom:12px}
+.cats .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1}
+.cats .chips::-webkit-scrollbar{display:none}
+@media(max-width:699px){.cats .in{flex-direction:column;align-items:stretch;padding-top:10px;padding-bottom:10px}}
+
+/* busca (05/12/2026, pedido da usuária: "campo de busca no site público") */
+.busca{position:relative;flex:none;width:300px}
+@media(max-width:699px){.busca{width:100%}}
+.busca svg{position:absolute;left:16px;top:50%;width:20px;height:20px;margin-top:-10px;fill:none;stroke:var(--suave);stroke-width:2;stroke-linecap:round;pointer-events:none}
+.busca input{width:100%;height:44px;border-radius:999px;border:1px solid var(--linha);background:#fff;font:500 16px Inter,system-ui,sans-serif;color:var(--tinta);padding:0 48px 0 46px;-webkit-appearance:none;appearance:none}
+.busca input::placeholder{color:var(--suave)}
+.busca input::-webkit-search-cancel-button{display:none}
+.busca input:focus{outline:2px solid var(--ameixa);outline-offset:1px;border-color:transparent}
+.busca .limpa{position:absolute;right:4px;top:4px;width:36px;height:36px;border-radius:50%;border:0;background:var(--creme2);color:var(--tinta);font-size:20px;line-height:1;cursor:pointer}
+.busca-st{padding-top:32px}
+.busca-st p{font-size:16px;color:var(--texto)}
+.busca-st p b{color:var(--tinta)}
+.busca-st button.lk{background:none;border:0;font:inherit;color:var(--tinta);font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px;padding:0 4px}
+.busca-vazio{display:flex;gap:20px;align-items:center;background:#fff;border:1px solid var(--linha);border-radius:20px;padding:24px;margin-top:8px}
+.busca-vazio .owl{flex:none;width:72px}.busca-vazio .owl svg{width:100%;height:auto;display:block}
+.busca-vazio h2{font-family:var(--disp);font-weight:900;font-size:24px;line-height:1.1;letter-spacing:-.02em}
+.busca-vazio p{margin-top:6px}.busca-vazio .bt{margin-top:16px}
+@media(max-width:520px){.busca-vazio{flex-direction:column;align-items:flex-start}}
+.buscando .podio{display:none}
+.buscando section.cat{padding-top:40px}
 .cats a{flex:none;text-decoration:none;font-size:15px;font-weight:600;padding:0 16px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;gap:8px;color:var(--tinta);
 transition:background-color 150ms var(--ease),color 150ms var(--ease)}
 .cats a span{font-size:13px;font-weight:700;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:var(--creme2);display:inline-flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
 .cats a.sug{background:var(--ameixa);color:var(--creme)}
 
 /* pódio */
-.podio{padding:72px 0 8px}
+.podio{padding-top:72px;padding-bottom:8px}
 .cab{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .cab h2{font-family:var(--disp);font-weight:900;font-size:clamp(34px,4.4vw,60px);line-height:.95;letter-spacing:-.04em}
 .cab h2 em{color:var(--ameixa2)}
@@ -601,7 +631,7 @@ def card(o, fotos_ok, largo=False):
     extra = f'<span class="selo">−{o["desconto"]}%</span><span class="lj">{e(o["loja"])}</span>'
     if o.get("verdade"):
         extra += f'<span class="verdade" title="{e(o["verdade"])}">✓ {e(o["verdade"].split(":")[0])}</span>'
-    return f"""<article class="card{' largo' if largo else ''}" id="{ancora_oferta(o["id"])}">{foto(o, fotos_ok, "img", extra)}<div class="corpo">
+    return f"""<article class="card{' largo' if largo else ''}" id="{ancora_oferta(o["id"])}" data-b="{e(norm_busca(o["titulo"], o["sub"], o["loja"], o["categoria"]))}">{foto(o, fotos_ok, "img", extra)}<div class="corpo">
 <h3>{e(o["titulo"])}</h3>{f'<p class="sub">{e(o["sub"])}</p>' if o["sub"] else ''}
 {f'<p class="fala">“{e(o["fala"])}”</p>' if o["fala"] else ''}
 <div class="precos"><div class="preco">{brl(o["preco"])}</div><div class="costuma">{e(o["rotulo"])} <b>{brl(o["mediana"])}</b></div></div>
@@ -644,6 +674,35 @@ def fita_html(ofertas):
             f'<ul aria-hidden="true">{itens(False)}</ul></div></nav>')
 
 
+LUPA_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>'
+BUSCA_CAMPO = (f'<div class="busca" role="search">{LUPA_SVG}<label class="oculto" for="busca">Buscar nos achados</label>'
+               '<input id="busca" type="search" placeholder="Buscar produto, marca ou loja" autocomplete="off" enterkeyhint="search" maxlength="60">'
+               '<button type="button" class="limpa oculto" data-limpa aria-label="Limpar a busca">×</button></div>')
+BUSCA_RES = ('<div class="in busca-st oculto" data-busca-st><p role="status" aria-live="polite" data-busca-n></p>'
+             f'<div class="busca-vazio oculto" data-busca-vazio><span class="owl">{OWL_LUPA}</span><div><h2>Nenhum achado com “<span data-busca-q></span>” agora</h2>'
+             '<p>Aqui só entra o que caiu de verdade nos últimos 5 dias. Quer que a coruja vigie esse produto pra você?</p>'
+             '<a class="bt escuro" href="#sugira" data-busca-sug>Pedir pra coruja vigiar</a></div></div></div>')
+# busca instantânea: sem diferenciar acento nem maiúscula; cada palavra digitada precisa ser o começo de uma palavra do título, detalhe, loja ou categoria
+BUSCA_JS = r"""<script>(function(){var i=document.getElementById("busca");if(!i)return;var nav=document.querySelector(".cats"),st=document.querySelector("[data-busca-st]"),
+n=st.querySelector("[data-busca-n]"),vz=st.querySelector("[data-busca-vazio]"),lp=nav.querySelector("[data-limpa]"),pulou=false;
+function nb(t){return String(t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim()}
+var secs=[].slice.call(document.querySelectorAll("section.cat")).map(function(s){var c=nav.querySelector('a[href="#'+s.id+'"]');
+return{s:s,cards:[].slice.call(s.querySelectorAll(".card")),q:s.querySelector(".qtd"),q0:s.querySelector(".qtd").textContent,c:c,c0:c?c.querySelector("span").textContent:""}});
+function filtra(){var t=nb(i.value),ps=t?t.split(" "):[],tot=0;document.body.classList.toggle("buscando",!!t);lp.classList.toggle("oculto",!i.value);
+secs.forEach(function(x){var k=0;x.cards.forEach(function(c){var ok=ps.every(function(p){return(" "+c.dataset.b).indexOf(" "+p)>=0});c.classList.toggle("oculto",!ok);if(ok)k++});
+tot+=k;x.s.classList.toggle("oculto",!k);if(x.c){x.c.classList.toggle("oculto",!k);x.c.querySelector("span").textContent=t?k:x.c0}
+x.q.textContent=t?k+(k==1?" oferta":" ofertas"):x.q0;var tr=x.s.querySelector(".trilho");if(tr){tr.scrollLeft=0;tr.dispatchEvent(new Event("scroll"))}});
+st.classList.toggle("oculto",!t);if(!t)return;var q=i.value.trim();
+if(tot){n.innerHTML="<b>"+tot+(tot==1?" achado":" achados")+"</b> com “"+q.replace(/[&<>]/g,"")+"” <button type=button class=lk data-limpar>Limpar busca</button>";n.classList.remove("oculto");vz.classList.add("oculto")}
+else{n.textContent="";n.classList.add("oculto");vz.querySelector("[data-busca-q]").textContent=q;vz.classList.remove("oculto")}}
+function limpa(){i.value="";filtra();i.focus()}
+i.addEventListener("input",function(){filtra();if(!pulou&&i.value&&nav.getBoundingClientRect().top>1){pulou=true;nav.scrollIntoView()}});
+i.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();i.blur()}else if(e.key==="Escape"&&i.value){e.preventDefault();limpa()}});
+lp.addEventListener("click",limpa);st.addEventListener("click",function(e){if(e.target.closest("[data-limpar]"))limpa()});
+var sg=st.querySelector("[data-busca-sug]");if(sg)sg.addEventListener("click",function(){var d=document.querySelector(".sg-mais"),p=document.getElementById("sg-produto");
+if(p&&!p.value){p.value=i.value.trim();if(d)d.open=true}});
+try{var b=new URLSearchParams(location.search).get("busca");if(b){i.value=b.slice(0,60);filtra()}}catch(e){}})()</script>"""
+
 TRILHO_JS = """<script>(function(){document.querySelectorAll("[data-trilho]").forEach(function(t){
 var s=document.getElementById(t.getAttribute("data-trilho"));if(!s)return;var a=t.querySelector("[data-ant]"),p=t.querySelector("[data-prox]");
 function upd(){a.disabled=s.scrollLeft<8;p.disabled=s.scrollLeft+s.clientWidth>=s.scrollWidth-8}
@@ -671,7 +730,8 @@ def pagina(ofertas, agora, fotos_ok, form):
                    f'<div><b>{len(grupos)}</b><span>{"categoria" if len(grupos) == 1 else "categorias"}</span></div></div>')
         lado = destaque_html(top, fotos_ok)
         chips = "".join(f'<a href="#{ancora(n)}">{e(n)} <span>{len(lst)}</span></a>' for n, lst in grupos)
-        nav = f'<nav class="cats" aria-label="Categorias"><div class="in">{chips}<a class="sug" href="lista-escolar/">Lista escolar</a><a class="sug" href="#sugira">Sugerir produto</a></div></nav>'
+        nav = (f'<nav class="cats" aria-label="Busca e categorias"><div class="in">{BUSCA_CAMPO}'
+               f'<div class="chips">{chips}<a class="sug" href="lista-escolar/">Lista escolar</a><a class="sug" href="#sugira">Sugerir produto</a></div></div></nav>')
         podio = podio_html(por_desc[1:4], fotos_ok) if len(ofertas) >= 5 else ""
         secoes = []
         for n, lst in grupos:
@@ -686,7 +746,7 @@ def pagina(ofertas, agora, fotos_ok, form):
             secoes.append(f'<section class="cat" id="{a}" aria-labelledby="h-{a}"><div class="in"><div class="cab"><h2 id="h-{a}">{e(n)}'
                           f'<span class="qtd">{len(lst)} {"oferta" if len(lst) == 1 else "ofertas"}</span></h2>{ctrl}</div></div>'
                           f'<div class="trilho" id="tr-{a}" tabindex="0" aria-label="Ofertas de {e(n)}">{cards}</div></section>')
-        corpo = fita_html(por_desc) + nav + '<main id="ofertas">' + podio + "".join(secoes) + "</main>" + TRILHO_JS
+        corpo = fita_html(por_desc) + nav + '<main id="ofertas">' + BUSCA_RES + podio + "".join(secoes) + "</main>" + TRILHO_JS + BUSCA_JS
         acoes = '<div class="acoes"><a class="bt lima" href="#ofertas">Ver as ofertas ↓</a><a class="bt contorno" href="#sugira">Sugerir um produto</a></div>'
     else:
         numeros, lado = "", f'<div class="owl" style="max-width:320px;margin:auto">{OWL_CLARA}</div>'
