@@ -380,6 +380,19 @@ h3{font-family:var(--disp);font-weight:800;font-size:19px;line-height:1.15;lette
 .vazio .bt{margin-top:24px}
 
 /* sugestão */
+.escolar{margin:96px auto 0;max-width:var(--max);background:var(--lima);color:var(--ameixa);border-radius:36px;padding:36px var(--gut);display:grid;gap:24px;align-items:center;position:relative;overflow:hidden;isolation:isolate;scroll-margin-top:72px}
+@media(min-width:720px){.escolar{margin-inline:var(--gut);padding:48px 56px}}
+@media(min-width:1320px){.escolar{margin-inline:auto}}
+@media(min-width:900px){.escolar{grid-template-columns:1.3fr 1fr;gap:48px}}
+.escolar .esc-selo{display:inline-block;font-size:13px;font-weight:700;background:var(--ameixa);color:var(--lima);border-radius:999px;padding:4px 12px}
+.escolar h2{font-family:var(--disp);font-weight:900;font-size:clamp(34px,4.2vw,54px);letter-spacing:-.04em;line-height:.95;margin-top:14px}
+.escolar h2 em{font-weight:400}
+.escolar p{margin-top:14px;font-size:17px;line-height:1.55;max-width:48ch}
+.escolar ul{list-style:none;display:grid;gap:10px}
+.escolar li{background:rgba(255,255,255,.55);border-radius:16px;padding:12px 16px;font-size:15px;font-weight:600;display:flex;gap:10px;align-items:center}
+.escolar li b{font-family:var(--disp);font-weight:900;font-size:20px;min-width:28px}
+.escolar .bt{margin-top:22px}
+.escolar+.sugira{margin-top:32px}
 .sugira{margin:96px auto 0;max-width:var(--max);background:var(--ameixa);color:var(--creme);border-radius:36px;padding:40px var(--gut);scroll-margin-top:72px;display:grid;gap:32px;position:relative;overflow:hidden;isolation:isolate}
 @media(min-width:720px){.sugira{margin-inline:var(--gut);padding:56px}}
 @media(min-width:1320px){.sugira{margin-inline:auto}}
@@ -555,6 +568,15 @@ ok.focus()}})
 </section>"""
 
 
+def escolar_html():
+    """Chamada para a lista escolar (05/12/2026, pedido da usuária): leva à página /lista-escolar/."""
+    return """<section class="escolar" id="lista-escolar" aria-labelledby="h-escolar"><div><span class="esc-selo">Novo · volta às aulas</span>
+<h2 id="h-escolar">Lista escolar <em>sem garimpo</em></h2>
+<p>Mande a lista de material da escola e a coruja mostra onde o pacote sai mais barato, item por item, com os livros. Grátis e sem cadastro.</p>
+<a class="bt escuro" href="lista-escolar/">Comparar minha lista →</a></div>
+<ul><li><b>1</b>Cole o texto, mande o PDF ou o link</li><li><b>2</b>A coruja pesquisa Kalunga, Magalu, Amazon e mais</li><li><b>3</b>Você vê a loja mais barata e o carrinho pronto</li></ul></section>"""
+
+
 def rel_de(o):
     return "noopener sponsored" if o["afiliado"] else "noopener"
 
@@ -648,7 +670,7 @@ def pagina(ofertas, agora, fotos_ok, form):
                    f'<div><b>{len(grupos)}</b><span>{"categoria" if len(grupos) == 1 else "categorias"}</span></div></div>')
         lado = destaque_html(top, fotos_ok)
         chips = "".join(f'<a href="#{ancora(n)}">{e(n)} <span>{len(lst)}</span></a>' for n, lst in grupos)
-        nav = f'<nav class="cats" aria-label="Categorias"><div class="in">{chips}<a class="sug" href="#sugira">Sugerir produto</a></div></nav>'
+        nav = f'<nav class="cats" aria-label="Categorias"><div class="in">{chips}<a class="sug" href="lista-escolar/">Lista escolar</a><a class="sug" href="#sugira">Sugerir produto</a></div></nav>'
         podio = podio_html(por_desc[1:4], fotos_ok) if len(ofertas) >= 5 else ""
         secoes = []
         for n, lst in grupos:
@@ -697,6 +719,7 @@ def pagina(ofertas, agora, fotos_ok, form):
 {numeros}{acoes}</div>
 {lado}</div></div></header>
 {corpo}
+{escolar_html()}
 {sugestao_html(form)}
 <footer class="rodape"><div class="in"><div class="assina-bloco"><span class="owlr">{OWL_LUPA}</span><p class="assina">Vigiou, <em>comprou.</em></p></div><nav class="redes" aria-label="Redes da coruja no rodapé">{redes_html()}</nav></div>
 <p class="miudo in">Links de afiliado: posso ganhar comissão, sem custo extra pra você. Como associado da Amazon, ganho com compras qualificadas. · <a href="avisos.html">Avisos e como comparo os preços</a> · Atualizada em {atual}.</p></footer>
@@ -737,10 +760,17 @@ a{color:#2D0A27;font-weight:600}.oculto{display:none}.cx{background:#fff;border-
 <p class="cx" id="end"></p>
 <p>Guarde o link e volte depois desse horário. Ele não tem seu nome e é a única forma de entrar.</p>
 <p><a href="/">← Ver os achados</a></p></div>
+<div id="lista" class="oculto"><h1>Sua lista está sendo preparada</h1>
+<p>Recebi sua lista. A página com a comparação aparece na próxima atualização do site, por volta das 12h e das 22h (horário de Brasília), e os preços chegam em até 1 dia. Até lá, este endereço ainda não abre.</p>
+<p class="cx" id="end-l"></p>
+<p>Guarde o link e volte depois desse horário. Ele não tem seu nome e é a única forma de entrar.</p>
+<p><a href="/lista-escolar/">← Voltar para a lista escolar</a></p></div>
 <div id="outra"><h1>Página não encontrada</h1>
 <p>Este endereço não existe ou saiu do ar. As ofertas mudam ao longo do dia.</p>
 <p><a href="/">← Ver os achados de agora</a></p></div>
-</main><script>(function(){var m=location.pathname.match(/^\/minha\/([a-z2-9]{10})\/?$/);if(!m)return;
+</main><script>(function(){var l=location.pathname.match(/^\/lista\/([a-z2-9]{10})\/?$/);if(l){document.getElementById("outra").classList.add("oculto");document.getElementById("lista").classList.remove("oculto");
+document.getElementById("end-l").textContent=location.host+"/lista/"+l[1]+"/";document.title="Sua lista está sendo preparada · Achados da Coruja";return}
+var m=location.pathname.match(/^\/minha\/([a-z2-9]{10})\/?$/);if(!m)return;
 document.getElementById("outra").classList.add("oculto");document.getElementById("minha").classList.remove("oculto");
 document.getElementById("end").textContent=location.host+"/minha/"+m[1]+"/";document.title="Sua página está sendo preparada · Achados da Coruja"})()</script></body></html>
 """
@@ -785,26 +815,41 @@ def carregar_form():
     return None
 
 
-def gerar(docs, pasta_fotos, saida, agora, form=None, dados_areas=None):
+def carregar_form_lista():
+    cfg = AQUI / "config.json"
+    if cfg.exists():
+        return json.loads(cfg.read_text(encoding="utf-8")).get("lista")
+    return None
+
+
+def gerar(docs, pasta_fotos, saida, agora, form=None, dados_areas=None, form_lista=None):
     ofertas = selecionar(docs, agora)
     Path(saida).mkdir(parents=True, exist_ok=True)
     ids_area = sorted({d["id"] for d in (dados_areas or {}).get("items") or []})
     fotos_ok = preparar_fotos(ofertas, pasta_fotos, saida, ["item-" + i for i in ids_area])
     import areas
     codigos = areas.gerar_areas(dados_areas, saida, agora, {i: fotos_ok["item-" + i] for i in ids_area if "item-" + i in fotos_ok})
+    import listas
+    cod_listas = listas.gerar_listas(dados_areas, saida, agora)
+    listas.gerar_envio(form_lista, saida, agora)
     paginas_areas = sorted((p.parent.name, p.read_text(encoding="utf-8")) for p in (Path(saida) / "minha").glob("*/index.html"))
+    # páginas das listas sem a linha "Atualizada em" (muda a cada execução), para o hash só mudar com os dados
+    paginas_listas = sorted((p.parent.name, re.sub(r"Atualizada em [^.<]*", "", p.read_text(encoding="utf-8"))) for p in (Path(saida) / "lista").glob("*/index.html"))
     html_ = pagina(ofertas, agora, fotos_ok, form)
     (Path(saida) / "index.html").write_text(html_, encoding="utf-8")
     (Path(saida) / "avisos.html").write_text(avisos_html(agora), encoding="utf-8")
     (Path(saida) / "404.html").write_text(nao_encontrada_html(), encoding="utf-8")
     base = json.dumps([{k: o[k] for k in ("id", "preco", "foto", "link", "titulo", "noArAte", "rotulo", "categoria", "conferido")} for o in ofertas]
                       + [{"form": form}, {"fotos": sorted(fotos_ok.values())}, {"layout": hashlib.sha1(Path(__file__).read_bytes()).hexdigest()},
-                         {"areas": hashlib.sha1(json.dumps(paginas_areas).encode()).hexdigest()}], sort_keys=True)
+                         {"areas": hashlib.sha1(json.dumps(paginas_areas).encode()).hexdigest()},
+                         {"listas": hashlib.sha1(json.dumps(paginas_listas).encode()).hexdigest()}, {"formLista": form_lista},
+                         {"geradorListas": hashlib.sha1((AQUI / "listas.py").read_bytes() + (AQUI / "ler_arquivo.js").read_bytes()).hexdigest()}], sort_keys=True)
     return {
         "ofertas": [f'{o["categoria"]} · {o["titulo"]} · {brl(o["preco"])} na {o["loja"]}' for o in ofertas],
         "ids": [o["id"] for o in ofertas],
         "fotos_faltando": sorted({o["foto"] for o in ofertas if o["foto"] and o["foto"] not in fotos_ok}),
         "areas": codigos,
+        "listas": cod_listas,
         "hash": hashlib.sha1(base.encode()).hexdigest(),
     }
 
@@ -816,7 +861,7 @@ def main():
     docs = json.load(open(sys.argv[1], encoding="utf-8"))
     agora = iso(sys.argv[4]) if len(sys.argv) > 4 and sys.argv[4] else datetime.now(timezone.utc)
     dados_areas = json.load(open(sys.argv[5], encoding="utf-8")) if len(sys.argv) > 5 else None
-    resumo = gerar(docs, sys.argv[2], sys.argv[3], agora, carregar_form(), dados_areas)
+    resumo = gerar(docs, sys.argv[2], sys.argv[3], agora, carregar_form(), dados_areas, carregar_form_lista())
     print(json.dumps(resumo, ensure_ascii=False, indent=1))
 
 
