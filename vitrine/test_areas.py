@@ -129,3 +129,13 @@ def test_links_das_lojas_saem_comissionados():
     d["history"][0]["data"]["obs"]["b"]["link"] = "https://www.amazon.com.br/dp/B0DR2ZWZND"
     p, _ = a.montar(d, AGORA)[COD]
     assert p["lojas"][1]["link"] == "https://www.amazon.com.br/dp/B0DR2ZWZND?tag=vigiadepre0e9-20"
+
+
+def test_foto_da_loja_quando_nao_ha_foto_da_vitrine():
+    # 05/12/2026: pedidos sem achado mostravam a coruja no lugar da foto
+    assert a.foto_loja("https://product-data.raiadrogasil.io/images/16935055.webp") == "https://product-data.raiadrogasil.io/images/16935055.webp"
+    assert a.foto_loja("http://x.com/a.jpg") is None
+    assert a.foto_loja('https://x.com/a.jpg" onerror="x') is None
+    assert a.foto_loja(None) is None
+    p = a.produto({"id": "i1", "data": {"nome": "X", "fotoUrl": "https://img.loja.com.br/p.jpg"}}, [], AGORA)
+    assert p["foto"] == "https://img.loja.com.br/p.jpg"

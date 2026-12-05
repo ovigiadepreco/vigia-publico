@@ -135,7 +135,13 @@ def produto(it_doc, hist_docs, agora):
     return {"id": iid, "estado": estado, "nome": it.get("nome") or "Produto", "desc": descricao(it), "categoria": it.get("categoria") or "",
             "hoje": hoje, "media": round(media, 2) if media else None, "minimo": round(minimo, 2) if minimo else None,
             "promo": promo, "recorde": recorde, "lojas": lojas, "serie": serie_12m(obs, agora),
-            "conferido": ult.astimezone(BRT).strftime("%d/%m às %Hh%M") if ult else "", "foto": None}
+            "conferido": ult.astimezone(BRT).strftime("%d/%m às %Hh%M") if ult else "", "foto": foto_loja(it.get("fotoUrl"))}
+
+
+def foto_loja(u):
+    """Endereço da foto do produto na página da loja (05/12/2026), usado quando não há foto da vitrine. Só https, sem aspas nem espaços."""
+    u = (u or "").strip()
+    return u if re.fullmatch(r"https://[^\s\"'<>]{8,500}", u) else None
 
 
 def nome_sugestao(sd):
@@ -202,8 +208,8 @@ h1 em{display:block;color:var(--lilas);font-weight:400}
 .lin{display:flex;align-items:center;gap:14px;width:100%;min-height:120px;padding:14px 16px;background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
 @media(hover:hover){.lin:hover{background:var(--creme)}}.lin:focus-visible{outline-offset:-4px}
 .lin.parada{cursor:default}
-.ft{flex:none;width:92px;height:92px;border-radius:14px;overflow:hidden;background:var(--tom,#F1E3F7);display:grid;place-items:center}
-.ft img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}.ft .owl{width:62%;max-width:110px}.ft .owl svg{width:100%;height:auto;display:block}
+.ft{flex:none;width:92px;height:92px;border-radius:14px;overflow:hidden;background:var(--tom,#F1E3F7);display:grid;place-items:center;position:relative}
+.ft img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}.ft .owl{width:62%;max-width:110px}.ft .owl svg{width:100%;height:auto;display:block}
 .ft.tr{background:transparent;border:1.5px dashed var(--suave)}.ft.tr svg{width:36px;height:36px;stroke:var(--suave);fill:none;stroke-width:1.6}
 .meio{flex:1;display:block}.nm{font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .mv{font-size:14px;color:var(--texto);margin-top:2px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -256,7 +262,7 @@ const brl=v=>"R$ "+v.toFixed(2).replace(".",",").replace(/\B(?=(\d{3})+(?!\d))/g
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const OWL=document.getElementById("owl").innerHTML,LUPA='<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg>';
 const TONS=["#F1E3F7","#EEF4CE","#EAE7F3","#F6E6D8"];
-const ft=(p,i)=>p.foto?`<span class="ft" style="--tom:${TONS[i%4]}"><img src="${esc(p.foto)}" alt="" loading="lazy"></span>`:`<span class="ft" style="--tom:${TONS[i%4]}"><span class="owl">${OWL}</span></span>`;
+const ft=(p,i)=>p.foto?`<span class="ft" style="--tom:${TONS[i%4]}"><span class="owl">${OWL}</span><img src="${esc(p.foto)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>`:`<span class="ft" style="--tom:${TONS[i%4]}"><span class="owl">${OWL}</span></span>`;
 const dif=p=>p.hoje&&p.media?Math.round((1-p.hoje/p.media)*100):null;
 const pos=p=>{if(p.estado==="analise")return'<span class="pos it">Em análise</span>';if(p.estado==="recusada")return'<span class="pos it">Não entrou na lista por enquanto</span>';
  if(p.estado==="pausado")return'<span class="pos">Vigia pausada</span>';if(p.estado==="aguardando")return'<span class="pos it">Primeira conferência em breve</span>';
@@ -339,7 +345,7 @@ def gerar_areas(dados, saida, agora, fotos=None):
     base.mkdir(parents=True, exist_ok=True)
     for cod, itens in areas.items():
         for p in itens:
-            if fotos and p["id"] in fotos:
+            if fotos and p["id"] in fotos:   # a foto da vitrine, guardada no site, vale mais que a da loja
                 p["foto"] = "../../fotos/" + fotos[p["id"]]
         d = base / cod
         d.mkdir(exist_ok=True)
