@@ -1,24 +1,117 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Achados da Coruja</title><meta name="robots" content="noindex"><meta name="theme-color" content="#F6F1E9">
-<style>body{font-family:Inter,system-ui,sans-serif;background:#F6F1E9;color:#4A3A47;margin:0;line-height:1.6;font-size:16px}
-main{max-width:560px;margin:0 auto;padding:56px 20px 64px}h1{font-size:24px;line-height:1.25;color:#2D0A27;margin:0 0 16px}p{margin:0 0 14px}
-a{color:#2D0A27;font-weight:600}.oculto{display:none}.cx{background:#fff;border-radius:16px;padding:16px 18px;margin:20px 0;word-break:break-all;font-size:15px}</style></head><body><main>
-<div id="minha" class="oculto"><h1>Sua página está sendo preparada</h1>
-<p>Recebi sua sugestão. A página com os seus pedidos fica pronta na próxima atualização do site, por volta das 12h e das 22h (horário de Brasília). Até lá, este endereço ainda não abre.</p>
-<p class="cx" id="end"></p>
-<p>Guarde o link e volte depois desse horário. Ele não tem seu nome e é a única forma de entrar.</p>
-<p><a href="/">← Ver os achados</a></p></div>
-<div id="lista" class="oculto"><h1>Sua lista está sendo preparada</h1>
-<p>Recebi sua lista. A página com a comparação aparece na próxima atualização do site, por volta das 12h e das 22h (horário de Brasília), e os preços chegam em até 1 dia. Até lá, este endereço ainda não abre.</p>
-<p class="cx" id="end-l"></p>
-<p>Guarde o link e volte depois desse horário. Ele não tem seu nome e é a única forma de entrar.</p>
-<p><a href="/lista-escolar/">← Voltar para a lista escolar</a></p></div>
-<div id="outra"><h1>Página não encontrada</h1>
-<p>Este endereço não existe ou saiu do ar. As ofertas mudam ao longo do dia.</p>
-<p><a href="/">← Ver os achados de agora</a></p></div>
-</main><script>(function(){var l=location.pathname.match(/^\/lista\/([a-z2-9]{10})\/?$/);if(l){document.getElementById("outra").classList.add("oculto");document.getElementById("lista").classList.remove("oculto");
-document.getElementById("end-l").textContent=location.host+"/lista/"+l[1]+"/";document.title="Sua lista está sendo preparada · Achados da Coruja";return}
-var m=location.pathname.match(/^\/minha\/([a-z2-9]{10})\/?$/);if(!m)return;
-document.getElementById("outra").classList.add("oculto");document.getElementById("minha").classList.remove("oculto");
-document.getElementById("end").textContent=location.host+"/minha/"+m[1]+"/";document.title="Sua página está sendo preparada · Achados da Coruja"})()</script></body></html>
+<title>Achados da Coruja</title><meta name="robots" content="noindex"><meta name="theme-color" content="#1E0619"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='200 190 700 820'><path d='M262 600 Q200 760 300 900 Q330 760 300 600 Z M818 600 Q880 760 780 900 Q750 760 780 600 Z' fill='%234A1A42'/><path d='M300 430 L290 210 L430 320 Q540 290 650 320 L790 210 L780 430 Q850 560 830 740 Q800 960 540 990 Q280 960 250 740 Q230 560 300 430 Z' fill='%232D0A27'/><path d='M470 790 l35 28 l35 -28 M575 790 l35 28 l35 -28 M420 860 l35 28 l35 -28 M525 860 l35 28 l35 -28 M630 860 l35 28 l35 -28' fill='none' stroke='%23D4EE1A' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/><circle cx='430' cy='520' r='125' fill='%23F6F1E9'/><circle cx='650' cy='520' r='125' fill='%23F6F1E9'/><circle cx='440' cy='520' r='88' fill='%23E9B8FF'/><circle cx='660' cy='520' r='104' fill='%23E9B8FF'/><circle cx='452' cy='515' r='52' fill='%232D0A27'/><circle cx='672' cy='515' r='62' fill='%232D0A27'/><circle cx='470' cy='494' r='16' fill='%23FFFFFF'/><circle cx='692' cy='492' r='18' fill='%23FFFFFF'/><path d='M330 378 L498 418 M750 378 L582 418' stroke='%23D4EE1A' stroke-width='24' stroke-linecap='round'/><path d='M505 615 L575 615 L540 690 Z' fill='%23E9B8FF'/><circle cx='660' cy='520' r='142' fill='none' stroke='%23F6F1E9' stroke-width='26'/><path d='M762 622 L880 750' stroke='%23F6F1E9' stroke-width='42' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@900&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+:root{--ameixa:#2D0A27;--noite:#1E0619;--lima:#D4EE1A;--lilas:#E9B8FF;--creme:#F6F1E9;--creme2:#EDE4D6;--texto:#4A3A47;--suave:#6E5A69;--claro:#D9CCD5;--linha:rgba(45,10,39,.12);
+--serif:"Fraunces",Georgia,serif;--disp:"Inter Tight",Inter,system-ui,sans-serif}
+html{background:var(--noite)}
+body{font:16px/1.5 Inter,system-ui,sans-serif;color:var(--ameixa);background:var(--creme);overflow-x:clip;-webkit-font-smoothing:antialiased}
+em{font-family:var(--serif);font-style:italic;font-weight:500}
+.in{max-width:1120px;margin:0 auto;padding:0 20px}
+.hero{background:var(--noite);color:var(--creme);padding:20px 0 56px;position:relative;overflow:hidden;isolation:isolate}
+.hero:before{content:"";position:absolute;right:-180px;top:-120px;width:520px;height:520px;border-radius:50%;background:radial-gradient(closest-side,rgba(212,238,26,.18),rgba(212,238,26,0));z-index:-1}
+.barra{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.marca{display:inline-flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:900;font-size:20px;letter-spacing:-.03em;color:var(--creme);text-decoration:none}
+.marca em{color:var(--lilas);font-weight:400}.marca .owl{width:48px}.marca svg{width:100%;height:auto;display:block}
+.voltar{color:var(--claro);font-size:15px;font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.palco{display:grid;gap:36px;margin-top:36px}
+@media(min-width:940px){.palco{grid-template-columns:1fr 1.05fr;gap:56px;align-items:start}}
+h1{font-family:var(--disp);font-weight:900;font-size:clamp(44px,7vw,76px);line-height:.92;letter-spacing:-.045em}
+h1 em{display:block;color:var(--lilas);font-weight:400}
+.intro{color:var(--claro);margin-top:18px;font-size:18px;max-width:46ch}
+.passos{list-style:none;counter-reset:p;display:grid;gap:14px;margin-top:28px}
+.passos li{counter-increment:p;display:flex;gap:14px;align-items:flex-start;color:var(--claro);font-size:16px}
+.passos li:before{content:counter(p);flex:none;width:32px;height:32px;border-radius:50%;background:var(--lima);color:var(--ameixa);font:900 16px var(--disp);display:grid;place-items:center}
+.passos b{color:var(--creme)}
+.lojas{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.lojas span{font-size:13px;font-weight:600;color:var(--creme);border:1px solid rgba(246,241,233,.22);border-radius:999px;padding:5px 12px}
+.cartao{background:var(--creme);color:var(--ameixa);border-radius:28px;padding:22px;display:grid;gap:18px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+@media(min-width:600px){.cartao{padding:30px}}
+.cartao h2{font-family:var(--disp);font-weight:900;font-size:26px;letter-spacing:-.03em;line-height:1.1}
+.seg{display:flex;background:var(--creme2);border-radius:16px;padding:4px;gap:4px}
+.seg button{flex:1;min-height:48px;border:0;border-radius:12px;background:transparent;font:600 14px Inter,sans-serif;color:var(--texto);cursor:pointer;padding:4px 8px;line-height:1.2}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ameixa);box-shadow:0 1px 0 rgba(45,10,39,.12),0 0 0 1px var(--linha)}
+.campo{display:grid;gap:8px}
+label,.rot{font-size:15px;font-weight:700}
+.dica{font-size:14px;color:var(--suave);margin-top:-4px}
+input,textarea{font:inherit;font-size:16px;color:var(--ameixa);background:#fff;border:1.5px solid rgba(45,10,39,.18);border-radius:14px;padding:13px 15px;min-height:52px;width:100%}
+textarea{min-height:200px;resize:vertical;line-height:1.45}
+input:focus,textarea:focus{outline:none;border-color:var(--ameixa);box-shadow:0 0 0 4px rgba(212,238,26,.45)}
+[aria-invalid=true]{border-color:#C2410C}
+.erro-campo{font-size:14px;font-weight:600;color:#B42318}
+.arq{display:grid;gap:10px;justify-items:start;border:1.5px dashed rgba(45,10,39,.3);border-radius:16px;padding:18px;background:#fff}
+.arq p{font-size:14px;color:var(--suave)}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:999px;font:700 16px Inter,sans-serif;border:0;cursor:pointer;text-decoration:none;text-align:center}
+.bt svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bt.lima{background:var(--lima);color:var(--ameixa)}
+.bt.esc{background:var(--ameixa);color:var(--creme)}
+.bt.contorno{background:#fff;color:var(--ameixa);border:1.5px solid var(--ameixa);min-height:48px}
+.cartao form>.bt{width:100%}
+.status{font-size:15px;font-weight:600;min-height:1.5em}.status:empty{display:none}
+.aviso{font-size:14px;color:var(--suave)}
+:focus-visible{outline:2px solid var(--ameixa);outline-offset:3px}.hero :focus-visible{outline-color:var(--lima)}
+.ok{background:var(--lima);border-radius:20px;padding:22px;display:grid;gap:12px}
+.ok .t{font-family:var(--disp);font-weight:900;font-size:28px;letter-spacing:-.02em;line-height:1.05}
+.ok .l{background:#fff;border-radius:12px;padding:12px 14px;word-break:break-all;font-weight:700}
+.ok .l a{color:var(--ameixa)}
+.ok .bt{width:100%}
+.minhas{background:#fff;border:1px solid var(--linha);border-radius:16px;padding:14px 16px;display:grid;gap:6px}
+.minhas b{font-size:15px}.minhas ul{list-style:none;display:grid;gap:2px}
+.minhas a{color:var(--ameixa);font-weight:600;display:inline-flex;min-height:36px;align-items:center}
+.como{padding:64px 0 24px}
+.como h2{font-family:var(--disp);font-weight:900;font-size:clamp(30px,4vw,44px);letter-spacing:-.04em;line-height:1}
+.como h2 em{color:#8A3FD1;font-weight:400}
+.grade{display:grid;gap:14px;margin-top:28px}
+@media(min-width:760px){.grade{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1040px){.grade{grid-template-columns:repeat(4,1fr)}}
+.grade div{background:#fff;border:1px solid var(--linha);border-radius:20px;padding:20px;display:grid;gap:6px;align-content:start}
+.grade b{font-size:17px;line-height:1.25}.grade p{font-size:15px;color:var(--texto)}
+.grade i{font-style:normal;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--lima);font:900 18px var(--disp);margin-bottom:6px}
+.miudo{font-size:13px;color:var(--suave);padding:24px 20px 48px;max-width:1120px;margin:0 auto}
+.miudo a{color:var(--ameixa)}
+.oculto{display:none!important}
+@media (prefers-reduced-motion:no-preference){.palco{animation:entra .5s ease-out}@keyframes entra{from{opacity:0;transform:translateY(8px)}}}
+
+.hero{min-height:100vh;min-height:100dvh}
+.passos li.feito:before{content:"✓"}
+.passos li.feito span{color:var(--creme)}
+.passos li.agora:before{background:transparent;color:var(--lima);box-shadow:inset 0 0 0 2px var(--lima)}
+.cartao .owl-g{width:96px}
+.cartao p{color:var(--texto)}
+.cartao .acoes{display:grid;gap:10px}
+.cartao .acoes .bt{width:100%}
+.lk{background:#fff;border:1.5px solid rgba(45,10,39,.18);border-radius:14px;padding:13px 15px;word-break:break-all;font-weight:700;font-size:15px}
+.oculto{display:none!important}
+</style></head><body>
+<header class="hero"><div class="in">
+<div class="barra"><a class="marca" href="/"><span class="owl"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="200 190 700 820"><path d="M262 600 Q200 760 300 900 Q330 760 300 600 Z M818 600 Q880 760 780 900 Q750 760 780 600 Z" fill="#D49BF0"/><path d="M300 430 L290 210 L430 320 Q540 290 650 320 L790 210 L780 430 Q850 560 830 740 Q800 960 540 990 Q280 960 250 740 Q230 560 300 430 Z" fill="#E9B8FF"/><path d="M470 790 l35 28 l35 -28 M575 790 l35 28 l35 -28 M420 860 l35 28 l35 -28 M525 860 l35 28 l35 -28 M630 860 l35 28 l35 -28" fill="none" stroke="#2D0A27" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="430" cy="520" r="125" fill="#F6F1E9"/><circle cx="650" cy="520" r="125" fill="#F6F1E9"/><circle cx="440" cy="520" r="88" fill="#D4EE1A"/><circle cx="660" cy="520" r="88" fill="#D4EE1A"/><circle cx="452" cy="515" r="52" fill="#2D0A27"/><circle cx="672" cy="515" r="52" fill="#2D0A27"/><circle cx="470" cy="494" r="16" fill="#FFFFFF"/><circle cx="692" cy="492" r="18" fill="#FFFFFF"/><path d="M330 378 L498 418 M750 378 L582 418" stroke="#2D0A27" stroke-width="24" stroke-linecap="round"/><path d="M505 615 L575 615 L540 690 Z" fill="#2D0A27"/><circle cx="660" cy="520" r="142" fill="none" stroke="#D4EE1A" stroke-width="26"/><path d="M762 622 L880 750" stroke="#D4EE1A" stroke-width="42" stroke-linecap="round"/></svg></span>Vigia <em>de</em> Preço</a><a class="voltar" href="/" data-voltar>← Ver os achados</a></div>
+<div class="palco">
+<div id="lista" class="oculto"><h1>Sua lista está <em>a caminho</em></h1>
+<p class="intro">Recebi sua lista. A comparação aparece neste endereço na próxima atualização do site, por volta das 12h e das 22h (horário de Brasília). Os preços chegam em até 1 dia.</p>
+<ol class="passos"><li class="feito"><span><b>Lista recebida</b></span></li><li class="agora"><span><b>A coruja separa os itens</b> e pesquisa cada um nas lojas</span></li><li><span><b>A comparação aparece aqui</b>: a loja mais barata e o carrinho montado</span></li></ol></div>
+<div id="minha" class="oculto"><h1>Sua página está <em>a caminho</em></h1>
+<p class="intro">Recebi sua sugestão. A página com os seus pedidos fica pronta neste endereço na próxima atualização do site, por volta das 12h e das 22h (horário de Brasília).</p>
+<ol class="passos"><li class="feito"><span><b>Sugestão recebida</b></span></li><li class="agora"><span><b>A coruja confere</b> o produto e começa a vigiar</span></li><li><span><b>Seus pedidos aparecem aqui</b>, com o preço de cada um</span></li></ol></div>
+<div id="outra"><h1>Página <em>não encontrada</em></h1>
+<p class="intro">Este endereço não existe ou saiu do ar. As ofertas mudam ao longo do dia.</p></div>
+<div class="cartao">
+<div class="owl-g"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="200 190 700 820"><path d="M262 600 Q200 760 300 900 Q330 760 300 600 Z M818 600 Q880 760 780 900 Q750 760 780 600 Z" fill="#D49BF0"/><path d="M300 430 L290 210 L430 320 Q540 290 650 320 L790 210 L780 430 Q850 560 830 740 Q800 960 540 990 Q280 960 250 740 Q230 560 300 430 Z" fill="#E9B8FF"/><path d="M470 790 l35 28 l35 -28 M575 790 l35 28 l35 -28 M420 860 l35 28 l35 -28 M525 860 l35 28 l35 -28 M630 860 l35 28 l35 -28" fill="none" stroke="#2D0A27" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="430" cy="520" r="125" fill="#F6F1E9"/><circle cx="650" cy="520" r="125" fill="#F6F1E9"/><circle cx="440" cy="520" r="88" fill="#D4EE1A"/><circle cx="660" cy="520" r="88" fill="#D4EE1A"/><circle cx="452" cy="515" r="52" fill="#2D0A27"/><circle cx="672" cy="515" r="52" fill="#2D0A27"/><circle cx="470" cy="494" r="16" fill="#FFFFFF"/><circle cx="692" cy="492" r="18" fill="#FFFFFF"/><path d="M330 378 L498 418 M750 378 L582 418" stroke="#2D0A27" stroke-width="24" stroke-linecap="round"/><path d="M505 615 L575 615 L540 690 Z" fill="#2D0A27"/><g transform="rotate(-16 770 850)"><rect x="690" y="790" width="170" height="110" rx="20" fill="#D4EE1A"/><circle cx="716" cy="845" r="11" fill="#2D0A27"/><text x="800" y="878" font-family="Inter,Arial,sans-serif" font-weight="900" font-size="78" text-anchor="middle" fill="#2D0A27">%</text></g></svg></div>
+<div id="c-link" class="oculto" style="display:grid;gap:12px"><h2>Guarde este link</h2>
+<p class="lk" id="end"></p>
+<div class="acoes"><button class="bt esc" type="button" data-copiar>Copiar link</button>
+<p class="status" data-status role="status" aria-live="polite"></p></div>
+<p>Volte depois desse horário. O link não tem seu nome e é a única forma de entrar.</p>
+<div class="acoes"><a class="bt contorno" href="/" data-outro>Ver os achados</a></div></div>
+<div id="c-outra" style="display:grid;gap:12px"><h2>Volte para os achados</h2>
+<p>Só entra lá o que a coruja vigiou e viu cair de verdade.</p>
+<div class="acoes"><a class="bt lima" href="/">Ver os achados de agora</a><a class="bt contorno" href="/lista-escolar/">Comparar minha lista escolar</a></div></div>
+</div></div></div></header>
+<script>(function(){var p=location.pathname,l=p.match(/^\/lista\/([a-z2-9]{10})\/?$/),m=p.match(/^\/minha\/([a-z2-9]{10})\/?$/);if(!l&&!m)return;
+var $=function(s){return document.getElementById(s)};$("outra").classList.add("oculto");$("c-outra").classList.add("oculto");$("c-link").classList.remove("oculto");
+$(l?"lista":"minha").classList.remove("oculto");var url=location.host+(l?"/lista/"+l[1]:"/minha/"+m[1])+"/";$("end").textContent=url;
+document.title=(l?"Sua lista está a caminho":"Sua página está a caminho")+" · Achados da Coruja";
+if(l){var o=document.querySelector("[data-outro]");o.href="/lista-escolar/";o.textContent="Mandar outra lista";var v=document.querySelector("[data-voltar]");v.href="/lista-escolar/";v.textContent="← Lista escolar"}
+var st=document.querySelector("[data-status]");document.querySelector("[data-copiar]").onclick=function(){var t="https://"+url;
+(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){st.textContent="Link copiado. Guarde: é a única forma de voltar aqui."},function(){st.textContent="Não deu para copiar sozinho. Copie o link acima."})}})()</script></body></html>
