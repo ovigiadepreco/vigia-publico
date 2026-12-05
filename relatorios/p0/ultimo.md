@@ -1,4 +1,4 @@
-# P0 · rodada da manhã de 04/12/2026 às 08h41 (Brasília)
+# P0 · rodada da noite de 04/12/2026 às 21h42 (Brasília)
 
 _Rodada agendada: conta para as 3 rodadas seguidas._
 
@@ -41,7 +41,7 @@ Robô identificado (`Mozilla/5.0 (compatible; VigiaDePrecoBot/0.1; +https://gith
 | Amo Beleza | conferir | R$ 224,90 | R$ 302,00 | API pública VTEX |
 | Wella (site oficial) | conferir | R$ 239,00 | R$ 151,90 | API pública VTEX (2 variações; usada: Óleo Wella Professionals Ultimate Luxe Oil 100ml) |
 | Britânia (site oficial) | certo | R$ 99,90 | R$ 99,90 | API pública VTEX |
-| The North Face (site oficial) | conferir | R$ 599,00 | R$ 449,00 | API pública VTEX (4 variações; usada: M) |
+| The North Face (site oficial) | certo | R$ 499,00 | R$ 449,00 | API pública VTEX (4 variações; usada: M) |
 | Osklen (site oficial) | certo | R$ 647,00 | R$ 647,00 | API pública VTEX (3 variações; usada: Canvas ag sneaker masc - areia - 42) |
 | Insider (site oficial) | conferir | R$ 494,00 | R$ 409,45 | Shopify (.js público) |
 | Becava (site oficial) | certo | R$ 172,00 | R$ 172,00 | Shopify (.js público) |
@@ -50,9 +50,9 @@ Robô identificado (`Mozilla/5.0 (compatible; VigiaDePrecoBot/0.1; +https://gith
 
 | Loja | Resultado | Produto | Preço lido | Referência | Como leu / por que falhou |
 | --- | --- | --- | --- | --- | --- |
-| Amazon.com.br | conferir | L'Oréal Absolut Repair Óleo 10 em 1 90 ml | R$ 176,90 | R$ 129,90 | página da Amazon (preços na página: 176.90, 176.90, 176.90, 180.99, 247.90, 15799.00, 9890.00, 20699.00) |
+| Amazon.com.br | conferir | L'Oréal Absolut Repair Óleo 10 em 1 90 ml | R$ 176,90 | R$ 129,90 | página da Amazon (preços na página: 176.90, 176.90, 176.90, 180.99, 247.90) |
 | Amazon.com.br | conferir | Neutrogena Sun Fresh FPS 70 200 ml | R$ 72,02 | R$ 53,71 | página da Amazon (preços na página: 72.02, 360.10, 72.02, 72.02, 68.42, 342.10, 342.10, 72.02) |
-| Amazon.com.br | certo | Samsung Galaxy S25 FE 256 GB | R$ 3.499,20 | R$ 3.499,20 | página da Amazon (preços na página: 3499.20, 3888.00, 3888.00, 3888.00, 5499.00, 3888.00, 24.90, 1965.00) |
+| Amazon.com.br | certo | Samsung Galaxy S25 FE 256 GB | R$ 3.499,20 | R$ 3.499,20 | página da Amazon (preços na página: 3499.20, 3888.00, 3888.00, 3076.42, 3888.00, 3888.00, 3076.42, 5499.00) |
 | Mercado Livre | sem preço | Samsung Galaxy S25 FE 256 GB | — | — | pediu login |
 | Mercado Livre (API sem token) | falhou | `/products/MLB66267122` | — | — | recusado (HTTP 401) |
 | Mercado Livre (API sem token) | falhou | `/products/MLB66267122/items` | — | — | recusado (HTTP 403) |
