@@ -282,7 +282,12 @@ const card=(p,i)=>{const d=dif(p),tem=p.hoje!=null;const chip=p.recorde?'<span c
  ${ls?`<p class="sec">Comparar ${p.lojas.length==1?"a loja":"as "+p.lojas.length+" lojas"}</p><table><thead><tr><th>Loja</th><th class="n">Preço hoje</th><th class="n"><span hidden>Link</span></th></tr></thead><tbody>${ls}</tbody></table>`:""}
  <p class="nota">${p.conferido?"Conferido em "+esc(p.conferido)+". ":""}Preço à vista, sem frete; vale o preço na loja na hora da compra. Lojas sem o produto ou esgotadas não aparecem.</p></article>`};
 const P=D.itens;
-document.getElementById("lista").innerHTML=P.map(lin).join("");
+const dom=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return""}};
+let PEND=[];try{const ls=JSON.parse(localStorage.getItem("coruja.pedidos")||"[]");const C=new Set(D.links||[]);
+ PEND=ls.filter(x=>x&&x.l&&!C.has(x.l));localStorage.setItem("coruja.pedidos",JSON.stringify(PEND))}catch(e){}
+const novo=x=>`<li><div class="lin parada"><span class="ft tr">${LUPA}</span><span class="meio"><span class="nm">${esc(x.p||("Produto da "+dom(x.l)))}</span><span class="mv">Pedido recebido. A coruja começa a vigiar e o preço aparece aqui na próxima atualização, por volta das 12h ou das 22h.</span><span class="pl"><span class="pos it">Primeira conferência em breve</span></span></span></div></li>`;
+document.getElementById("lista").innerHTML=PEND.map(novo).join("")+P.map(lin).join("");
+if(PEND.length){const t=document.querySelector("[data-total]"),v=document.querySelector("[data-vig]");if(t){t.textContent=P.length+PEND.length;t.nextElementSibling.textContent="pedidos"}if(v)v.textContent=+v.textContent+PEND.length}
 const desenha=f=>{const p=P[+f.dataset.i],s=f.querySelector("svg"),W=f.clientWidth,H=f.clientHeight;if(!W)return;
  const pts=p.serie.map((x,i)=>[i,x.preco]).filter(x=>x[1]!=null),vs=pts.map(x=>x[1]).concat(p.media?[p.media]:[]);
  const lo=Math.min(...vs)*0.95,hi=Math.max(...vs)*1.03,pl=8,pr=8,pt=10,pb=22,n=p.serie.length,x=i=>pl+i*(W-pl-pr)/(n-1),y=v=>pt+(hi-v)/(hi-lo||1)*(H-pt-pb);
@@ -303,15 +308,15 @@ document.querySelectorAll("[data-copiar]").forEach(b=>b.addEventListener("click"
 }"""
 
 
-def pagina(codigo, itens, agora):
+def pagina(codigo, itens, agora, links=()):
     from gerar_site import BRT, OWL, OWL_LUPA
     atual = agora.astimezone(BRT).strftime("%d/%m às %Hh%M")
     vig = [p for p in itens if p["estado"] in ("vigiando", "pausado", "aguardando")]
     promo = sum(1 for p in vig if p.get("promo") or p.get("recorde"))
-    nums = (f'<div class="nums"><div><b>{len(itens)}</b><span>{"pedido" if len(itens) == 1 else "pedidos"}</span></div>'
-            f'<div><b>{len(vig)}</b><span>vigiando</span></div>'
+    nums = (f'<div class="nums"><div><b data-total>{len(itens)}</b><span>{"pedido" if len(itens) == 1 else "pedidos"}</span></div>'
+            f'<div><b data-vig>{len(vig)}</b><span>vigiando</span></div>'
             f'<div><b class="l">{promo}</b><span>em promoção agora</span></div></div>')
-    dados = json.dumps({"codigo": codigo, "itens": itens}, ensure_ascii=False).replace("<", "\\u003c")
+    dados = json.dumps({"codigo": codigo, "itens": itens, "links": list(links)}, ensure_ascii=False).replace("<", "\\u003c")
     favicon = "data:image/svg+xml," + OWL.replace('aria-hidden="true" ', "").replace("#", "%23").replace('"', "'")
     return f"""<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -337,10 +342,23 @@ def pagina(codigo, itens, agora):
 """
 
 
+def links_por_codigo(dados):
+    """Links (como o visitante colou) das sugestões de cada código. A página usa para saber quais pedidos guardados no
+    navegador ainda não chegaram (05/12/2026: o pedido aparece na hora, sem esperar a atualização do site)."""
+    out = {}
+    for s in (dados or {}).get("sugestoes") or []:
+        sd = s.get("data") or {}
+        cod = str(sd.get("codigo") or "").strip().lower()
+        if CODIGO.match(cod) and sd.get("link"):
+            out.setdefault(cod, []).append(str(sd["link"]).strip()[:500])
+    return out
+
+
 def gerar_areas(dados, saida, agora, fotos=None):
     """Escreve saida/minha/<código>/index.html (com noindex; sem robots.txt, para não anunciar a pasta). `fotos` = {itemId: "nome do arquivo em fotos/"}.
     Apaga as pastas de códigos que não existem mais. Devolve a lista de códigos gerados."""
     areas = montar(dados or {}, agora)
+    links = links_por_codigo(dados)
     base = Path(saida) / "minha"
     base.mkdir(parents=True, exist_ok=True)
     for cod, itens in areas.items():
@@ -349,7 +367,7 @@ def gerar_areas(dados, saida, agora, fotos=None):
                 p["foto"] = "../../fotos/" + fotos[p["id"]]
         d = base / cod
         d.mkdir(exist_ok=True)
-        (d / "index.html").write_text(pagina(cod, itens, agora), encoding="utf-8")
+        (d / "index.html").write_text(pagina(cod, itens, agora, links.get(cod, [])), encoding="utf-8")
     for d in base.iterdir():
         if d.is_dir() and d.name not in areas:
             for f in d.iterdir():
