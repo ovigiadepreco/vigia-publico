@@ -1,4 +1,4 @@
-# P0 · rodada da noite de 05/12/2026 às 21h27 (Brasília)
+# P0 · rodada da manhã de 06/12/2026 às 08h32 (Brasília)
 
 _Rodada agendada: conta para as 3 rodadas seguidas._
 
@@ -43,14 +43,14 @@ Robô identificado (`Mozilla/5.0 (compatible; VigiaDePrecoBot/0.1; +https://gith
 | Britânia (site oficial) | certo | R$ 99,90 | R$ 99,90 | API pública VTEX |
 | The North Face (site oficial) | certo | R$ 499,00 | R$ 449,00 | API pública VTEX (4 variações; usada: M) |
 | Osklen (site oficial) | certo | R$ 647,00 | R$ 647,00 | API pública VTEX (3 variações; usada: Canvas ag sneaker masc - areia - 42) |
-| Insider (site oficial) | certo | R$ 451,00 | R$ 409,45 | Shopify (.js público) |
+| Insider (site oficial) | conferir | R$ 494,00 | R$ 409,45 | Shopify (.js público) |
 | Becava (site oficial) | certo | R$ 172,00 | R$ 172,00 | Shopify (.js público) |
 
 ## Amazon e Mercado Livre (sem API)
 
 | Loja | Resultado | Produto | Preço lido | Referência | Como leu / por que falhou |
 | --- | --- | --- | --- | --- | --- |
-| Amazon.com.br | conferir | L'Oréal Absolut Repair Óleo 10 em 1 90 ml | R$ 149,90 | R$ 129,90 | página da Amazon (preços na página: 149.90, 149.90, 149.90, 149.90, 247.90) |
+| Amazon.com.br | conferir | L'Oréal Absolut Repair Óleo 10 em 1 90 ml | R$ 149,90 | R$ 129,90 | página da Amazon (preços na página: 149.90, 149.90, 149.90, 149.90, 247.90, 15799.00, 9611.00, 23699.00) |
 | Amazon.com.br | conferir | Neutrogena Sun Fresh FPS 70 200 ml | R$ 70,44 | R$ 53,71 | página da Amazon (preços na página: 70.44, 352.20, 70.44, 70.44, 66.92, 334.60, 334.60, 70.44) |
 | Amazon.com.br | certo | Samsung Galaxy S25 FE 256 GB | R$ 3.499,20 | R$ 3.499,20 | página da Amazon (preços na página: 3499.20, 3888.00, 3888.00, 3076.42, 3888.00, 3888.00, 3076.42, 5499.00) |
 | Mercado Livre | sem preço | Samsung Galaxy S25 FE 256 GB | — | — | pediu login |
