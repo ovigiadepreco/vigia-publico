@@ -437,7 +437,7 @@ function pintaOrc(){const el=document.getElementById("orc-lista");if(!el)return;
  fi.addEventListener("change",async()=>{const a=fi.files&&fi.files[0];fi.value="";if(!a)return;fs.textContent="Lendo o arquivo…";
   try{const r=await escLerArquivo(a);if(r.erro){fs.textContent=r.erro.replace("da lista","do orçamento");return}
    if(r.fotos||!r.texto){fs.textContent="Este PDF é uma imagem digitalizada e não dá para ler aqui. Coloque o arquivo no Google Drive e cole o link em “Foto ou link”.";return}
-   tx.value=r.texto.slice(0,12000);mostra("colar");st.textContent="Li o arquivo. Confira o texto abaixo e mande.";tx.focus()}catch(e){fs.textContent="Não deu para ler o arquivo. Tente de novo ou cole o texto."}});
+   tx.value=r.texto.slice(0,12000);mostra("colar");fs.textContent="";const dc=f.querySelector('[data-op="colar"] .dica');if(dc)dc.textContent="Li o arquivo "+a.name+": o texto está abaixo, uma linha por item. Confira e toque em “Mandar o orçamento pra coruja”.";st.textContent="";tx.focus()}catch(e){fs.textContent="Não deu para ler o arquivo. Tente de novo ou cole o texto."}});
  f.addEventListener("submit",ev=>{ev.preventDefault();const loja=lj.value.trim().replace(/\s+/g," ").slice(0,60);
   if(loja.length<2){st.textContent="Escreva o nome da loja.";lj.focus();return}
   if(modo==="link"){const u=nuvem(lk.value);if(!u){st.textContent="Cole um link do Google Drive, OneDrive, Dropbox ou iCloud.";lk.focus();return}lk.value=u;tx.value=""}

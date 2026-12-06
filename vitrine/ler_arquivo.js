@@ -118,12 +118,21 @@ async function escLerPdf(buf){
 }
 const ESC_WIN = {0x80: '€', 0x91: '‘', 0x92: '’', 0x93: '“', 0x94: '”', 0x95: '•', 0x96: '–', 0x97: '—', 0x85: '…'};
 function escTextoPdf(c, fontes){
-  let out = '', fonte = {map: null, tam: 1}, ultY = null, i = 0; const pilha = [];
+  // 06/12/2026: lê a posição de cada texto (Td, TD, Tm, T*, cm) e monta as linhas pela altura na página, da esquerda para a
+  // direita. Assim a tabela de um orçamento ou lista feita em sistema de loja (cada célula num BT/ET) sai linha a linha, não célula a célula.
+  let fonte = {map: null, tam: 1}, i = 0, TL = 0, ctm = [1, 0, 0, 1, 0, 0], tm = [1, 0, 0, 1, 0, 0], tlm = [1, 0, 0, 1, 0, 0], cur = null, ord = 0;
+  const pilha = [], pilhaG = [], frags = [];
   const dec = bytes => {
     if (!fonte.map){ if (fonte.tam === 2) return ''; return bytes.replace(/[\x00-\x1f]/g, '').replace(/[\x80-\x9f]/g, ch => ESC_WIN[ch.charCodeAt(0)] || ''); }
     let r = ''; for (let k = 0; k + fonte.tam <= bytes.length; k += fonte.tam){ let code = 0; for (let j = 0; j < fonte.tam; j++) code = code * 256 + bytes.charCodeAt(k + j); r += fonte.map.get(code) || ''; } return r;
   };
-  const linha = () => { if (out && !out.endsWith('\n')) out += '\n'; };
+  const mult = (m, n) => [m[0] * n[0] + m[1] * n[2], m[0] * n[1] + m[1] * n[3], m[2] * n[0] + m[3] * n[2], m[2] * n[1] + m[3] * n[3], m[4] * n[0] + m[5] * n[2] + n[4], m[4] * n[1] + m[5] * n[3] + n[5]];
+  const escreve = s => {
+    if (!s) return;
+    if (!cur){ const m = mult(tm, ctm); cur = {x: m[4], y: m[5], t: '', o: ord++}; frags.push(cur); }
+    cur.t += s;
+  };
+  const move = (tx, ty) => { tlm = mult([1, 0, 0, 1, tx, ty], tlm); tm = tlm.slice(); cur = null; };
   const lerStr = () => { // depois de '('
     let r = '', prof = 1; i++;
     while (i < c.length){
@@ -149,19 +158,33 @@ function escTextoPdf(c, fontes){
     let j = i; while (j < c.length && !/[\s\/\[\]<>()%{}]/.test(c[j])) j++; if (j === i) j++;
     const tok = c.slice(i, j); i = j;
     if (/^[-+.\d]/.test(tok)){ pilha.push({v: +tok}); continue; }
-    const arg = k => pilha[pilha.length - k] || {};
+    const arg = k => pilha[pilha.length - k] || {}, num = k => +arg(k).v || 0;
     switch (tok){
       case 'BI': { const z = c.indexOf('EI', i); i = z < 0 ? c.length : z + 2; break; }
+      case 'q': pilhaG.push(ctm.slice()); break;
+      case 'Q': if (pilhaG.length) ctm = pilhaG.pop(); cur = null; break;
+      case 'cm': ctm = mult([num(6), num(5), num(4), num(3), num(2), num(1)], ctm); cur = null; break;
+      case 'BT': tm = [1, 0, 0, 1, 0, 0]; tlm = tm.slice(); cur = null; break;
+      case 'ET': cur = null; break;
       case 'Tf': fonte = fontes.get(arg(2).n) || {map: null, tam: 1}; break;
-      case 'Tj': out += dec(arg(1).s || ''); break;
-      case "'": case '"': linha(); out += dec(arg(1).s || ''); break;
-      case 'TJ': for (const x of arg(1).a || []){ if (x.s != null) out += dec(x.s); else if (x.v < -180 && !out.endsWith(' ')) out += ' '; } break;
-      case 'T*': linha(); break;
-      case 'Td': case 'TD': if (Math.abs(arg(1).v || 0) > 0.5) linha(); else if ((arg(2).v || 0) > 1 && !out.endsWith(' ') && !out.endsWith('\n')) out += ' '; break;
-      case 'Tm': { const y = arg(1).v; if (ultY != null && Math.abs(y - ultY) > 0.5) linha(); else if (ultY != null && !out.endsWith(' ')) out += ' '; ultY = y; break; }
-      case 'ET': if (!out.endsWith(' ') && !out.endsWith('\n')) out += ' '; break;
+      case 'TL': TL = num(1); break;
+      case 'Td': move(num(2), num(1)); break;
+      case 'TD': TL = -num(1); move(num(2), num(1)); break;
+      case 'Tm': tlm = [num(6), num(5), num(4), num(3), num(2), num(1)]; tm = tlm.slice(); cur = null; break;
+      case 'T*': move(0, -TL); break;
+      case 'Tj': escreve(dec(arg(1).s || '')); break;
+      case "'": case '"': move(0, -TL); escreve(dec(arg(1).s || '')); break;
+      case 'TJ': for (const x of arg(1).a || []){ if (x.s != null) escreve(dec(x.s)); else if (x.v < -180 && cur && !cur.t.endsWith(' ')) cur.t += ' '; } break;
     }
     pilha.length = 0;
+  }
+  // linhas: textos na mesma altura (folga de 3 pontos), de cima para baixo; na linha, da esquerda para a direita
+  const fs = frags.filter(f => f.t.trim()).sort((a, b) => b.y - a.y || a.o - b.o), linhas = [];
+  for (const f of fs){ const l = linhas[linhas.length - 1]; if (l && Math.abs(l.y - f.y) <= 3) l.fs.push(f); else linhas.push({y: f.y, fs: [f]}); }
+  let out = '', ant = null;
+  for (const l of linhas){
+    if (ant != null && ant - l.y > 30) out += '\n';   // espaço grande entre blocos vira linha em branco
+    out += l.fs.sort((a, b) => a.x - b.x || a.o - b.o).map(f => f.t.trim()).join(' ').replace(/ {2,}/g, ' ').trim() + '\n'; ant = l.y;
   }
   return out;
 }
