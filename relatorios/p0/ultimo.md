@@ -1,4 +1,4 @@
-# P0 · rodada da noite de 06/12/2026 às 21h28 (Brasília)
+# P0 · rodada da manhã de 07/12/2026 às 08h41 (Brasília)
 
 _Rodada agendada: conta para as 3 rodadas seguidas._
 
@@ -26,9 +26,9 @@ Robô identificado (`Mozilla/5.0 (compatible; VigiaDePrecoBot/0.1; +https://gith
 | Pague Menos | certo | La Roche-Posay Hyalu B5 Olhos 15 ml | R$ 220,99 | R$ 220,99 | +0,0% | API pública VTEX |
 | Panvel | sem preço | Neostrata Minesol Oil Control FPS 70 40 g | — | R$ 67,90 | — | recusado (HTTP 403) |
 | Panvel | sem preço | Bioré Óleo Demaquilante 150 ml | — | R$ 55,99 | — | recusado (HTTP 403) |
-| Época Cosméticos | sem preço | L'Oréal Absolut Repair Molecular Leave-in 100 ml | — | R$ 245,00 | — | recusado (HTTP 429) |
+| Época Cosméticos | certo | L'Oréal Absolut Repair Molecular Leave-in 100 ml | R$ 227,47 | R$ 245,00 | -7,2% | metatag de preço |
 | Época Cosméticos | sem preço | L'Oréal Absolut Repair Óleo 10 em 1 90 ml | — | R$ 182,30 | — | recusado (HTTP 429) |
-| KaBuM! | certo | Samsung Galaxy S25 FE 256 GB | R$ 3.779,10 | R$ 3.779,10 | +0,0% | dados estruturados (JSON-LD) |
+| KaBuM! | certo | Samsung Galaxy S25 FE 256 GB | R$ 3.599,00 | R$ 3.779,10 | -4,8% | dados estruturados (JSON-LD) |
 | Centauro | sem preço | Tênis Osklen Arpx Straps | — | R$ 554,30 | — | recusado (HTTP 403) |
 | Casas Bahia | sem preço | Escova Secadora Britânia BEC02PR | — | R$ 89,91 | — | recusado (HTTP 403) |
 | Casas Bahia | sem preço | L'Oréal Absolut Repair Óleo 10 em 1 90 ml | — | R$ 217,41 | — | recusado (HTTP 403) |
@@ -43,16 +43,16 @@ Robô identificado (`Mozilla/5.0 (compatible; VigiaDePrecoBot/0.1; +https://gith
 | Britânia (site oficial) | certo | R$ 99,90 | R$ 99,90 | API pública VTEX |
 | The North Face (site oficial) | certo | R$ 499,00 | R$ 449,00 | API pública VTEX (4 variações; usada: M) |
 | Osklen (site oficial) | certo | R$ 647,00 | R$ 647,00 | API pública VTEX (3 variações; usada: Canvas ag sneaker masc - areia - 42) |
-| Insider (site oficial) | conferir | R$ 494,00 | R$ 409,45 | Shopify (.js público) |
+| Insider (site oficial) | conferir | R$ 569,00 | R$ 409,45 | Shopify (.js público) |
 | Becava (site oficial) | certo | R$ 172,00 | R$ 172,00 | Shopify (.js público) |
 
 ## Amazon e Mercado Livre (sem API)
 
 | Loja | Resultado | Produto | Preço lido | Referência | Como leu / por que falhou |
 | --- | --- | --- | --- | --- | --- |
-| Amazon.com.br | conferir | L'Oréal Absolut Repair Óleo 10 em 1 90 ml | R$ 149,90 | R$ 129,90 | página da Amazon (preços na página: 149.90, 149.90, 149.90, 149.90, 247.90, 15799.00, 9611.00, 23699.00) |
-| Amazon.com.br | conferir | Neutrogena Sun Fresh FPS 70 200 ml | R$ 70,44 | R$ 53,71 | página da Amazon (preços na página: 70.44, 352.20, 70.44, 70.44, 66.92, 334.60, 334.60, 70.44) |
-| Amazon.com.br | certo | Samsung Galaxy S25 FE 256 GB | R$ 3.499,20 | R$ 3.499,20 | página da Amazon (preços na página: 3499.20, 3888.00, 3888.00, 3076.42, 3888.00, 3888.00, 3076.42, 5499.00) |
+| Amazon.com.br | sem preço | L'Oréal Absolut Repair Óleo 10 em 1 90 ml | — | R$ 129,90 | recusado (HTTP 503) |
+| Amazon.com.br | sem preço | Neutrogena Sun Fresh FPS 70 200 ml | — | R$ 53,71 | recusado (HTTP 503) |
+| Amazon.com.br | sem preço | Samsung Galaxy S25 FE 256 GB | — | R$ 3.499,20 | recusado (HTTP 503) |
 | Mercado Livre | sem preço | Samsung Galaxy S25 FE 256 GB | — | — | pediu login |
 | Mercado Livre (API sem token) | falhou | `/products/MLB66267122` | — | — | recusado (HTTP 401) |
 | Mercado Livre (API sem token) | falhou | `/products/MLB66267122/items` | — | — | recusado (HTTP 403) |
