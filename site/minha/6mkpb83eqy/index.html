@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seus pedidos · Achados da Coruja</title><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1E0619"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='200 190 700 820'><path d='M262 600 Q200 760 300 900 Q330 760 300 600 Z M818 600 Q880 760 780 900 Q750 760 780 600 Z' fill='%234A1A42'/><path d='M300 430 L290 210 L430 320 Q540 290 650 320 L790 210 L780 430 Q850 560 830 740 Q800 960 540 990 Q280 960 250 740 Q230 560 300 430 Z' fill='%232D0A27'/><path d='M470 790 l35 28 l35 -28 M575 790 l35 28 l35 -28 M420 860 l35 28 l35 -28 M525 860 l35 28 l35 -28 M630 860 l35 28 l35 -28' fill='none' stroke='%23D4EE1A' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/><circle cx='430' cy='520' r='125' fill='%23F6F1E9'/><circle cx='650' cy='520' r='125' fill='%23F6F1E9'/><circle cx='440' cy='520' r='88' fill='%23E9B8FF'/><circle cx='660' cy='520' r='104' fill='%23E9B8FF'/><circle cx='452' cy='515' r='52' fill='%232D0A27'/><circle cx='672' cy='515' r='62' fill='%232D0A27'/><circle cx='470' cy='494' r='16' fill='%23FFFFFF'/><circle cx='692' cy='492' r='18' fill='%23FFFFFF'/><path d='M330 378 L498 418 M750 378 L582 418' stroke='%23D4EE1A' stroke-width='24' stroke-linecap='round'/><path d='M505 615 L575 615 L540 690 Z' fill='%23E9B8FF'/><circle cx='660' cy='520' r='142' fill='none' stroke='%23F6F1E9' stroke-width='26'/><path d='M762 622 L880 750' stroke='%23F6F1E9' stroke-width='42' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@900&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+:root{--ameixa:#2D0A27;--noite:#1E0619;--lima:#D4EE1A;--lilas:#E9B8FF;--creme:#F6F1E9;--creme2:#EDE4D6;--texto:#4A3A47;--suave:#6E5A69;--claro:#D9CCD5;--linha:rgba(45,10,39,.12);
+--serif:"Fraunces",Georgia,serif;--disp:"Inter Tight",Inter,system-ui,sans-serif}
+html{background:var(--noite)}
+body{font:16px/1.5 Inter,system-ui,sans-serif;color:var(--ameixa);background:var(--creme);overflow-x:clip;-webkit-font-smoothing:antialiased}
+em{font-family:var(--serif);font-style:italic;font-weight:500}
+.in{max-width:880px;margin:0 auto;padding:0 20px}
+.hero{background:var(--noite);color:var(--creme);padding:20px 0 40px}
+.marca{display:inline-flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:900;font-size:20px;letter-spacing:-.03em;color:var(--creme);text-decoration:none}
+.marca em{color:var(--lilas);font-weight:400}.marca .owl{width:44px}.marca svg{width:100%;height:auto;display:block}
+h1{font-family:var(--disp);font-weight:900;font-size:clamp(40px,8vw,64px);line-height:.95;letter-spacing:-.04em;margin-top:28px}
+h1 em{display:block;color:var(--lilas);font-weight:400}
+.intro{color:var(--claro);margin-top:16px;max-width:52ch}
+.nums{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:24px}
+.nums b{display:block;font-family:var(--disp);font-weight:900;font-size:30px;line-height:1}
+.nums b.l{color:var(--lima)}.nums span{font-size:14px;color:var(--claro)}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.bt{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:700 15px Inter,sans-serif;border:0;cursor:pointer;text-decoration:none}
+.bt.lima{background:var(--lima);color:var(--ameixa)}
+.bt.cont{background:transparent;color:var(--creme);border:1px solid rgba(246,241,233,.3)}
+:focus-visible{outline:2px solid var(--ameixa);outline-offset:3px}.hero :focus-visible{outline-color:var(--lima)}
+.linhas{list-style:none;background:#fff;border:1px solid var(--linha);border-radius:20px;overflow:hidden;margin:32px 0 16px}
+.linhas li+li{border-top:1px solid var(--linha)}
+.lin{display:flex;align-items:center;gap:14px;width:100%;min-height:120px;padding:14px 16px;background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+@media(hover:hover){.lin:hover{background:var(--creme)}}.lin:focus-visible{outline-offset:-4px}
+.lin.parada{cursor:default}
+.ft{flex:none;width:92px;height:92px;border-radius:14px;overflow:hidden;background:var(--tom,#F1E3F7);display:grid;place-items:center;position:relative}
+.ft img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}.ft .owl{width:62%;max-width:110px}.ft .owl svg{width:100%;height:auto;display:block}
+.ft.tr{background:transparent;border:1.5px dashed var(--suave)}.ft.tr svg{width:36px;height:36px;stroke:var(--suave);fill:none;stroke-width:1.6}
+.meio{flex:1;display:block}.nm{font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mv{font-size:14px;color:var(--texto);margin-top:2px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lj{display:block;font-size:13px;color:var(--suave);margin-top:4px}
+.pl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:8px}
+.pr{font-family:var(--disp);font-weight:900;font-size:20px;white-space:nowrap}
+.pos{font-size:13px;color:var(--suave);white-space:nowrap}
+.pos.of{background:var(--lima);color:var(--ameixa);font-weight:700;padding:1px 8px;border-radius:6px}
+.pos.rec{background:var(--lilas);color:var(--ameixa);font-weight:700;padding:1px 8px;border-radius:6px}
+.pos.it{font-style:italic}
+.dica-lista{font-size:14px;color:var(--suave)}
+.vazio{background:#fff;border:1px solid var(--linha);border-radius:20px;padding:24px;margin:32px 0 16px}
+dialog{border:0;padding:0;background:transparent;width:min(640px,100%);max-width:100%;max-height:92vh;margin:auto auto 0;color:inherit}
+@media(min-width:700px){dialog{margin:auto}}
+dialog::backdrop{background:rgba(30,6,25,.55)}
+.card{background:#fff;border-radius:20px 20px 0 0;padding:20px;max-height:92vh;overflow:auto}
+@media(min-width:700px){.card{border-radius:20px}}
+.fechar{float:right;width:44px;height:44px;border-radius:50%;border:1px solid var(--linha);background:#fff;font-size:22px;cursor:pointer;margin:-6px -6px 0 8px;color:var(--ameixa)}
+.topo{display:flex;gap:14px;align-items:flex-start}
+@media(max-width:520px){.topo{flex-direction:column}.topo .ft{width:100%;height:160px}}
+.chip{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--creme2);color:var(--texto)}
+.chip.promo{background:var(--lima);color:var(--ameixa)}.chip.rec{background:var(--lilas);color:var(--ameixa)}
+.card h2{font-size:18px;line-height:1.3;margin-top:6px}
+.card .det{font-size:14px;color:var(--suave)}
+.preco{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-top:16px}
+.preco b{font-family:var(--disp);font-weight:900;font-size:32px;letter-spacing:-.02em;white-space:nowrap}
+.preco span{font-size:14px;color:var(--texto)}
+.regua{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.regua div{background:var(--creme);border-radius:12px;padding:10px 12px}
+.regua small{display:block;font-size:13px;color:var(--suave)}.regua strong{font-size:16px;white-space:nowrap}
+@media(max-width:520px){.regua{grid-template-columns:1fr 1fr}.regua div:last-child{grid-column:1/-1}}
+.fig{position:relative;height:170px;margin-top:16px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--suave);margin-top:6px}
+.leg i{display:inline-block;width:14px;height:0;border-top:2px solid var(--ameixa);vertical-align:middle;margin-right:6px}
+.leg i.m{border-top:2px dashed var(--suave)}.leg i.p{width:8px;height:8px;border:0;border-radius:50%;background:#8A3FD1}
+.sec{margin-top:16px;border-top:1px solid var(--linha);padding-top:12px;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:4px}
+th{text-align:left;font-size:13px;color:var(--suave);font-weight:600;padding:6px 0;border-bottom:1px solid var(--linha)}
+td{padding:10px 0;border-bottom:1px solid var(--linha)}td.n,th.n{text-align:right;white-space:nowrap}
+td a{color:var(--ameixa);font-weight:600;display:inline-block;min-height:24px}
+tr.melhor td{font-weight:700}
+.nota{font-size:13px;color:var(--suave);margin-top:10px}
+.aviso{background:var(--creme2);border-radius:16px;padding:16px 18px;font-size:14px;color:var(--texto);margin:16px 0 48px}
+.aviso a{color:var(--ameixa)}
+/* busca (05/12/2026, pedido da usuária): aparece com 6 pedidos ou mais e filtra a lista na hora */
+.busca{position:relative;margin-top:32px}
+.busca svg{position:absolute;left:16px;top:50%;width:20px;height:20px;margin-top:-10px;fill:none;stroke:var(--suave);stroke-width:2;stroke-linecap:round;pointer-events:none}
+.busca input{width:100%;height:44px;border-radius:999px;border:1px solid var(--linha);background:#fff;font:500 16px Inter,system-ui,sans-serif;color:var(--ameixa);padding:0 48px 0 46px;-webkit-appearance:none;appearance:none}
+.busca input::placeholder{color:var(--suave)}.busca input::-webkit-search-cancel-button{display:none}
+.busca input:focus{outline:2px solid var(--ameixa);outline-offset:1px;border-color:transparent}
+.busca .limpa{position:absolute;right:4px;top:4px;width:36px;height:36px;border-radius:50%;border:0;background:var(--creme2);color:var(--ameixa);font-size:20px;line-height:1;cursor:pointer}
+.busca:not(.oculto)~.linhas{margin-top:16px}
+.busca-n{font-size:15px;color:var(--texto);margin-top:12px}.busca-n:empty{display:none}
+.busca-n button{background:none;border:0;font:inherit;font-weight:700;color:var(--ameixa);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px;padding:0 4px}
+.oculto{display:none!important}
+</style></head><body>
+<header class="hero"><div class="in">
+<a class="marca" href="../../"><span class="owl"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="200 190 700 820"><path d="M262 600 Q200 760 300 900 Q330 760 300 600 Z M818 600 Q880 760 780 900 Q750 760 780 600 Z" fill="#D49BF0"/><path d="M300 430 L290 210 L430 320 Q540 290 650 320 L790 210 L780 430 Q850 560 830 740 Q800 960 540 990 Q280 960 250 740 Q230 560 300 430 Z" fill="#E9B8FF"/><path d="M470 790 l35 28 l35 -28 M575 790 l35 28 l35 -28 M420 860 l35 28 l35 -28 M525 860 l35 28 l35 -28 M630 860 l35 28 l35 -28" fill="none" stroke="#2D0A27" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="430" cy="520" r="125" fill="#F6F1E9"/><circle cx="650" cy="520" r="125" fill="#F6F1E9"/><circle cx="440" cy="520" r="88" fill="#D4EE1A"/><circle cx="660" cy="520" r="88" fill="#D4EE1A"/><circle cx="452" cy="515" r="52" fill="#2D0A27"/><circle cx="672" cy="515" r="52" fill="#2D0A27"/><circle cx="470" cy="494" r="16" fill="#FFFFFF"/><circle cx="692" cy="492" r="18" fill="#FFFFFF"/><path d="M330 378 L498 418 M750 378 L582 418" stroke="#2D0A27" stroke-width="24" stroke-linecap="round"/><path d="M505 615 L575 615 L540 690 Z" fill="#2D0A27"/><circle cx="660" cy="520" r="142" fill="none" stroke="#D4EE1A" stroke-width="26"/><path d="M762 622 L880 750" stroke="#D4EE1A" stroke-width="42" stroke-linecap="round"/></svg></span>Vigia <em>de</em> Preço</a>
+<h1>Seus pedidos <em>pra coruja</em></h1>
+<p class="intro">Os produtos que você sugeriu e que eu estou vigiando. Os preços são conferidos duas vezes por dia, sem frete, nas lojas brasileiras que eu acompanho.</p>
+<div class="nums"><div><b data-total>1</b><span>pedido</span></div><div><b data-vig>1</b><span>vigiando</span></div><div><b class="l">0</b><span>em promoção agora</span></div></div>
+<div class="acoes"><button class="bt lima" type="button" data-copiar>Copiar meu link</button><a class="bt cont" href="../../#sugira">Sugerir mais um</a></div>
+</div></header>
+<main class="in"><div class="busca oculto" role="search" data-busca><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><label class="oculto" for="busca">Buscar nos seus pedidos</label><input id="busca" type="search" placeholder="Buscar nos seus pedidos" autocomplete="off" enterkeyhint="search" maxlength="60"><button type="button" class="limpa oculto" data-limpa aria-label="Limpar a busca">×</button></div>
+<p class="busca-n" role="status" aria-live="polite" data-busca-n></p><ul class="linhas" id="lista"></ul>
+<p class="dica-lista">Toque num produto para ver o histórico e comparar as lojas.</p>
+<p class="aviso"><b>Esta página é só sua.</b> Ela não tem seu nome nem contato e não aparece no Google, mas quem tiver o link consegue ver. Atualizada em 07/12 às 11h49. Alguns links podem ser de afiliado. <a href="../../avisos.html">Avisos</a></p>
+<dialog id="folha" aria-label="Detalhe do produto"><div id="det"></div></dialog></main>
+<template id="owl"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="200 190 700 820"><path d="M262 600 Q200 760 300 900 Q330 760 300 600 Z M818 600 Q880 760 780 900 Q750 760 780 600 Z" fill="#4A1A42"/><path d="M300 430 L290 210 L430 320 Q540 290 650 320 L790 210 L780 430 Q850 560 830 740 Q800 960 540 990 Q280 960 250 740 Q230 560 300 430 Z" fill="#2D0A27"/><path d="M470 790 l35 28 l35 -28 M575 790 l35 28 l35 -28 M420 860 l35 28 l35 -28 M525 860 l35 28 l35 -28 M630 860 l35 28 l35 -28" fill="none" stroke="#D4EE1A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="430" cy="520" r="125" fill="#F6F1E9"/><circle cx="650" cy="520" r="125" fill="#F6F1E9"/><circle cx="440" cy="520" r="88" fill="#E9B8FF"/><circle cx="660" cy="520" r="104" fill="#E9B8FF"/><circle cx="452" cy="515" r="52" fill="#2D0A27"/><circle cx="672" cy="515" r="62" fill="#2D0A27"/><circle cx="470" cy="494" r="16" fill="#FFFFFF"/><circle cx="692" cy="492" r="18" fill="#FFFFFF"/><path d="M330 378 L498 418 M750 378 L582 418" stroke="#D4EE1A" stroke-width="24" stroke-linecap="round"/><path d="M505 615 L575 615 L540 690 Z" fill="#E9B8FF"/><circle cx="660" cy="520" r="142" fill="none" stroke="#F6F1E9" stroke-width="26"/><path d="M762 622 L880 750" stroke="#F6F1E9" stroke-width="42" stroke-linecap="round"/></svg></template>
+<script type="application/json" id="dados">{"codigo": "6mkpb83eqy", "itens": [{"id": "imxd7kbae1v9i7o", "estado": "aguardando", "nome": "Trail Pack 20l U 2uf3012", "desc": "", "categoria": "outros", "hoje": null, "media": null, "minimo": null, "promo": false, "recorde": false, "lojas": [], "serie": [{"mes": "jan", "preco": null}, {"mes": "fev", "preco": null}, {"mes": "mar", "preco": null}, {"mes": "abr", "preco": null}, {"mes": "mai", "preco": null}, {"mes": "jun", "preco": null}, {"mes": "jul", "preco": null}, {"mes": "ago", "preco": null}, {"mes": "set", "preco": null}, {"mes": "out", "preco": null}, {"mes": "nov", "preco": null}, {"mes": "dez", "preco": null}], "conferido": "", "foto": "https://images.ctfassets.net/hnk2vsx53n6l/5RsHYsV2qrhA9RLYGKdXdl/8c64f128fefbe54274edaee308043188/6be3c03516d589d17fcc76361198cd960f2fab30.jpg?w=1200&h=630&fit=pad&bg=rgb:ffffff&q=85&fm=webp"}], "links": ["https://www.on.com/pt-br/products/trail-pack-20l-u-2uf3012/unisex/black-accessories-2UF30120553"]}</script>
+<script>{
+const D=JSON.parse(document.getElementById("dados").textContent);
+const brl=v=>"R$ "+v.toFixed(2).replace(".",",").replace(/\B(?=(\d{3})+(?!\d))/g,".");
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const OWL=document.getElementById("owl").innerHTML,LUPA='<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg>';
+const TONS=["#F1E3F7","#EEF4CE","#EAE7F3","#F6E6D8"];
+const ft=(p,i)=>p.foto?`<span class="ft" style="--tom:${TONS[i%4]}"><span class="owl">${OWL}</span><img src="${esc(p.foto)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>`:`<span class="ft" style="--tom:${TONS[i%4]}"><span class="owl">${OWL}</span></span>`;
+const dif=p=>p.hoje&&p.media?Math.round((1-p.hoje/p.media)*100):null;
+const pos=p=>{if(p.estado==="analise")return'<span class="pos it">Em análise</span>';if(p.estado==="recusada")return'<span class="pos it">Não entrou na lista por enquanto</span>';
+ if(p.estado==="pausado")return'<span class="pos">Vigia pausada</span>';if(p.estado==="aguardando")return'<span class="pos it">Primeira conferência em breve</span>';
+ if(p.recorde)return'<span class="pos rec">Menor preço já visto</span>';const d=dif(p);if(d===null)return'<span class="pos">Juntando histórico</span>';
+ return p.promo?`<span class="pos of">−${d}%</span>`:`<span class="pos">${d>=0?d+"% abaixo da média":Math.abs(d)+"% acima da média"}</span>`};
+const lin=(p,i)=>{const sem=p.estado==="analise"||p.estado==="recusada";
+ if(sem)return`<li><div class="lin parada"><span class="ft tr">${LUPA}</span><span class="meio"><span class="nm">${esc(p.nome)}</span><span class="mv">${p.estado==="analise"?"Recebi sua sugestão. Estou procurando o produto exato.":"Agradeço a sugestão. Se eu começar a vigiar, ele aparece aqui."}</span><span class="pl">${pos(p)}</span></span></div></li>`;
+ const tem=p.hoje!=null;
+ return`<li><button class="lin" type="button" data-i="${i}">${ft(p,i)}<span class="meio"><span class="nm">${esc(p.nome)}</span>${p.desc?`<span class="mv">${esc(p.desc)}</span>`:""}<span class="pl">${tem?`<span class="pr">${brl(p.hoje)}</span>`:""}${pos(p)}</span>${tem?`<span class="lj">na ${esc(p.lojas[0].loja)} · ${p.lojas.length} ${p.lojas.length==1?"loja":"lojas"}</span>`:""}</span></button></li>`};
+const card=(p,i)=>{const d=dif(p),tem=p.hoje!=null;const chip=p.recorde?'<span class="chip rec">Menor preço já visto</span>':p.promo?`<span class="chip promo">${d}% abaixo da média</span>`:`<span class="chip">${p.estado==="pausado"?"Vigia pausada":"Vigiando"}</span>`;
+ const ls=p.lojas.map((l,j)=>`<tr class="${j?"":"melhor"}"><td>${esc(l.loja)}</td><td class="n">${brl(l.preco)}</td><td class="n">${l.link?`<a href="${esc(l.link)}" rel="noopener nofollow" target="_blank">Ver ↗</a>`:""}</td></tr>`).join("");
+ const tem12=p.serie.filter(s=>s.preco!=null).length>=2;
+ return`<article class="card"><button class="fechar" type="button" aria-label="Fechar">×</button><div class="topo">${ft(p,i)}<div>${chip}<h2>${esc(p.nome)}</h2>${p.desc?`<p class="det">${esc(p.desc)}</p>`:""}</div></div>
+ ${tem?`<div class="preco"><b>${brl(p.hoje)}</b><span>menor preço hoje, na ${esc(p.lojas[0].loja)}</span></div>`:`<p class="nota">Ainda sem preço conferido nas lojas. A coruja confere duas vezes por dia.</p>`}
+ <div class="regua"><div><small>Média de 12 meses</small><strong>${p.media?brl(p.media):"—"}</strong></div><div><small>Menor já visto</small><strong>${p.minimo?brl(p.minimo):"—"}</strong></div><div><small>Hoje x média</small><strong>${d===null?"—":d>=0?d+"% abaixo":Math.abs(d)+"% acima"}</strong></div></div>
+ ${tem12?`<div class="fig" data-i="${i}" role="img" aria-label="Menor preço de cada mês nos últimos 12 meses"><svg></svg></div><div class="leg"><span><i></i>menor preço de cada mês</span>${p.media?'<span><i class="m"></i>média</span>':""}<span><i class="p"></i>menor do período</span></div>`:'<p class="nota">O gráfico aparece quando houver preço de pelo menos 2 meses.</p>'}
+ ${ls?`<p class="sec">Comparar ${p.lojas.length==1?"a loja":"as "+p.lojas.length+" lojas"}</p><table><thead><tr><th>Loja</th><th class="n">Preço hoje</th><th class="n"><span hidden>Link</span></th></tr></thead><tbody>${ls}</tbody></table>`:""}
+ <p class="nota">${p.conferido?"Conferido em "+esc(p.conferido)+". ":""}Preço à vista, sem frete; vale o preço na loja na hora da compra. Lojas sem o produto ou esgotadas não aparecem.</p></article>`};
+const P=D.itens;
+const dom=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return""}};
+let PEND=[];try{const ls=JSON.parse(localStorage.getItem("coruja.pedidos")||"[]");const C=new Set(D.links||[]);
+ PEND=ls.filter(x=>x&&x.l&&!C.has(x.l));localStorage.setItem("coruja.pedidos",JSON.stringify(PEND))}catch(e){}
+const novo=x=>`<li><div class="lin parada"><span class="ft tr">${LUPA}</span><span class="meio"><span class="nm">${esc(x.p||("Produto da "+dom(x.l)))}</span><span class="mv">Pedido recebido. A coruja começa a vigiar e o preço aparece aqui na próxima atualização, por volta das 12h ou das 22h.</span><span class="pl"><span class="pos it">Primeira conferência em breve</span></span></span></div></li>`;
+document.getElementById("lista").innerHTML=PEND.map(novo).join("")+P.map(lin).join("");
+(function(){const ul=document.getElementById("lista"),lis=[...ul.children];if(lis.length<6)return;const bx=document.querySelector("[data-busca]"),i=bx.querySelector("input"),lp=bx.querySelector("[data-limpa]"),n=document.querySelector("[data-busca-n]");
+ const nb=t=>String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+ const tx=lis.map(li=>nb(li.textContent));bx.classList.remove("oculto");
+ const filtra=()=>{const t=nb(i.value),ps=t?t.split(" "):[];let k=0;lis.forEach((li,j)=>{const ok=ps.every(p=>(" "+tx[j]).includes(" "+p));li.classList.toggle("oculto",!ok);if(ok)k++});
+  ul.classList.toggle("oculto",!k);lp.classList.toggle("oculto",!i.value);const q=esc(i.value.trim());
+  n.innerHTML=!t?"":k?`<b>${k} ${k===1?"pedido":"pedidos"}</b> com “${q}” <button type="button" data-limpar>Limpar busca</button>`:`Nenhum pedido com “${q}”. <button type="button" data-limpar>Limpar busca</button>`};
+ const limpa=()=>{i.value="";filtra();i.focus()};i.addEventListener("input",filtra);lp.addEventListener("click",limpa);n.addEventListener("click",e=>{if(e.target.closest("[data-limpar]"))limpa()});
+ i.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();i.blur()}else if(e.key==="Escape"&&i.value){e.preventDefault();limpa()}});
+ try{const b=new URLSearchParams(location.search).get("busca");if(b){i.value=b.slice(0,60);filtra()}}catch(x){}})();
+if(PEND.length){const t=document.querySelector("[data-total]"),v=document.querySelector("[data-vig]");if(t){t.textContent=P.length+PEND.length;t.nextElementSibling.textContent="pedidos"}if(v)v.textContent=+v.textContent+PEND.length}
+const desenha=f=>{const p=P[+f.dataset.i],s=f.querySelector("svg"),W=f.clientWidth,H=f.clientHeight;if(!W)return;
+ const pts=p.serie.map((x,i)=>[i,x.preco]).filter(x=>x[1]!=null),vs=pts.map(x=>x[1]).concat(p.media?[p.media]:[]);
+ const lo=Math.min(...vs)*0.95,hi=Math.max(...vs)*1.03,pl=8,pr=8,pt=10,pb=22,n=p.serie.length,x=i=>pl+i*(W-pl-pr)/(n-1),y=v=>pt+(hi-v)/(hi-lo||1)*(H-pt-pb);
+ let t="";p.serie.forEach((m,i)=>{if(W<520&&i%2!==(n-1)%2)return;t+=`<text x="${x(i)}" y="${H-4}" font-size="12" text-anchor="${i==0?"start":i==n-1?"end":"middle"}" fill="#6E5A69">${m.mes}</text>`});
+ const mi=pts.reduce((a,b)=>b[1]<a[1]?b:a),ul=pts[pts.length-1];
+ s.innerHTML=(p.media?`<line x1="${pl}" x2="${W-pr}" y1="${y(p.media)}" y2="${y(p.media)}" stroke="#6E5A69" stroke-dasharray="4 4"/>`:"")+
+ `<polyline points="${pts.map(q=>x(q[0])+","+y(q[1])).join(" ")}" fill="none" stroke="#2D0A27" stroke-width="2.5" stroke-linejoin="round"/>`+
+ `<circle cx="${x(mi[0])}" cy="${y(mi[1])}" r="5" fill="#8A3FD1"/><circle cx="${x(ul[0])}" cy="${y(ul[1])}" r="5" fill="#D4EE1A" stroke="#2D0A27" stroke-width="2"/>${t}`};
+const ro=new ResizeObserver(es=>es.forEach(e=>desenha(e.target)));
+const dlg=document.getElementById("folha"),det=document.getElementById("det");let volta=null;
+const abre=(i,b)=>{volta=b;det.innerHTML=card(P[i],i);if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","");
+ det.querySelectorAll(".fig").forEach(f=>{ro.observe(f);desenha(f)});det.querySelector(".fechar").addEventListener("click",()=>dlg.close())};
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});dlg.addEventListener("close",()=>{if(volta)volta.focus()});
+document.querySelectorAll("button.lin").forEach(b=>b.addEventListener("click",()=>abre(+b.dataset.i,b)));
+try{localStorage.setItem("coruja.codigo",D.codigo)}catch(e){}
+document.querySelectorAll("[data-copiar]").forEach(b=>b.addEventListener("click",()=>{const o=b.textContent;
+ Promise.resolve().then(()=>navigator.clipboard.writeText(location.href.split("#")[0])).then(()=>{b.textContent="Link copiado"},()=>{b.textContent="Copie o endereço da página"}).finally(()=>setTimeout(()=>b.textContent=o,2500))}));
+}</script></body></html>
