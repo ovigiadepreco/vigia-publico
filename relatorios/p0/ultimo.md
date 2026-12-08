@@ -1,4 +1,4 @@
-# P0 · rodada da manhã de 07/12/2026 às 08h41 (Brasília)
+# P0 · rodada da noite de 07/12/2026 às 21h36 (Brasília)
 
 _Rodada agendada: conta para as 3 rodadas seguidas._
 
@@ -6,7 +6,7 @@ Robô identificado (`Mozilla/5.0 (compatible; VigiaDePrecoBot/0.1; +https://gith
 
 ## Critério de pronto
 
-- **Esta rodada:** 1 de 10 lojas principais com todos os links certos (meta: 7).
+- **Esta rodada:** 2 de 10 lojas principais com todos os links certos (meta: 7).
 - **Últimas 3 rodadas seguidas:** 1 de 10 lojas certas nas três (❌ ainda não).
 
 ## Lojas principais
@@ -22,12 +22,12 @@ Robô identificado (`Mozilla/5.0 (compatible; VigiaDePrecoBot/0.1; +https://gith
 | Drogasil | sem preço | ISDIN Micellar Solution 400 ml | — | R$ 105,90 | — | recusado (HTTP 403) |
 | Droga Raia | sem preço | ISDIN Micellar Solution 400 ml | — | R$ 105,90 | — | recusado (HTTP 403) |
 | Droga Raia | sem preço | Nivea Med Repair FPS 15 4,8 g | — | R$ 15,99 | — | recusado (HTTP 403) |
-| Pague Menos | conferir | Bioré Óleo Demaquilante 150 ml | R$ 51,99 | R$ 41,99 | +23,8% | API pública VTEX |
+| Pague Menos | conferir | Bioré Óleo Demaquilante 150 ml | R$ 52,99 | R$ 41,99 | +26,2% | API pública VTEX |
 | Pague Menos | certo | La Roche-Posay Hyalu B5 Olhos 15 ml | R$ 220,99 | R$ 220,99 | +0,0% | API pública VTEX |
 | Panvel | sem preço | Neostrata Minesol Oil Control FPS 70 40 g | — | R$ 67,90 | — | recusado (HTTP 403) |
 | Panvel | sem preço | Bioré Óleo Demaquilante 150 ml | — | R$ 55,99 | — | recusado (HTTP 403) |
-| Época Cosméticos | certo | L'Oréal Absolut Repair Molecular Leave-in 100 ml | R$ 227,47 | R$ 245,00 | -7,2% | metatag de preço |
-| Época Cosméticos | sem preço | L'Oréal Absolut Repair Óleo 10 em 1 90 ml | — | R$ 182,30 | — | recusado (HTTP 429) |
+| Época Cosméticos | certo | L'Oréal Absolut Repair Molecular Leave-in 100 ml | R$ 235,99 | R$ 245,00 | -3,7% | metatag de preço |
+| Época Cosméticos | certo | L'Oréal Absolut Repair Óleo 10 em 1 90 ml | R$ 205,66 | R$ 182,30 | +12,8% | metatag de preço |
 | KaBuM! | certo | Samsung Galaxy S25 FE 256 GB | R$ 3.599,00 | R$ 3.779,10 | -4,8% | dados estruturados (JSON-LD) |
 | Centauro | sem preço | Tênis Osklen Arpx Straps | — | R$ 554,30 | — | recusado (HTTP 403) |
 | Casas Bahia | sem preço | Escova Secadora Britânia BEC02PR | — | R$ 89,91 | — | recusado (HTTP 403) |
@@ -38,8 +38,8 @@ Robô identificado (`Mozilla/5.0 (compatible; VigiaDePrecoBot/0.1; +https://gith
 | Loja | Resultado | Preço lido | Referência | Como leu / por que falhou |
 | --- | --- | --- | --- | --- |
 | Fast Shop | certo | R$ 99,90 | R$ 93,91 | API pública VTEX |
-| Amo Beleza | conferir | R$ 223,90 | R$ 302,00 | API pública VTEX |
-| Wella (site oficial) | conferir | R$ 239,00 | R$ 151,90 | API pública VTEX (2 variações; usada: Óleo Wella Professionals Ultimate Luxe Oil 100ml) |
+| Amo Beleza | conferir | R$ 224,90 | R$ 302,00 | API pública VTEX |
+| Wella (site oficial) | conferir | R$ 116,00 | R$ 151,90 | API pública VTEX |
 | Britânia (site oficial) | certo | R$ 99,90 | R$ 99,90 | API pública VTEX |
 | The North Face (site oficial) | certo | R$ 499,00 | R$ 449,00 | API pública VTEX (4 variações; usada: M) |
 | Osklen (site oficial) | certo | R$ 647,00 | R$ 647,00 | API pública VTEX (3 variações; usada: Canvas ag sneaker masc - areia - 42) |
@@ -50,9 +50,9 @@ Robô identificado (`Mozilla/5.0 (compatible; VigiaDePrecoBot/0.1; +https://gith
 
 | Loja | Resultado | Produto | Preço lido | Referência | Como leu / por que falhou |
 | --- | --- | --- | --- | --- | --- |
-| Amazon.com.br | sem preço | L'Oréal Absolut Repair Óleo 10 em 1 90 ml | — | R$ 129,90 | recusado (HTTP 503) |
-| Amazon.com.br | sem preço | Neutrogena Sun Fresh FPS 70 200 ml | — | R$ 53,71 | recusado (HTTP 503) |
-| Amazon.com.br | sem preço | Samsung Galaxy S25 FE 256 GB | — | R$ 3.499,20 | recusado (HTTP 503) |
+| Amazon.com.br | conferir | L'Oréal Absolut Repair Óleo 10 em 1 90 ml | R$ 149,90 | R$ 129,90 | página da Amazon (preços na página: 149.90, 149.90, 149.90, 149.90, 247.90) |
+| Amazon.com.br | conferir | Neutrogena Sun Fresh FPS 70 200 ml | R$ 70,44 | R$ 53,71 | página da Amazon (preços na página: 70.44, 352.20, 70.44, 70.44, 66.92, 334.60, 334.60, 70.44) |
+| Amazon.com.br | certo | Samsung Galaxy S25 FE 256 GB | R$ 3.599,00 | R$ 3.499,20 | página da Amazon (preços na página: 3599.00, 3998.89, 3998.89, 3998.89, 5499.00) |
 | Mercado Livre | sem preço | Samsung Galaxy S25 FE 256 GB | — | — | pediu login |
 | Mercado Livre (API sem token) | falhou | `/products/MLB66267122` | — | — | recusado (HTTP 401) |
 | Mercado Livre (API sem token) | falhou | `/products/MLB66267122/items` | — | — | recusado (HTTP 403) |
