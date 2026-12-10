@@ -1,4 +1,4 @@
-# P0 · rodada da manhã de 09/12/2026 às 09h16 (Brasília)
+# P0 · rodada da noite de 09/12/2026 às 21h48 (Brasília)
 
 _Rodada agendada: conta para as 3 rodadas seguidas._
 
@@ -26,7 +26,7 @@ Robô identificado (`Mozilla/5.0 (compatible; VigiaDePrecoBot/0.1; +https://gith
 | Pague Menos | certo | La Roche-Posay Hyalu B5 Olhos 15 ml | R$ 220,99 | R$ 220,99 | +0,0% | API pública VTEX |
 | Panvel | sem preço | Neostrata Minesol Oil Control FPS 70 40 g | — | R$ 67,90 | — | recusado (HTTP 403) |
 | Panvel | sem preço | Bioré Óleo Demaquilante 150 ml | — | R$ 55,99 | — | recusado (HTTP 403) |
-| Época Cosméticos | sem preço | L'Oréal Absolut Repair Molecular Leave-in 100 ml | — | R$ 245,00 | — | recusado (HTTP 429) |
+| Época Cosméticos | certo | L'Oréal Absolut Repair Molecular Leave-in 100 ml | R$ 235,99 | R$ 245,00 | -3,7% | metatag de preço |
 | Época Cosméticos | sem preço | L'Oréal Absolut Repair Óleo 10 em 1 90 ml | — | R$ 182,30 | — | recusado (HTTP 429) |
 | KaBuM! | certo | Samsung Galaxy S25 FE 256 GB | R$ 3.599,00 | R$ 3.779,10 | -4,8% | dados estruturados (JSON-LD) |
 | Centauro | sem preço | Tênis Osklen Arpx Straps | — | R$ 554,30 | — | recusado (HTTP 403) |
@@ -50,9 +50,9 @@ Robô identificado (`Mozilla/5.0 (compatible; VigiaDePrecoBot/0.1; +https://gith
 
 | Loja | Resultado | Produto | Preço lido | Referência | Como leu / por que falhou |
 | --- | --- | --- | --- | --- | --- |
-| Amazon.com.br | conferir | L'Oréal Absolut Repair Óleo 10 em 1 90 ml | R$ 149,90 | R$ 129,90 | página da Amazon (preços na página: 149.90, 149.90, 149.90, 149.90, 247.90, 14335.00, 4999.00, 10989.00) |
-| Amazon.com.br | conferir | Neutrogena Sun Fresh FPS 70 200 ml | R$ 70,44 | R$ 53,71 | página da Amazon (preços na página: 70.44, 352.20, 70.44, 70.44, 66.92, 334.60, 334.60, 70.44) |
-| Amazon.com.br | certo | Samsung Galaxy S25 FE 256 GB | R$ 3.599,10 | R$ 3.499,20 | página da Amazon (preços na página: 3599.10, 3999.00, 3999.00, 3939.00, 5499.00, 3999.00, 24.90, 3230.00) |
+| Amazon.com.br | conferir | L'Oréal Absolut Repair Óleo 10 em 1 90 ml | R$ 149,90 | R$ 129,90 | página da Amazon (preços na página: 149.90, 149.90, 149.90, 149.90, 247.90, 15799.00, 4999.00, 10990.00) |
+| Amazon.com.br | conferir | Neutrogena Sun Fresh FPS 70 200 ml | R$ 65,79 | R$ 53,71 | página da Amazon (preços na página: 65.79, 328.95, 65.79, 65.79, 62.50, 312.50, 312.50, 65.79) |
+| Amazon.com.br | certo | Samsung Galaxy S25 FE 256 GB | R$ 3.590,10 | R$ 3.499,20 | página da Amazon (preços na página: 3590.10, 3989.00, 3989.00, 3939.00, 5499.00, 3989.00, 24.90, 3230.00) |
 | Mercado Livre | sem preço | Samsung Galaxy S25 FE 256 GB | — | — | pediu login |
 | Mercado Livre (API sem token) | falhou | `/products/MLB66267122` | — | — | recusado (HTTP 401) |
 | Mercado Livre (API sem token) | falhou | `/products/MLB66267122/items` | — | — | recusado (HTTP 403) |
