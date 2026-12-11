@@ -1,4 +1,4 @@
-# P0 · rodada da manhã de 10/12/2026 às 09h18 (Brasília)
+# P0 · rodada da noite de 10/12/2026 às 21h47 (Brasília)
 
 _Rodada agendada: conta para as 3 rodadas seguidas._
 
@@ -22,12 +22,12 @@ Robô identificado (`Mozilla/5.0 (compatible; VigiaDePrecoBot/0.1; +https://gith
 | Drogasil | sem preço | ISDIN Micellar Solution 400 ml | — | R$ 105,90 | — | recusado (HTTP 403) |
 | Droga Raia | sem preço | ISDIN Micellar Solution 400 ml | — | R$ 105,90 | — | recusado (HTTP 403) |
 | Droga Raia | sem preço | Nivea Med Repair FPS 15 4,8 g | — | R$ 15,99 | — | recusado (HTTP 403) |
-| Pague Menos | conferir | Bioré Óleo Demaquilante 150 ml | R$ 52,99 | R$ 41,99 | +26,2% | API pública VTEX |
+| Pague Menos | conferir | Bioré Óleo Demaquilante 150 ml | R$ 61,99 | R$ 41,99 | +47,6% | API pública VTEX |
 | Pague Menos | certo | La Roche-Posay Hyalu B5 Olhos 15 ml | R$ 220,99 | R$ 220,99 | +0,0% | API pública VTEX |
 | Panvel | sem preço | Neostrata Minesol Oil Control FPS 70 40 g | — | R$ 67,90 | — | recusado (HTTP 403) |
 | Panvel | sem preço | Bioré Óleo Demaquilante 150 ml | — | R$ 55,99 | — | recusado (HTTP 403) |
 | Época Cosméticos | sem preço | L'Oréal Absolut Repair Molecular Leave-in 100 ml | — | R$ 245,00 | — | recusado (HTTP 429) |
-| Época Cosméticos | certo | L'Oréal Absolut Repair Óleo 10 em 1 90 ml | R$ 191,90 | R$ 182,30 | +5,3% | metatag de preço |
+| Época Cosméticos | sem preço | L'Oréal Absolut Repair Óleo 10 em 1 90 ml | — | R$ 182,30 | — | recusado (HTTP 429) |
 | KaBuM! | certo | Samsung Galaxy S25 FE 256 GB | R$ 3.599,00 | R$ 3.779,10 | -4,8% | dados estruturados (JSON-LD) |
 | Centauro | sem preço | Tênis Osklen Arpx Straps | — | R$ 554,30 | — | recusado (HTTP 403) |
 | Casas Bahia | sem preço | Escova Secadora Britânia BEC02PR | — | R$ 89,91 | — | recusado (HTTP 403) |
