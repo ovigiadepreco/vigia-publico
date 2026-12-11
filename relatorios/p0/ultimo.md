@@ -1,4 +1,4 @@
-# P0 · rodada da noite de 10/12/2026 às 21h47 (Brasília)
+# P0 · rodada da manhã de 11/12/2026 às 09h04 (Brasília)
 
 _Rodada agendada: conta para as 3 rodadas seguidas._
 
@@ -28,7 +28,7 @@ Robô identificado (`Mozilla/5.0 (compatible; VigiaDePrecoBot/0.1; +https://gith
 | Panvel | sem preço | Bioré Óleo Demaquilante 150 ml | — | R$ 55,99 | — | recusado (HTTP 403) |
 | Época Cosméticos | sem preço | L'Oréal Absolut Repair Molecular Leave-in 100 ml | — | R$ 245,00 | — | recusado (HTTP 429) |
 | Época Cosméticos | sem preço | L'Oréal Absolut Repair Óleo 10 em 1 90 ml | — | R$ 182,30 | — | recusado (HTTP 429) |
-| KaBuM! | certo | Samsung Galaxy S25 FE 256 GB | R$ 3.599,00 | R$ 3.779,10 | -4,8% | dados estruturados (JSON-LD) |
+| KaBuM! | certo | Samsung Galaxy S25 FE 256 GB | R$ 3.362,05 | R$ 3.779,10 | -11,0% | dados estruturados (JSON-LD) |
 | Centauro | sem preço | Tênis Osklen Arpx Straps | — | R$ 554,30 | — | recusado (HTTP 403) |
 | Casas Bahia | sem preço | Escova Secadora Britânia BEC02PR | — | R$ 89,91 | — | recusado (HTTP 403) |
 | Casas Bahia | sem preço | L'Oréal Absolut Repair Óleo 10 em 1 90 ml | — | R$ 217,41 | — | recusado (HTTP 403) |
@@ -50,9 +50,9 @@ Robô identificado (`Mozilla/5.0 (compatible; VigiaDePrecoBot/0.1; +https://gith
 
 | Loja | Resultado | Produto | Preço lido | Referência | Como leu / por que falhou |
 | --- | --- | --- | --- | --- | --- |
-| Amazon.com.br | conferir | L'Oréal Absolut Repair Óleo 10 em 1 90 ml | R$ 149,90 | R$ 129,90 | página da Amazon (preços na página: 149.90, 149.90, 149.90, 149.90, 247.90, 15799.00, 4999.00, 21990.00) |
+| Amazon.com.br | conferir | L'Oréal Absolut Repair Óleo 10 em 1 90 ml | R$ 149,90 | R$ 129,90 | página da Amazon (preços na página: 149.90, 149.90, 149.90, 149.90, 247.90, 15799.00, 4999.00, 13990.00) |
 | Amazon.com.br | conferir | Neutrogena Sun Fresh FPS 70 200 ml | R$ 64,76 | R$ 53,71 | página da Amazon (preços na página: 64.76, 323.80, 64.76, 64.76, 61.52, 307.60, 307.60, 64.76) |
-| Amazon.com.br | certo | Samsung Galaxy S25 FE 256 GB | R$ 3.590,10 | R$ 3.499,20 | página da Amazon (preços na página: 3590.10, 3989.00, 3989.00, 3939.00, 5499.00, 3989.00, 24.90, 3230.00) |
+| Amazon.com.br | certo | Samsung Galaxy S25 FE 256 GB | R$ 3.305,05 | R$ 3.499,20 | página da Amazon (preços na página: 3305.05, 3479.00, 3479.00, 3479.00, 5499.00, 3479.00, 24.90, 3230.00) |
 | Mercado Livre | sem preço | Samsung Galaxy S25 FE 256 GB | — | — | pediu login |
 | Mercado Livre (API sem token) | falhou | `/products/MLB66267122` | — | — | recusado (HTTP 401) |
 | Mercado Livre (API sem token) | falhou | `/products/MLB66267122/items` | — | — | recusado (HTTP 403) |
