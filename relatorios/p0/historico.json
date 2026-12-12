@@ -414,5 +414,21 @@
    "Centauro": false,
    "Casas Bahia": false
   }
+ },
+ {
+  "em": "2026-12-11T21:40-03:00",
+  "rodada": "noite",
+  "lojas_ok": {
+   "Magazine Luiza": false,
+   "Beleza na Web": false,
+   "Drogasil": false,
+   "Droga Raia": false,
+   "Pague Menos": false,
+   "Panvel": false,
+   "Época Cosméticos": false,
+   "KaBuM!": true,
+   "Centauro": false,
+   "Casas Bahia": false
+  }
  }
 ]
