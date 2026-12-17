@@ -1,4 +1,4 @@
-# P0 · rodada da noite de 16/12/2026 às 21h13 (Brasília)
+# P0 · rodada da manhã de 17/12/2026 às 08h18 (Brasília)
 
 _Rodada agendada: conta para as 3 rodadas seguidas._
 
@@ -52,7 +52,7 @@ Robô identificado (`Mozilla/5.0 (compatible; VigiaDePrecoBot/0.1; +https://gith
 | --- | --- | --- | --- | --- | --- |
 | Amazon.com.br | conferir | L'Oréal Absolut Repair Óleo 10 em 1 90 ml | R$ 176,90 | R$ 129,90 | página da Amazon (preços na página: 176.90, 176.90, 176.90, 169.90, 15799.00, 6959.00, 13990.00, 11990.00) |
 | Amazon.com.br | conferir | Neutrogena Sun Fresh FPS 70 200 ml | R$ 64,76 | R$ 53,71 | página da Amazon (preços na página: 64.76, 323.80, 64.76, 64.76, 61.52, 307.60, 307.60, 64.76) |
-| Amazon.com.br | certo | Samsung Galaxy S25 FE 256 GB | R$ 3.305,05 | R$ 3.499,20 | página da Amazon (preços na página: 3305.05, 3479.00, 3479.00, 3479.00, 5499.00, 3479.00, 24.90, 3.89) |
+| Amazon.com.br | certo | Samsung Galaxy S25 FE 256 GB | R$ 3.590,10 | R$ 3.499,20 | página da Amazon (preços na página: 3590.10, 3989.00, 3989.00, 3989.00, 5499.00, 3989.00, 24.90, 3.30) |
 | Mercado Livre | sem preço | Samsung Galaxy S25 FE 256 GB | — | — | pediu login |
 | Mercado Livre (API sem token) | falhou | `/products/MLB66267122` | — | — | recusado (HTTP 401) |
 | Mercado Livre (API sem token) | falhou | `/products/MLB66267122/items` | — | — | recusado (HTTP 403) |
