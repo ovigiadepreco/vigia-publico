@@ -1,4 +1,4 @@
-# P0 · rodada da manhã de 20/12/2026 às 08h09 (Brasília)
+# P0 · rodada da noite de 20/12/2026 às 21h18 (Brasília)
 
 _Rodada agendada: conta para as 3 rodadas seguidas._
 
@@ -43,7 +43,7 @@ Robô identificado (`Mozilla/5.0 (compatible; VigiaDePrecoBot/0.1; +https://gith
 | Britânia (site oficial) | certo | R$ 109,90 | R$ 99,90 | API pública VTEX |
 | The North Face (site oficial) | certo | R$ 499,00 | R$ 449,00 | API pública VTEX (3 variações; usada: M) |
 | Osklen (site oficial) | certo | R$ 647,00 | R$ 647,00 | API pública VTEX (3 variações; usada: Canvas ag sneaker masc - areia - 42) |
-| Insider (site oficial) | conferir | R$ 569,00 | R$ 409,45 | Shopify (.js público) |
+| Insider (site oficial) | conferir | R$ 485,00 | R$ 409,45 | Shopify (.js público) |
 | Becava (site oficial) | certo | R$ 189,00 | R$ 172,00 | Shopify (.js público) |
 
 ## Amazon e Mercado Livre (sem API)
