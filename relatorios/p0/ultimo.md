@@ -1,4 +1,4 @@
-# P0 · rodada da noite de 21/12/2026 às 21h15 (Brasília)
+# P0 · rodada da manhã de 22/12/2026 às 08h22 (Brasília)
 
 _Rodada agendada: conta para as 3 rodadas seguidas._
 
@@ -50,10 +50,10 @@ Robô identificado (`Mozilla/5.0 (compatible; VigiaDePrecoBot/0.1; +https://gith
 
 | Loja | Resultado | Produto | Preço lido | Referência | Como leu / por que falhou |
 | --- | --- | --- | --- | --- | --- |
-| Amazon.com.br | certo | L'Oréal Absolut Repair Óleo 10 em 1 90 ml | R$ 138,62 | R$ 129,90 | página da Amazon (preços na página: 138.62, 145.90, 145.90, 145.90, 247.90, 15799.00, 6959.00, 13349.00) |
-| Amazon.com.br | conferir | Neutrogena Sun Fresh FPS 70 200 ml | R$ 64,59 | R$ 53,71 | página da Amazon (preços na página: 64.59, 322.95, 64.59, 64.59, 61.36, 306.80, 306.80, 64.59) |
-| Amazon.com.br | certo | Samsung Galaxy S25 FE 256 GB | R$ 3.276,55 | R$ 3.499,20 | página da Amazon (preços na página: 3276.55, 3449.00, 3449.00, 3449.00, 5499.00, 3449.00, 24.90, 3.27) |
-| Mercado Livre | sem preço | Samsung Galaxy S25 FE 256 GB | — | — | pediu login |
+| Amazon.com.br | certo | L'Oréal Absolut Repair Óleo 10 em 1 90 ml | R$ 138,62 | R$ 129,90 | página da Amazon (preços na página: 138.62, 145.90, 145.90, 145.90, 247.90, 15799.00, 6399.00, 13349.00) |
+| Amazon.com.br | conferir | Neutrogena Sun Fresh FPS 70 200 ml | R$ 64,30 | R$ 53,71 | página da Amazon (preços na página: 64.30, 321.50, 64.30, 64.30, 61.08, 305.40, 305.40, 64.30) |
+| Amazon.com.br | certo | Samsung Galaxy S25 FE 256 GB | R$ 3.276,55 | R$ 3.499,20 | página da Amazon (preços na página: 3276.55, 3449.00, 3449.00, 3449.00, 5499.00, 3449.00, 24.90, 3232.00) |
+| Mercado Livre | sem preço | Samsung Galaxy S25 FE 256 GB | — | — | recusado (HTTP 429) |
 | Mercado Livre (API sem token) | falhou | `/products/MLB66267122` | — | — | recusado (HTTP 401) |
 | Mercado Livre (API sem token) | falhou | `/products/MLB66267122/items` | — | — | recusado (HTTP 403) |
 
