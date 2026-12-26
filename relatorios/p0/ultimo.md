@@ -1,4 +1,4 @@
-# P0 · rodada da manhã de 25/12/2026 às 08h22 (Brasília)
+# P0 · rodada da noite de 25/12/2026 às 21h13 (Brasília)
 
 _Rodada agendada: conta para as 3 rodadas seguidas._
 
