@@ -1,4 +1,4 @@
-# P0 · rodada da manhã de 29/12/2026 às 08h29 (Brasília)
+# P0 · rodada da manhã de 30/12/2026 às 00h44 (Brasília)
 
 _Rodada agendada: conta para as 3 rodadas seguidas._
 
@@ -26,8 +26,8 @@ Robô identificado (`Mozilla/5.0 (compatible; VigiaDePrecoBot/0.1; +https://gith
 | Pague Menos | certo | La Roche-Posay Hyalu B5 Olhos 15 ml | R$ 220,99 | R$ 220,99 | +0,0% | API pública VTEX |
 | Panvel | sem preço | Neostrata Minesol Oil Control FPS 70 40 g | — | R$ 67,90 | — | recusado (HTTP 403) |
 | Panvel | sem preço | Bioré Óleo Demaquilante 150 ml | — | R$ 55,99 | — | recusado (HTTP 403) |
-| Época Cosméticos | certo | L'Oréal Absolut Repair Molecular Leave-in 100 ml | R$ 253,82 | R$ 245,00 | +3,6% | metatag de preço |
-| Época Cosméticos | sem preço | L'Oréal Absolut Repair Óleo 10 em 1 90 ml | — | R$ 182,30 | — | recusado (HTTP 429) |
+| Época Cosméticos | sem preço | L'Oréal Absolut Repair Molecular Leave-in 100 ml | — | R$ 245,00 | — | recusado (HTTP 429) |
+| Época Cosméticos | conferir | L'Oréal Absolut Repair Óleo 10 em 1 90 ml | R$ 210,90 | R$ 182,30 | +15,7% | metatag de preço |
 | KaBuM! | certo | Samsung Galaxy S25 FE 256 GB | R$ 3.362,05 | R$ 3.779,10 | -11,0% | dados estruturados (JSON-LD) |
 | Centauro | sem preço | Tênis Osklen Arpx Straps | — | R$ 554,30 | — | recusado (HTTP 403) |
 | Casas Bahia | sem preço | Escova Secadora Britânia BEC02PR | — | R$ 89,91 | — | recusado (HTTP 403) |
@@ -43,7 +43,7 @@ Robô identificado (`Mozilla/5.0 (compatible; VigiaDePrecoBot/0.1; +https://gith
 | Britânia (site oficial) | certo | R$ 109,90 | R$ 99,90 | API pública VTEX |
 | The North Face (site oficial) | conferir | R$ 599,00 | R$ 449,00 | API pública VTEX |
 | Osklen (site oficial) | certo | R$ 647,00 | R$ 647,00 | API pública VTEX (2 variações; usada: Canvas ag sneaker masc - areia - 43) |
-| Insider (site oficial) | conferir | R$ 479,00 | R$ 409,45 | Shopify (.js público) |
+| Insider (site oficial) | conferir | R$ 569,00 | R$ 409,45 | Shopify (.js público) |
 | Becava (site oficial) | certo | R$ 189,00 | R$ 172,00 | Shopify (.js público) |
 
 ## Amazon e Mercado Livre (sem API)
